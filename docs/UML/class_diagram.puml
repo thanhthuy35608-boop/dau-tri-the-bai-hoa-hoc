@@ -1,0 +1,271 @@
+@startuml ClassDiagram_HoaHocChienThuat
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package "ChemistryCardGame.Core (TV1 + TV2)" {
+  abstract class CardDefinition {
+    +CardId: string
+    +OriginalCode: int
+    +Name: string
+    +Symbol: string
+    +BaseAtk: int
+    +BaseDef: int
+    +IsStandard: bool
+    +{abstract} DescribeRole(): string
+    +CanBePlacedOnMonsterZone(): bool
+    +CanOccupySpellTrapZone(): bool
+  }
+
+  class ElementCard {
+    +IsMetal: bool
+    +IsBeforeHydrogen: bool
+    +CanBePlacedOnMonsterZone(): bool
+    +DescribeRole(): string
+  }
+
+  class CompoundCard {
+    +Formula: IReadOnlyDictionary<string, int>
+    +RequiresHeating: bool
+    +IsComplexCompound(): bool
+    +CanBePlacedOnMonsterZone(): bool
+    +DescribeRole(): string
+  }
+
+  class SpellCard {
+    +CanOccupySpellTrapZone(): bool
+    +DescribeRole(): string
+  }
+
+  class TrapCard {
+    +CanOccupySpellTrapZone(): bool
+    +DescribeRole(): string
+  }
+
+  class BalanceCard {
+    +DescribeRole(): string
+  }
+
+  class ChallengeCard {
+    +QuestionId: string
+    +DescribeRole(): string
+  }
+
+  class CardInstance {
+    - _modifiers: List<CardModifier>
+    +InstanceId: Guid
+    +OwnerId: Guid
+    +Zone: CardZone
+    +Position: CardPosition
+    +HasAttackedThisTurn: bool
+    +HasChangedPositionThisTurn: bool
+    +ChangeBattlePosition(newPosition: CardPosition): void
+    +GetEffectiveAtk(contextualBonus: int): int
+    +GetEffectiveDef(contextualBonus: int): int
+  }
+
+  class LifePointManager {
+    +CurrentLp: int
+    +MaxLp: int
+    +IsDepleted: bool
+    +ApplyDamage(amount: int): (int, int)
+    +Heal(amount: int): (int, int)
+  }
+
+  class FieldSlot {
+    +SlotIndex: int
+    +Occupant: CardInstance?
+    +Place(card: CardInstance): void
+    +Remove(): CardInstance
+  }
+
+  class DuelBoard {
+    - _monsterSlots: List<FieldSlot>
+    - _spellTrapSlots: List<FieldSlot>
+    +MonsterSlots: IReadOnlyList<FieldSlot>
+    +SpellTrapSlots: IReadOnlyList<FieldSlot>
+    +PlaceMonster(card: CardInstance, preferredSlot: int?): int
+    +PlaceSpellTrap(card: CardInstance, preferredSlot: int?): int
+    +GetActiveMonsters(): IReadOnlyList<CardInstance>
+  }
+
+  class PlayerMatchState {
+    - _mainDeck: List<CardInstance>
+    - _hand: List<CardInstance>
+    - _graveyard: List<CardInstance>
+    - _extraDeck: List<CardInstance>
+    +PlayerId: Guid
+    +LifePoints: LifePointManager
+    +Board: DuelBoard
+    +DrawTopCard(): CardInstance?
+    +RecordChallengeUsed(rules: RuleConfig): void
+  }
+
+  class MatchSession {
+    - _processedActionIds: HashSet<Guid>
+    - _actionLogs: List<ActionLogEntryDto>
+    +MatchId: Guid
+    +ActivePlayerId: Guid
+    +CurrentPhase: TurnPhase
+    +TurnNumber: int
+    +Version: long
+    +EnsureActionAuthorized(actorPlayerId: Guid, actionId: Guid): void
+    +AdvanceTurn(nowUtc: DateTimeOffset, rules: RuleConfig): void
+    +CheckLifePointVictory(nowUtc: DateTimeOffset): bool
+  }
+
+  interface IRuleEngine {
+    +CreateMatch(...): MatchSession
+    +ExecuteAction(session: MatchSession, actorPlayerId: Guid, request: ActionRequestDto, nowUtc: DateTimeOffset): string
+    +TickTimeouts(session: MatchSession, nowUtc: DateTimeOffset): void
+  }
+
+  class RuleEngine {
+    - _commands: Dictionary<MatchActionType, IMatchActionCommand>
+    +CreateMatch(...): MatchSession
+    +ExecuteAction(...): string
+    +TickTimeouts(...): void
+  }
+
+  class TurnManager {
+    - _states: Dictionary<TurnPhase, IMatchTurnPhaseState>
+    +GuardAction(session: MatchSession, actorPlayerId: Guid, actionType: MatchActionType): void
+    +TransitionToBattle(session: MatchSession): void
+  }
+
+  interface IMatchTurnPhaseState {
+    +Phase: TurnPhase
+    +EnsureActionAllowed(actionType: MatchActionType): void
+  }
+
+  interface IMatchActionCommand {
+    +ActionType: MatchActionType
+    +Execute(ctx: CommandExecutionContext): string
+  }
+
+  interface ICardEffectStrategy {
+    +TargetCardId: string
+    +Execute(ctx: EffectContext): string
+  }
+
+  class SynthesisResolver {
+    +Resolve(player: PlayerMatchState, targetCompoundCardId: string, ingredientInstanceIds: IReadOnlyList<Guid>, balanceInstanceId: Guid?, rules: RuleConfig): SynthesisResolutionResult
+  }
+
+  class CombatResolver {
+    +Resolve(session: MatchSession, attackerOwner: PlayerMatchState, defenderOwner: PlayerMatchState, attackerInstanceId: Guid, targetInstanceId: Guid?, rules: RuleConfig, balance: BalanceConfig, nowUtc: DateTimeOffset): CombatResolutionResult
+  }
+
+  class EffectResolver {
+    - _effectFactory: IEffectFactory
+    +TryExecuteCardEffect(...): string?
+  }
+
+  class QuestionResolver {
+    +OpenChallenge(...): ActiveChallengeState
+    +SubmitAnswer(...): ChallengeAnswerResolution
+  }
+
+  class PlayerAccount {
+    +PlayerId: Guid
+    +Username: string
+    +Profile: PlayerProfile
+    +Rank: PlayerRank
+    +Stats: PlayerStats
+    +RecordMatchOutcome(isWin: bool?, config: MatchmakingBalanceConfig, utcNow: DateTimeOffset): void
+  }
+
+  class PlayerRank {
+    +Rating: int
+    +TierName: string
+    +ApplyMatchOutcome(delta: int, tiers: IReadOnlyList<RankTierConfig>): void
+  }
+
+  class RoomCode {
+    +Value: string
+    +{static} Parse(raw: string, rules: RuleConfig): RoomCode
+    +{static} Generate(random: IRandomProvider, rules: RuleConfig): RoomCode
+  }
+
+  class MatchRoom {
+    - _participants: List<RoomParticipant>
+    +RoomId: Guid
+    +Code: RoomCode
+    +Status: RoomStatus
+    +Join(guest: RoomParticipant, utcNow: DateTimeOffset): void
+    +SetPlayerReady(playerId: Guid, isReady: bool): void
+    +MarkMatchStarted(matchId: Guid): void
+  }
+
+  class MatchmakingEngine {
+    +Match(activeTickets: IReadOnlyList<MatchmakingTicket>, nowUtc: DateTimeOffset, config: MatchmakingBalanceConfig): IReadOnlyList<MatchmakingPair>
+  }
+
+  class DeckCatalog {
+    - _cardsById: Dictionary<string, CardDefinition>
+    +CreateStandardInstancesForPlayer(playerId: Guid): (List<CardInstance>, List<CardInstance>)
+  }
+
+  class DeckShuffler {
+    +Shuffle(cards: IReadOnlyList<CardInstance>, random: IRandomProvider): IReadOnlyList<CardInstance>
+  }
+
+  interface IAiStrategy {
+    +DifficultyKey: string
+    +ChooseNextAction(view: MatchViewDto, catalog: DeckCatalog, random: IRandomProvider): ActionRequestDto?
+  }
+
+  class HardAiStrategy
+  class EasyAiStrategy
+  class MatchEventPublisher
+}
+
+interface IMatchEventPublisher
+interface ISaveStorage
+interface IMatchmakingStrategy
+interface IDeckShuffler
+
+' 1. Inheritance (<|--)
+CardDefinition <|-- ElementCard
+CardDefinition <|-- CompoundCard
+CardDefinition <|-- SpellCard
+CardDefinition <|-- TrapCard
+CardDefinition <|-- BalanceCard
+CardDefinition <|-- ChallengeCard
+
+' 2. Realization (<|..)
+IRuleEngine <|.. RuleEngine
+IMatchEventPublisher <|.. MatchEventPublisher
+IMatchmakingStrategy <|.. MatchmakingEngine
+IDeckShuffler <|.. DeckShuffler
+IAiStrategy <|.. EasyAiStrategy
+IAiStrategy <|.. HardAiStrategy
+
+' 3. Composition (*--)
+MatchSession *-- "2" PlayerMatchState
+PlayerMatchState *-- "1" LifePointManager
+PlayerMatchState *-- "1" DuelBoard
+DuelBoard *-- "7" FieldSlot
+PlayerAccount *-- "1" PlayerRank
+
+' 4. Aggregation (o--)
+DeckCatalog o-- "48" CardDefinition
+MatchRoom o-- "1..2" PlayerAccount
+
+' 5. Association (--)
+CardInstance --> "1" CardDefinition
+FieldSlot --> "0..1" CardInstance
+MatchRoom *-- "1" RoomCode
+RuleEngine --> "1" TurnManager
+RuleEngine --> "1" SynthesisResolver
+RuleEngine --> "1" CombatResolver
+RuleEngine --> "1" EffectResolver
+RuleEngine --> "1" QuestionResolver
+RuleEngine --> "0..*" IMatchActionCommand
+TurnManager --> "4" IMatchTurnPhaseState
+EffectResolver --> "0..*" ICardEffectStrategy
+
+' 6. Dependency (..>)
+RuleEngine ..> IMatchEventPublisher
+RuleEngine ..> DeckCatalog
+MatchApplicationService ..> ISaveStorage
+@enduml

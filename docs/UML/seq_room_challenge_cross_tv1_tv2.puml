@@ -1,0 +1,44 @@
+@startuml Sequence_CrossModule_RoomAndChallenge_TV1_TV2
+actor PlayerA
+actor PlayerB
+participant "PrivateRoomPage / BattleArena" as UI
+participant "RoomsController / MatchHub\n(TV2)" as Hub
+participant "RoomAndMatchmakingService\n(TV2)" as RoomSvc
+participant "RuleEngine\n(TV1)" as Engine
+participant "QuestionResolver\n(TV1)" as QRes
+participant "MatchEventPublisher\n(Bridge)" as Pub
+participant "SqliteMatchRepository\n(TV2)" as Repo
+
+PlayerA -> Hub : SetReady(roomId, true)
+PlayerB -> Hub : SetReady(roomId, true)
+Hub -> RoomSvc : SetReadyAsync(playerB, roomId, true)
+RoomSvc -> RoomSvc : room.CanStartMatch() == true
+RoomSvc -> Engine : CreateMatch(matchId, roomId, code, PrivateRoom, pA, pB)
+Engine -> Engine : DeckShuffler.Shuffle x2 + Draw 5 cards each
+Engine -> Pub : Publish(MatchStartedEvent)
+Engine --> RoomSvc : MatchSession (Turn 1, Action)
+RoomSvc -> Hub : NotifyMatchUpdatedAsync(viewA, viewB)
+Hub --> UI : MatchViewDto (ẩn tay đối thủ)
+
+== Luồng Thử Thách 20 giây (TV1 <-> TV2) ==
+PlayerA -> Hub : SubmitAction(ActivateChallenge)
+Hub -> Engine : ExecuteAction(ActivateChallengeCommand)
+Engine -> QRes : OpenChallenge(playerA, card, question, random)
+QRes --> Engine : ActiveChallengeState (shuffled A/B/C/D, ẩn đáp án đúng)
+Engine -> Pub : Publish(ChallengeOpenedEvent)
+Hub --> UI : Hiện ChallengeModal (20s)
+
+alt Trả lời trong <= 20s
+  PlayerA -> Hub : SubmitAction(AnswerChallenge, index)
+  Hub -> Engine : ExecuteAction(AnswerChallengeCommand)
+  Engine -> QRes : SubmitAnswer(...) -> +300 LP (max 5000)
+  Engine -> Pub : Publish(ChallengeAnsweredEvent)
+else Hết 20s hoặc LP đối thủ = 0
+  Engine -> Engine : TickTimeouts() -> ForceTimeout() (+0 LP)
+end
+
+opt Trận kết thúc
+  Engine -> Pub : Publish(MatchEndedEvent)
+  Hub -> Repo : SaveHistoryAsync(MatchHistoryDetailDto)
+end
+@enduml

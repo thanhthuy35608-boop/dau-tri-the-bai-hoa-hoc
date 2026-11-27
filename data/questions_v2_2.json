@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "2.2.0",
+  "questions": [
+    {
+      "questionId": "Q-01",
+      "linkedCardId": "CARD-037",
+      "cardName": "Thử thách: Nguyên tử",
+      "prompt": "Trong nguyên tử trung hòa về điện, số proton và số electron như thế nào?",
+      "options": [
+        "Bằng nhau",
+        "Proton nhiều hơn electron",
+        "Electron nhiều hơn proton",
+        "Không liên quan"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Nguyên tử trung hòa có tổng điện tích dương của proton cân bằng điện tích âm của electron.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardDeck": true
+    },
+    {
+      "questionId": "Q-02",
+      "linkedCardId": "CARD-038",
+      "cardName": "Thử thách: Kí hiệu",
+      "prompt": "Kí hiệu hóa học của oxi là gì?",
+      "options": [
+        "Ox",
+        "O",
+        "Oi",
+        "X"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Kí hiệu hóa học của nguyên tố oxi là O.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardDeck": true
+    },
+    {
+      "questionId": "Q-03",
+      "linkedCardId": "CARD-039",
+      "cardName": "Thử thách: Nước",
+      "prompt": "Công thức hóa học của nước là gì?",
+      "options": [
+        "HO",
+        "H₂O",
+        "H₂O₂",
+        "OH"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Một phân tử nước gồm hai nguyên tử hiđro và một nguyên tử oxi.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardDeck": true
+    },
+    {
+      "questionId": "Q-04",
+      "linkedCardId": "CARD-040",
+      "cardName": "Thử thách: Đơn chất",
+      "prompt": "Chất nào sau đây là đơn chất?",
+      "options": [
+        "Nước",
+        "Muối ăn",
+        "Khí oxi",
+        "Khí cacbonic"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Khí oxi chỉ được tạo nên từ nguyên tố oxi.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardDeck": true
+    },
+    {
+      "questionId": "Q-05",
+      "linkedCardId": "CARD-041",
+      "cardName": "Thử thách: Hợp chất",
+      "prompt": "Chất nào sau đây là hợp chất?",
+      "options": [
+        "Sắt",
+        "Khí hiđro",
+        "Nước",
+        "Khí nitơ"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Nước được tạo bởi hai nguyên tố hiđro và oxi.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardDeck": false
+    },
+    {
+      "questionId": "Q-06",
+      "linkedCardId": "CARD-042",
+      "cardName": "Thử thách: Công thức CO₂",
+      "prompt": "Trong một phân tử CO₂ có bao nhiêu nguyên tử oxi?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Chỉ số 2 sau O cho biết có hai nguyên tử oxi.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardDeck": false
+    },
+    {
+      "questionId": "Q-07",
+      "linkedCardId": "CARD-043",
+      "cardName": "Thử thách: Biến đổi",
+      "prompt": "Hiện tượng nào sau đây là biến đổi hóa học?",
+      "options": [
+        "Nước đá tan",
+        "Thủy tinh vỡ",
+        "Sắt bị gỉ",
+        "Đường tan trong nước"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Sắt gỉ tạo thành chất mới nên là biến đổi hóa học.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardDeck": false
+    },
+    {
+      "questionId": "Q-08",
+      "linkedCardId": "CARD-044",
+      "cardName": "Thử thách: Dung dịch",
+      "prompt": "Dung dịch có pH nhỏ hơn 7 thường có môi trường gì?",
+      "options": [
+        "Axit",
+        "Bazơ",
+        "Trung tính",
+        "Không có tính chất nào"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Theo thang pH phổ thông, pH nhỏ hơn 7 là môi trường axit.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardDeck": false
+    },
+    {
+      "questionId": "Q-09",
+      "linkedCardId": "CARD-045",
+      "cardName": "Thử thách: Kim loại",
+      "prompt": "Chất nào sau đây là kim loại?",
+      "options": [
+        "Lưu huỳnh",
+        "Đồng",
+        "Oxi",
+        "Cacbon"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Đồng (Cu) là kim loại, có khả năng dẫn điện và dẫn nhiệt.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardDeck": false
+    },
+    {
+      "questionId": "Q-10",
+      "linkedCardId": "CARD-046",
+      "cardName": "Thử thách: Bảo toàn",
+      "prompt": "Trong phản ứng hóa học, tổng khối lượng các chất trong hệ kín được bảo toàn theo định luật nào?",
+      "options": [
+        "Định luật bảo toàn khối lượng",
+        "Định luật Ôm",
+        "Định luật phản xạ",
+        "Định luật truyền nhiệt"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Trong hệ kín, tổng khối lượng chất tham gia bằng tổng khối lượng sản phẩm.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardDeck": false
+    },
+    {
+      "questionId": "Q-11",
+      "linkedCardId": "CARD-047",
+      "cardName": "Thử thách: Oxit",
+      "prompt": "Oxit là hợp chất của oxi với:",
+      "options": [
+        "Một nguyên tố khác",
+        "Chỉ hiđro",
+        "Chỉ kim loại",
+        "Hai kim loại"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Oxit là hợp chất gồm hai nguyên tố, trong đó có một nguyên tố là oxi.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardDeck": false
+    },
+    {
+      "questionId": "Q-12",
+      "linkedCardId": "CARD-048",
+      "cardName": "Thử thách: Không khí",
+      "prompt": "Khí nào chiếm tỉ lệ thể tích lớn nhất trong không khí khô?",
+      "options": [
+        "Oxi",
+        "Nitơ",
+        "Cacbon đioxit",
+        "Hiđro"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Nitơ chiếm khoảng 78% thể tích không khí khô.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardDeck": false
+    }
+  ]
+}

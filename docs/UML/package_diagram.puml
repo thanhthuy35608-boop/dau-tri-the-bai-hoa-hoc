@@ -1,0 +1,51 @@
+@startuml PackageDiagram_3Tiers
+skinparam packageStyle rectangle
+
+package "Presentation Tier" {
+  [ChemistryCardGame.Client\n(React + TS + Vite\nUI & AudioManager)] as Client
+  [ChemistryCardGame.WebApi\n(REST Controllers, MatchHub,\nTimers, Composition Root)] as WebApi
+}
+
+package "Application Tier" {
+  package "TV1 Application" {
+    [MatchApplicationService]
+  }
+  package "TV2 Application" {
+    [AuthAndProfileService]
+    [RoomAndMatchmakingService]
+    [Application Ports\n(IPlayerRepository, IMatchRepository, IMatchSessionStore)]
+  }
+}
+
+package "Core Domain Tier (Pure C# - 0 UI/Web/EF)" {
+  package "TV1 Gameplay Domain" {
+    [RuleEngine, TurnManager, DuelBoard,\nSynthesisResolver, CombatResolver,\nEffectResolver, QuestionResolver]
+  }
+  package "TV2 Online/Deck/AI Domain" {
+    [PlayerAccount, MatchRoom, RoomCode,\nDeckCatalog, DeckShuffler,\nMatchmakingEngine, IAiStrategy]
+  }
+}
+
+package "Contracts (Shared Bridge)" {
+  [Enums, DTOs, SnapshotDtos,\nMatchEvents, IRandomProvider,\nIClock, ISaveStorage, IMatchEventPublisher]
+}
+
+package "Infrastructure Tier" {
+  [SqlitePlayerRepository & AppDbContext\nJsonCatalogLoader, JsonSaveStorage,\nInMemoryMatchSessionStore, CryptoRandom]
+}
+
+Client --> WebApi : REST + SignalR
+WebApi --> [MatchApplicationService]
+WebApi --> [AuthAndProfileService]
+WebApi --> [RoomAndMatchmakingService]
+WebApi --> [SqlitePlayerRepository & AppDbContext\nJsonCatalogLoader, JsonSaveStorage,\nInMemoryMatchSessionStore, CryptoRandom] : DI Wiring
+
+[MatchApplicationService] --> [TV1 Gameplay Domain]
+[MatchApplicationService] --> [TV2 Online/Deck/AI Domain]
+[RoomAndMatchmakingService] --> [TV2 Online/Deck/AI Domain]
+[RoomAndMatchmakingService] --> [TV1 Gameplay Domain] : IRuleEngine
+
+[SqlitePlayerRepository & AppDbContext\nJsonCatalogLoader, JsonSaveStorage,\nInMemoryMatchSessionStore, CryptoRandom] ..|> [Application Ports\n(IPlayerRepository, IMatchRepository, IMatchSessionStore)]
+[TV1 Gameplay Domain] --> [Contracts (Shared Bridge)]
+[TV2 Online/Deck/AI Domain] --> [Contracts (Shared Bridge)]
+@enduml

@@ -1,0 +1,19 @@
+@startuml StateMachine_MatchRoom_TV2
+[*] --> Waiting : CreatePrivateRoom() / RoomCode (6 chars)
+
+state Waiting : Host trong phòng (1/2)
+state Ready : Đủ 2 người (2/2), chờ Ready
+state Playing : Đã tạo MatchSession đang đấu
+state Completed : Kết thúc trận, lưu MatchHistory
+state Closed : Phòng đóng / hết người
+
+Waiting --> Ready : Join(guest) [NotExpired & !SelfJoin & Count < 2]
+Waiting --> Closed : Leave(host) [Count == 0] or Expired
+
+Ready --> Waiting : Leave(guest) / ResetReady
+Ready --> Playing : SetReady(true) [AllParticipantsReady] / StartMatch()
+
+Playing --> Completed : MatchCompleted / MarkCompleted()
+Waiting -[#red,dashed]-> Waiting : [Guard Reject] Join(host) -> RoomAccessDeniedException
+Playing -[#red,dashed]-> Playing : [Guard Reject] Leave() -> RoomAccessDeniedException
+@enduml

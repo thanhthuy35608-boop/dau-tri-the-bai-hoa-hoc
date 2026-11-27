@@ -1,0 +1,37 @@
+@startuml Sequence_PlayAndSynthesize_TV1
+actor Player
+participant "BattleArenaPage\n(React)" as UI
+participant "MatchesController /\nMatchHub" as API
+participant "MatchApplicationService" as App
+participant "RuleEngine" as Engine
+participant "TurnManager" as Turn
+participant "SynthesisResolver" as Synth
+participant "MatchEventPublisher" as Pub
+
+Player -> UI : Xác nhận Tổng hợp (H + O -> H2O)
+UI -> API : POST /api/matches/{id}/action (SynthesizeCompoundCommand)
+API -> App : ExecuteActionAsync(playerId, request)
+App -> Engine : ExecuteAction(session, playerId, request, utcNow)
+Engine -> Engine : TickTimeouts(session, utcNow)
+Engine -> Engine : EnsureActionAuthorized(playerId, actionId)
+Engine -> Turn : GuardAction(session, playerId, SynthesizeCompound)
+
+alt Sai pha / Ngoài lượt / Trùng ActionId
+  Turn --> Engine : throw MatchRuleViolationException / DuplicateActionException
+  Engine --> API : HTTP 400 / 409 (ActionExecutionResultDto Succeeded=false)
+  API --> UI : Hiện thông báo lỗi tiếng Việt
+else Hợp lệ
+  Engine -> Synth : Resolve(player, "CARD-026", [H, O], null, rules)
+  alt Thiếu nguyên tố / thiếu Cân Bằng / hết 5 ô sân
+    Synth --> Engine : throw MatchRuleViolationException (0 lá bị trừ)
+    Engine --> UI : Hoàn nguyên nguyên liệu, báo lỗi
+  else Đủ điều kiện (Giao dịch nguyên tử)
+    Synth -> Synth : Trừ H, O vào Graveyard + Đặt H2O lên sân + Ghi SacrificeRecord
+    Synth --> Engine : SynthesisResolutionResult
+    Engine -> Pub : Publish(CompoundSynthesizedEvent)
+    Engine --> App : summary
+    App -> API : NotifyMatchUpdatedAsync(viewA, viewB)
+    API --> UI : MatchViewDto mới + Phát SFX Tổng hợp
+  end
+end
+@enduml

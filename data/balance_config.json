@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "2.2.0",
+  "matchmaking": {
+    "baseRatingWindow": 150,
+    "windowExpansionPerSecond": 15,
+    "maxRatingWindow": 1000,
+    "initialRating": 1000,
+    "winRatingDelta": 25,
+    "lossRatingDelta": -20,
+    "drawRatingDelta": 5,
+    "rankTiers": [
+      { "name": "Đồng III", "minRating": 0 },
+      { "name": "Đồng II", "minRating": 950 },
+      { "name": "Đồng I", "minRating": 1050 },
+      { "name": "Bạc III", "minRating": 1150 },
+      { "name": "Bạc II", "minRating": 1250 },
+      { "name": "Bạc I", "minRating": 1350 },
+      { "name": "Vàng", "minRating": 1500 }
+    ]
+  },
+  "ai": {
+    "easyThinkDelayMs": 350,
+    "hardThinkDelayMs": 450,
+    "hardMaxSearchMs": 1500,
+    "hardWeights": {
+      "lpAdvantage": 1.2,
+      "boardAtkTotal": 0.9,
+      "boardDefTotal": 0.5,
+      "synthesisBonus": 420,
+      "directAttackBonus": 350,
+      "challengeBonus": 180,
+      "destructionBonus": 280
+    }
+  },
+  "cardModifiers": {
+    "oxiAtkBuff": 200,
+    "natriDirectBonusLp": 300,
+    "nhomAcidDamageReduction": 200,
+    "kemAcidReflectLp": 200,
+    "satRustDefBuff": 200,
+    "dongAcidDefBuff": 200,
+    "luuHuynhFeAtkBuff": 200,
+    "axitLoangLpDamage": 300,
+    "mgoSelfDefBuff": 200,
+    "fe2o3SelfDefBuff": 200,
+    "hclVsMetalAtkBuff": 200,
+    "caco3DefenseBuff": 200,
+    "cuso4FeDefDebuff": 200
+  }
+}

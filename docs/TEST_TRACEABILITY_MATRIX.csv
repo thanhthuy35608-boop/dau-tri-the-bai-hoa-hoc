@@ -1,0 +1,35 @@
+TC-ID,TV,Type,Rule / Requirement,Target Class / Method,Verification Method,Status
+TC-U01,TV1,Unit (BVA),0 <= LP <= 5000 & no negative damage,LifePointManager.ApplyDamage/Heal,Core.Tests/Tv1GameplayTests,PASS
+TC-U02,TV1,Unit (BVA),Max 5 Monster slots & 2 Spell/Trap slots,DuelBoard.PlaceMonster/PlaceSpellTrap,Core.Tests/Tv1GameplayTests,PASS
+TC-U03,TV1,Unit (EP),Simple synthesis H + O -> H2O without Balance,SynthesisResolver.Resolve,Core.Tests/Tv1GameplayTests,PASS
+TC-U04,TV1,Unit (Atomic),Complex synthesis Fe2O3 requires Balance & rolls back on missing element,SynthesisResolver.Resolve,Core.Tests/Tv1GameplayTests,PASS
+TC-U05,TV1,Unit (Rule),MgO requires Đun nóng unlocked in turn,RuleEngine.ExecuteAction,Core.Tests/Tv1GameplayTests,PASS
+TC-U06,TV1,Unit (Rule),Natri cannot target H2O & deals +300 bonus direct LP,CombatResolver.Resolve,Core.Tests/Tv1GameplayTests,PASS
+TC-U07,TV1,Unit (BVA),Attack vs Defense reflects DEF-ATK & locks position change,CombatResolver.Resolve,Core.Tests/Tv1GameplayTests,PASS
+TC-U08,TV1,Unit (State),TurnManager blocks Attack in Action & Place in Battle,TurnManager.GuardAction,Core.Tests/Tv1GameplayTests,PASS
+TC-U09,TV1,Unit (Combo),Dilute Acid vs Zn reflect & NaOH+Neutralize Trap cancel,EffectResolver / DefaultEffectFactory,Core.Tests/Tv1GameplayTests,PASS
+TC-U10,TV1,Unit (Combo),Electrolysis returns Compound to Extra & ingredients to Hand,ElectrolysisSpellEffectStrategy,Core.Tests/Tv1GameplayTests,PASS
+TC-U11,TV1,Unit (Security),Challenge 20s +300 LP lock once & reject duplicate answer,QuestionResolver / RuleEngine,Core.Tests/Tv1GameplayTests,PASS
+TC-U12,TV1,Unit (Idempotency),Duplicate ActionId throws DuplicateActionException,MatchSession.EnsureActionAuthorized,Core.Tests/Tv1GameplayTests,PASS
+TC-U13,TV1,Unit (LSP/OCP),Custom ICardEffectStrategy runs polymorphically via factory,DefaultEffectFactory / EffectResolver,Core.Tests/Tv1GameplayTests,PASS
+TC-U14,TV2,Unit (Deck),Validates 40 Main + 20 Extra Standard Deck V2.2,StandardDeckValidator.Validate,Core.Tests/Tv2OnlineAndDeckTests,PASS
+TC-U15,TV2,Unit (Deck),Backup card (Ag) rejected in Standard Deck,StandardDeckValidator.Validate,Core.Tests/Tv2OnlineAndDeckTests,PASS
+TC-U16,TV2,Unit (Algo),Fisher-Yates O(n) independent shuffle preserves 40 instances,DeckShuffler.Shuffle,Core.Tests/Tv2OnlineAndDeckTests,PASS
+TC-U17,TV2,Unit (Algo),Matchmaking expands rating window & avoids self/duplicate pair,MatchmakingEngine.Match,Core.Tests/Tv2OnlineAndDeckTests,PASS
+TC-U18,TV2,Unit (State),MatchRoom enforces RoomCode format, no self-join, max 2 players,MatchRoom / RoomCode,Core.Tests/Tv2OnlineAndDeckTests,PASS
+TC-U19,TV2,Unit (Invariant),PlayerRank updates tier/rating without touching combat stats,PlayerAccount.RecordMatchOutcome,Core.Tests/Tv2OnlineAndDeckTests,PASS
+TC-U20,TV2,Unit (Security),Projection hides opponent hand & unanswered challenge answer,MatchViewProjector.ProjectFor,Core.Tests/Tv2OnlineAndDeckTests,PASS
+TC-U21,TV2,Unit (Snapshot),Snapshot round-trip preserves 5/2 slots & rejects bad version,MatchSnapshotMapper,Core.Tests/Tv2OnlineAndDeckTests,PASS
+TC-U22,TV2,Unit (Strategy),Easy & Hard AI generate legal moves from public view only,AiStrategyFactory / HardAiStrategy,Core.Tests/Tv2OnlineAndDeckTests,PASS
+TC-U23,TV2,Unit (OCP),Custom IAiStrategy registered without modifying context,AiStrategyFactory,Core.Tests/Tv2OnlineAndDeckTests,PASS
+TC-U24,TV2,Unit (Timeout),30-minute match timeout resolves by LP then board total ATK,RuleEngine.TickTimeouts,Core.Tests/Tv2OnlineAndDeckTests,PASS
+TC-U25,TV2,Unit (App),Auth register/login + audio volume clamp 0..1,AuthAndProfileService,Application.Tests,PASS
+TC-U26,TV1+TV2,Unit (App),PrivateRoom -> StartMatch -> Forfeit -> Rematch clean state,RoomAndMatchmakingService,Application.Tests,PASS
+TC-I01,TV2+TV1,Integration,Save/Load JSON round-trip preserves 5 Monster & 2 Spell/Trap slots,JsonSaveStorage + MatchSnapshotMapper,IntegrationTests,PASS
+TC-I02,TV2,Integration,Corrupt JSON & missing fields throw SaveCorruptedException,JsonSaveStorage + MatchSnapshotMapper,IntegrationTests,PASS
+TC-I03,TV1+TV2,Integration,Private Room end-to-end (Register->Join->Ready->Play->EndTurn),WebApi + SignalR/REST + Core,IntegrationTests,PASS
+TC-I04,TV2+TV1,Integration,QuickMatch queue pairs 2 players into MatchSession,RoomsController + MatchmakingEngine,IntegrationTests,PASS
+TC-I05,TV2+TV1,Integration,Practice AI Hard executes turn & saves MatchHistory to SQLite,RoomsController + SqliteMatchRepository,IntegrationTests,PASS
+TC-R01,TV1,Regression,BUG-001: Third player blocked from submitting actions,MatchSession.EnsureActionAuthorized,IntegrationTests,PASS
+TC-R02,TV1+TV2,Regression,BUG-002: 2nd Spell/Trap slot works across turns without overwrite,DuelBoard.SpellTrapSlots,IntegrationTests,PASS
+TC-R03,TV1,Regression,BUG-003: Direct attack blocked when opponent has card in Slot 5,CombatResolver.Resolve,IntegrationTests,PASS

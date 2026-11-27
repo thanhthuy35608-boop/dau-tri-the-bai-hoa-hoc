@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ChemistryCardGame.Application/ChemistryCardGame.Application.csproj" />
+    <Project Path="src/ChemistryCardGame.Contracts/ChemistryCardGame.Contracts.csproj" />
+    <Project Path="src/ChemistryCardGame.Core/ChemistryCardGame.Core.csproj" />
+    <Project Path="src/ChemistryCardGame.Infrastructure/ChemistryCardGame.Infrastructure.csproj" />
+    <Project Path="src/ChemistryCardGame.WebApi/ChemistryCardGame.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ChemistryCardGame.Application.Tests/ChemistryCardGame.Application.Tests.csproj" />
+    <Project Path="tests/ChemistryCardGame.Core.Tests/ChemistryCardGame.Core.Tests.csproj" />
+    <Project Path="tests/ChemistryCardGame.IntegrationTests/ChemistryCardGame.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

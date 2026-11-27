@@ -1,0 +1,38 @@
+@startuml StateMachine_TurnPhase_TV1
+[*] --> Action : CreateMatch() / DrawPhase auto-draw
+
+state "TurnPhase.Draw" as Draw {
+  Draw : Server tự rút 1 lá (trừ Turn 1 người đi trước)
+}
+
+state "TurnPhase.Action" as Action {
+  Action : Đặt <=1 Nguyên tố (5 ô sân)
+  Action : Đặt/Kích hoạt <=1 Phép/Bẫy (2 ô)
+  Action : Tổng hợp Extra Deck / Thử Thách 20s
+  Action : Đổi thế (1 lần/lá trước tấn công)
+}
+
+state "TurnPhase.Battle" as Battle {
+  Battle : Mỗi lá thế Công tấn công <=1 lần
+  Battle : Cấm Đặt bài / Tổng hợp / Đổi thế
+}
+
+state "TurnPhase.Ended" as Ended {
+  Ended : MatchStatus = Completed
+}
+
+Draw --> Action : [MainDeck > 0] / Vào pha Hành động
+Draw --> Ended : [MainDeck == 0] / CompleteByDeckOut()
+
+Action --> Battle : AdvanceToBattle [ActivePlayer & NoPendingChallenge]
+Action --> Ended : EndTurn/Attack/Forfeit [OpponentLP == 0 or Timeout30m]
+Action --> Draw : EndTurn [Status == Playing] / AdvanceTurn()
+
+Battle --> Draw : EndTurn [Status == Playing] / AdvanceTurn()
+Battle --> Ended : Attack / Forfeit [LP == 0 or Timeout30m]
+
+' Forbidden transitions guarded by TurnManager:
+Action -[#red,dashed]-> Action : [Guard Reject] Attack() -> MatchRuleViolationException
+Battle -[#red,dashed]-> Battle : [Guard Reject] PlaceElement() / Synthesize() / ChangePosition() -> MatchRuleViolationException
+Ended --> [*]
+@enduml

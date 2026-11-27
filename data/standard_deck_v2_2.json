@@ -1,0 +1,351 @@
+{
+  "schemaVersion": "2.2.0",
+  "deckId": "StandardDeckV2_2",
+  "deckName": "Bộ bài chuẩn 1v1 – V2.2",
+  "mainDeckCount": 40,
+  "extraDeckCount": 20,
+  "mainDeck": [
+    {
+      "cardId": "CARD-001",
+      "originalCode": 1,
+      "name": "Hiđro",
+      "quantity": 3,
+      "figmaCopyCodes": [
+        "HC22-M001",
+        "HC22-M002",
+        "HC22-M003"
+      ]
+    },
+    {
+      "cardId": "CARD-002",
+      "originalCode": 2,
+      "name": "Oxi",
+      "quantity": 3,
+      "figmaCopyCodes": [
+        "HC22-M004",
+        "HC22-M005",
+        "HC22-M006"
+      ]
+    },
+    {
+      "cardId": "CARD-003",
+      "originalCode": 3,
+      "name": "Cacbon",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-M007",
+        "HC22-M008"
+      ]
+    },
+    {
+      "cardId": "CARD-004",
+      "originalCode": 4,
+      "name": "Natri",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-M009",
+        "HC22-M010"
+      ]
+    },
+    {
+      "cardId": "CARD-005",
+      "originalCode": 5,
+      "name": "Clo",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-M011",
+        "HC22-M012"
+      ]
+    },
+    {
+      "cardId": "CARD-006",
+      "originalCode": 6,
+      "name": "Magiê",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-M013",
+        "HC22-M014"
+      ]
+    },
+    {
+      "cardId": "CARD-007",
+      "originalCode": 7,
+      "name": "Nhôm",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-M015",
+        "HC22-M016"
+      ]
+    },
+    {
+      "cardId": "CARD-008",
+      "originalCode": 8,
+      "name": "Kẽm",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-M017",
+        "HC22-M018"
+      ]
+    },
+    {
+      "cardId": "CARD-009",
+      "originalCode": 9,
+      "name": "Sắt",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-M019",
+        "HC22-M020"
+      ]
+    },
+    {
+      "cardId": "CARD-010",
+      "originalCode": 10,
+      "name": "Đồng",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-M021",
+        "HC22-M022"
+      ]
+    },
+    {
+      "cardId": "CARD-013",
+      "originalCode": 13,
+      "name": "Lưu huỳnh",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M023"
+      ]
+    },
+    {
+      "cardId": "CARD-014",
+      "originalCode": 14,
+      "name": "Canxi",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M024"
+      ]
+    },
+    {
+      "cardId": "CARD-017",
+      "originalCode": 17,
+      "name": "Đun nóng",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M025"
+      ]
+    },
+    {
+      "cardId": "CARD-018",
+      "originalCode": 18,
+      "name": "Axit loãng",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-M026",
+        "HC22-M027"
+      ]
+    },
+    {
+      "cardId": "CARD-019",
+      "originalCode": 19,
+      "name": "Điện phân",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M028"
+      ]
+    },
+    {
+      "cardId": "CARD-020",
+      "originalCode": 20,
+      "name": "Quỳ tím",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M029"
+      ]
+    },
+    {
+      "cardId": "CARD-022",
+      "originalCode": 22,
+      "name": "Trung hòa",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M030"
+      ]
+    },
+    {
+      "cardId": "CARD-023",
+      "originalCode": 23,
+      "name": "Ngăn gỉ",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M031"
+      ]
+    },
+    {
+      "cardId": "CARD-024",
+      "originalCode": 24,
+      "name": "Kết tủa",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M032"
+      ]
+    },
+    {
+      "cardId": "CARD-025",
+      "originalCode": 25,
+      "name": "Bảo toàn nguyên tử",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M033"
+      ]
+    },
+    {
+      "cardId": "CARD-036",
+      "originalCode": 36,
+      "name": "Cân Bằng nguyên tử",
+      "quantity": 3,
+      "figmaCopyCodes": [
+        "HC22-M034",
+        "HC22-M035",
+        "HC22-M036"
+      ]
+    },
+    {
+      "cardId": "CARD-037",
+      "originalCode": 37,
+      "name": "Thử thách: Nguyên tử",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M037"
+      ]
+    },
+    {
+      "cardId": "CARD-038",
+      "originalCode": 38,
+      "name": "Thử thách: Kí hiệu",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M038"
+      ]
+    },
+    {
+      "cardId": "CARD-039",
+      "originalCode": 39,
+      "name": "Thử thách: Nước",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M039"
+      ]
+    },
+    {
+      "cardId": "CARD-040",
+      "originalCode": 40,
+      "name": "Thử thách: Đơn chất",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-M040"
+      ]
+    }
+  ],
+  "extraDeck": [
+    {
+      "cardId": "CARD-026",
+      "originalCode": 26,
+      "name": "Nước",
+      "quantity": 3,
+      "figmaCopyCodes": [
+        "HC22-X001",
+        "HC22-X002",
+        "HC22-X003"
+      ]
+    },
+    {
+      "cardId": "CARD-027",
+      "originalCode": 27,
+      "name": "Muối ăn",
+      "quantity": 3,
+      "figmaCopyCodes": [
+        "HC22-X004",
+        "HC22-X005",
+        "HC22-X006"
+      ]
+    },
+    {
+      "cardId": "CARD-028",
+      "originalCode": 28,
+      "name": "Khí cacbonic",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-X007",
+        "HC22-X008"
+      ]
+    },
+    {
+      "cardId": "CARD-029",
+      "originalCode": 29,
+      "name": "Magiê oxit",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-X009",
+        "HC22-X010"
+      ]
+    },
+    {
+      "cardId": "CARD-030",
+      "originalCode": 30,
+      "name": "Sắt(III) oxit",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-X011",
+        "HC22-X012"
+      ]
+    },
+    {
+      "cardId": "CARD-031",
+      "originalCode": 31,
+      "name": "Axit clohiđric",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-X013",
+        "HC22-X014"
+      ]
+    },
+    {
+      "cardId": "CARD-032",
+      "originalCode": 32,
+      "name": "Natri hiđroxit",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-X015",
+        "HC22-X016"
+      ]
+    },
+    {
+      "cardId": "CARD-033",
+      "originalCode": 33,
+      "name": "Canxi cacbonat",
+      "quantity": 2,
+      "figmaCopyCodes": [
+        "HC22-X017",
+        "HC22-X018"
+      ]
+    },
+    {
+      "cardId": "CARD-034",
+      "originalCode": 34,
+      "name": "Đồng(II) sunfat",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-X019"
+      ]
+    },
+    {
+      "cardId": "CARD-035",
+      "originalCode": 35,
+      "name": "Canxi hiđroxit",
+      "quantity": 1,
+      "figmaCopyCodes": [
+        "HC22-X020"
+      ]
+    }
+  ]
+}
