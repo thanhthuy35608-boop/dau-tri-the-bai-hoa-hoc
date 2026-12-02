@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "2.2.0",
+  "defaultRating": 1000,
+  "eloKFactor": 32,
+  "matchmakingBaseRange": 100,
+  "matchmakingExpandStep": 50,
+  "matchmakingExpandIntervalSeconds": 10,
+  "matchmakingMaxRange": 600,
+  "roomCodeLength": 6,
+  "roomCodeAlphabet": "ABCDEFGHJKLMNPQRSTUVWXYZ23456789",
+  "roomExpireMinutes": 15,
+  "reconnectGraceSeconds": 45,
+  "aiMaxThinkMs": 50,
+  "rankTiers": [
+    {
+      "name": "Đồng III",
+      "minRating": 0
+    },
+    {
+      "name": "Đồng II",
+      "minRating": 950
+    },
+    {
+      "name": "Đồng I",
+      "minRating": 1050
+    },
+    {
+      "name": "Bạc III",
+      "minRating": 1150
+    },
+    {
+      "name": "Bạc II",
+      "minRating": 1250
+    },
+    {
+      "name": "Bạc I",
+      "minRating": 1350
+    },
+    {
+      "name": "Vàng II",
+      "minRating": 1500
+    },
+    {
+      "name": "Vàng I",
+      "minRating": 1650
+    },
+    {
+      "name": "Kim Cương",
+      "minRating": 1850
+    }
+  ]
+}

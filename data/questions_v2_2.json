@@ -1,0 +1,943 @@
+{
+  "schemaVersion": "2.2.0",
+  "totalQuestions": 52,
+  "standardChallengeQuestions": 4,
+  "questions": [
+    {
+      "questionCode": "Q-001",
+      "sourceIndex": 1,
+      "cardTitle": "Thử thách: Nguyên tử",
+      "prompt": "Trong nguyên tử trung hòa về điện, số proton và số electron như thế nào?",
+      "options": {
+        "A": "Bằng nhau",
+        "B": "Proton nhiều hơn electron",
+        "C": "Electron nhiều hơn proton",
+        "D": "Không liên quan"
+      },
+      "correctOption": "A",
+      "explanation": "Nguyên tử trung hòa có tổng điện tích dương của proton cân bằng điện tích âm của electron.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-002",
+      "sourceIndex": 2,
+      "cardTitle": "Thử thách: Kí hiệu",
+      "prompt": "Kí hiệu hóa học của oxi là gì?",
+      "options": {
+        "A": "Ox",
+        "B": "O",
+        "C": "Oi",
+        "D": "X"
+      },
+      "correctOption": "B",
+      "explanation": "Kí hiệu hóa học của nguyên tố oxi là O.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-003",
+      "sourceIndex": 3,
+      "cardTitle": "Thử thách: Nước",
+      "prompt": "Công thức hóa học của nước là gì?",
+      "options": {
+        "A": "HO",
+        "B": "H₂O",
+        "C": "H₂O₂",
+        "D": "OH"
+      },
+      "correctOption": "B",
+      "explanation": "Một phân tử nước gồm hai nguyên tử hiđro và một nguyên tử oxi.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-004",
+      "sourceIndex": 4,
+      "cardTitle": "Thử thách: Đơn chất",
+      "prompt": "Chất nào sau đây là đơn chất?",
+      "options": {
+        "A": "Nước",
+        "B": "Muối ăn",
+        "C": "Khí oxi",
+        "D": "Khí cacbonic"
+      },
+      "correctOption": "C",
+      "explanation": "Khí oxi chỉ được tạo nên từ nguyên tố oxi.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-005",
+      "sourceIndex": 5,
+      "cardTitle": "Thử thách: Hợp chất",
+      "prompt": "Chất nào sau đây là hợp chất?",
+      "options": {
+        "A": "Sắt",
+        "B": "Khí hiđro",
+        "C": "Nước",
+        "D": "Khí nitơ"
+      },
+      "correctOption": "C",
+      "explanation": "Nước được tạo bởi hai nguyên tố hiđro và oxi.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-006",
+      "sourceIndex": 6,
+      "cardTitle": "Thử thách: Công thức CO₂",
+      "prompt": "Trong một phân tử CO₂ có bao nhiêu nguyên tử oxi?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4"
+      },
+      "correctOption": "B",
+      "explanation": "Chỉ số 2 sau O cho biết có hai nguyên tử oxi.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-007",
+      "sourceIndex": 7,
+      "cardTitle": "Thử thách: Biến đổi",
+      "prompt": "Hiện tượng nào sau đây là biến đổi hóa học?",
+      "options": {
+        "A": "Nước đá tan",
+        "B": "Thủy tinh vỡ",
+        "C": "Sắt bị gỉ",
+        "D": "Đường tan trong nước"
+      },
+      "correctOption": "C",
+      "explanation": "Sắt gỉ tạo thành chất mới nên là biến đổi hóa học.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-008",
+      "sourceIndex": 8,
+      "cardTitle": "Thử thách: Dung dịch",
+      "prompt": "Dung dịch có pH nhỏ hơn 7 thường có môi trường gì?",
+      "options": {
+        "A": "Axit",
+        "B": "Bazơ",
+        "C": "Trung tính",
+        "D": "Không có tính chất nào"
+      },
+      "correctOption": "A",
+      "explanation": "Theo thang pH phổ thông, pH nhỏ hơn 7 là môi trường axit.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-009",
+      "sourceIndex": 9,
+      "cardTitle": "Thử thách: Kim loại",
+      "prompt": "Chất nào sau đây là kim loại?",
+      "options": {
+        "A": "Lưu huỳnh",
+        "B": "Đồng",
+        "C": "Oxi",
+        "D": "Cacbon"
+      },
+      "correctOption": "B",
+      "explanation": "Đồng (Cu) là kim loại, có khả năng dẫn điện và dẫn nhiệt.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-010",
+      "sourceIndex": 10,
+      "cardTitle": "Thử thách: Bảo toàn",
+      "prompt": "Trong phản ứng hóa học, tổng khối lượng các chất trong hệ kín được bảo toàn theo định luật nào?",
+      "options": {
+        "A": "Định luật bảo toàn khối lượng",
+        "B": "Định luật Ôm",
+        "C": "Định luật phản xạ",
+        "D": "Định luật truyền nhiệt"
+      },
+      "correctOption": "A",
+      "explanation": "Trong hệ kín, tổng khối lượng chất tham gia bằng tổng khối lượng sản phẩm.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-011",
+      "sourceIndex": 11,
+      "cardTitle": "Thử thách: Oxit",
+      "prompt": "Oxit là hợp chất của oxi với:",
+      "options": {
+        "A": "Một nguyên tố khác",
+        "B": "Chỉ hiđro",
+        "C": "Chỉ kim loại",
+        "D": "Hai kim loại"
+      },
+      "correctOption": "A",
+      "explanation": "Oxit là hợp chất gồm hai nguyên tố, trong đó có một nguyên tố là oxi.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-012",
+      "sourceIndex": 12,
+      "cardTitle": "Thử thách: Không khí",
+      "prompt": "Khí nào chiếm tỉ lệ thể tích lớn nhất trong không khí khô?",
+      "options": {
+        "A": "Oxi",
+        "B": "Nitơ",
+        "C": "Cacbon đioxit",
+        "D": "Hiđro"
+      },
+      "correctOption": "B",
+      "explanation": "Nitơ chiếm khoảng 78% thể tích không khí khô.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-013",
+      "sourceIndex": 13,
+      "cardTitle": "Thử thách: Hiđro (H)",
+      "prompt": "Khi đốt cháy khí hiđro (H₂) trong khí oxi (O₂), sản phẩm thu được là gì?",
+      "options": {
+        "A": "Nước (H₂O)",
+        "B": "Khí cacbonic (CO₂)",
+        "C": "Axit clohiđric (HCl)",
+        "D": "Amoniac (NH₃)"
+      },
+      "correctOption": "A",
+      "explanation": "Khí hiđro cháy trong khí oxi tạo thành nước theo phương trình: 2H₂ + O₂ → 2H₂O.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-014",
+      "sourceIndex": 14,
+      "cardTitle": "Thử thách: Oxi (O)",
+      "prompt": "Nhận định nào đúng về vai trò của khí oxi (O₂) đối với sự cháy?",
+      "options": {
+        "A": "Oxi là nhiên liệu trực tiếp sinh nhiệt",
+        "B": "Oxi duy trì sự cháy và là chất oxi hóa trong nhiều phản ứng",
+        "C": "Oxi dùng để dập tắt mọi đám cháy",
+        "D": "Oxi hoàn toàn trơ, không tham gia phản ứng hóa học"
+      },
+      "correctOption": "B",
+      "explanation": "Khí O₂ duy trì sự cháy và đóng vai trò chất oxi hóa; bản thân oxi không phải là nhiên liệu.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-015",
+      "sourceIndex": 15,
+      "cardTitle": "Thử thách: Cacbon (C)",
+      "prompt": "Than chì và kim cương đều được tạo nên từ nguyên tố nào sau đây?",
+      "options": {
+        "A": "Lưu huỳnh (S)",
+        "B": "Nitơ (N)",
+        "C": "Cacbon (C)",
+        "D": "Crom (Cr)"
+      },
+      "correctOption": "C",
+      "explanation": "Than gỗ, than chì và kim cương là các dạng thù hình khác nhau của nguyên tố cacbon (C).",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-016",
+      "sourceIndex": 16,
+      "cardTitle": "Thử thách: Natri (Na)",
+      "prompt": "Kim loại natri (Na) phản ứng rất mạnh với nước (H₂O) tạo thành những sản phẩm nào?",
+      "options": {
+        "A": "NaCl và O₂",
+        "B": "Na₂O và CO₂",
+        "C": "Na₂CO₃ và H₂",
+        "D": "NaOH và khí H₂"
+      },
+      "correctOption": "D",
+      "explanation": "Natri là kim loại kiềm hoạt động rất mạnh, phản ứng với nước tạo dung dịch bazơ NaOH và giải phóng khí H₂.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-017",
+      "sourceIndex": 17,
+      "cardTitle": "Thử thách: Clo (Cl)",
+      "prompt": "Tính chất đặc trưng nào sau đây là của khí clo (Cl₂)?",
+      "options": {
+        "A": "Khí độc, có tính tẩy màu và sát khuẩn",
+        "B": "Khí nhẹ nhất trong tất cả các chất khí",
+        "C": "Chất rắn màu vàng, không mùi",
+        "D": "Kim loại dẫn điện tốt nhất"
+      },
+      "correctOption": "A",
+      "explanation": "Clo là phi kim thuộc nhóm halogen; khí clo độc, có khả năng tẩy màu và sát khuẩn (không được tự ý ngửi).",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-018",
+      "sourceIndex": 18,
+      "cardTitle": "Thử thách: Magiê (Mg)",
+      "prompt": "Khi đốt cháy dây magiê (Mg) trong khí oxi (O₂), sản phẩm rắn màu trắng thu được có công thức là gì?",
+      "options": {
+        "A": "MgCl₂",
+        "B": "MgO",
+        "C": "MgCO₃",
+        "D": "Mg(OH)₂"
+      },
+      "correctOption": "B",
+      "explanation": "Magiê cháy sáng chói trong oxi tạo thành magiê oxit: 2Mg + O₂ → 2MgO.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-019",
+      "sourceIndex": 19,
+      "cardTitle": "Thử thách: Nhôm và Crom",
+      "prompt": "Vì sao kim loại nhôm (Al) và crom (Cr) khá bền, khó bị ăn mòn trong không khí ở điều kiện thường?",
+      "options": {
+        "A": "Vì chúng hoàn toàn không phản ứng với oxi",
+        "B": "Vì chúng ở thể lỏng ở nhiệt độ thường",
+        "C": "Vì trên bề mặt có lớp màng oxit (Al₂O₃, Cr₂O₃) mỏng, bền bảo vệ",
+        "D": "Vì chúng đứng sau vàng trong dãy hoạt động hóa học"
+      },
+      "correctOption": "C",
+      "explanation": "Nhôm và crom tạo lớp màng oxit rất bền và sít chặt trên bề mặt giúp ngăn kim loại bên trong tiếp xúc với môi trường.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-020",
+      "sourceIndex": 20,
+      "cardTitle": "Thử thách: Dãy hoạt động kim loại",
+      "prompt": "Trong các kim loại sau, kim loại nào đứng sau H nên KHÔNG phản ứng với dung dịch HCl loãng?",
+      "options": {
+        "A": "Magiê (Mg)",
+        "B": "Kẽm (Zn)",
+        "C": "Sắt (Fe)",
+        "D": "Đồng (Cu)"
+      },
+      "correctOption": "D",
+      "explanation": "Theo dãy hoạt động hóa học, Cu (cùng Ag, Au) đứng sau H nên không đẩy được H ra khỏi dung dịch HCl loãng.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-021",
+      "sourceIndex": 21,
+      "cardTitle": "Thử thách: Bạc và Vàng",
+      "prompt": "Kim loại tinh khiết nào sau đây có độ dẫn điện cao nhất trong các lá bài nguyên tố?",
+      "options": {
+        "A": "Bạc (Ag)",
+        "B": "Sắt (Fe)",
+        "C": "Canxi (Ca)",
+        "D": "Magiê (Mg)"
+      },
+      "correctOption": "A",
+      "explanation": "Bạc (Ag) có độ dẫn điện cao nhất trong các kim loại tinh khiết, tiếp theo là đồng (Cu).",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-022",
+      "sourceIndex": 22,
+      "cardTitle": "Thử thách: Lưu huỳnh (S)",
+      "prompt": "Khi đun nóng hỗn hợp bột sắt (Fe) và lưu huỳnh (S), hợp chất rắn màu xám đen tạo thành là gì?",
+      "options": {
+        "A": "Fe₂O₃",
+        "B": "FeS",
+        "C": "FeCl₂",
+        "D": "FeSO₄"
+      },
+      "correctOption": "B",
+      "explanation": "Sắt phản ứng với lưu huỳnh khi đun nóng tạo sắt(II) sunfua theo phương trình: Fe + S → FeS.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-023",
+      "sourceIndex": 23,
+      "cardTitle": "Thử thách: Điện phân",
+      "prompt": "Khi thực hiện điện phân nước (H₂O), ta thu được hai đơn chất khí nào?",
+      "options": {
+        "A": "CO₂ và H₂",
+        "B": "N₂ và O₂",
+        "C": "H₂ và O₂",
+        "D": "Cl₂ và H₂"
+      },
+      "correctOption": "C",
+      "explanation": "Điện phân nước là phản ứng phân hủy nước thành khí hiđro và khí oxi: 2H₂O → 2H₂ + O₂.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-024",
+      "sourceIndex": 24,
+      "cardTitle": "Thử thách: Quỳ tím",
+      "prompt": "Khi nhúng giấy quỳ tím lần lượt vào dung dịch HCl và dung dịch NaOH, màu quỳ tím biến đổi như thế nào?",
+      "options": {
+        "A": "HCl làm hóa xanh, NaOH làm hóa đỏ",
+        "B": "Cả hai dung dịch đều làm quỳ tím hóa xanh",
+        "C": "Cả hai dung dịch đều không làm đổi màu quỳ tím",
+        "D": "HCl làm hóa đỏ, NaOH làm hóa xanh"
+      },
+      "correctOption": "D",
+      "explanation": "Quỳ tím là chất chỉ thị axit–bazơ: hóa đỏ trong môi trường axit (HCl) và hóa xanh trong môi trường bazơ (NaOH).",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-025",
+      "sourceIndex": 25,
+      "cardTitle": "Thử thách: Ngăn gỉ sắt",
+      "prompt": "Sắt bị gỉ nhanh nhất khi đồng thời tiếp xúc với hai yếu tố nào trong không khí ẩm?",
+      "options": {
+        "A": "Khí oxi (O₂) và nước (H₂O)",
+        "B": "Khí nitơ (N₂) và khí cacbonic (CO₂)",
+        "C": "Khí hiđro (H₂) và cát khô",
+        "D": "Dầu mỡ và lớp sơn phủ kín"
+      },
+      "correctOption": "A",
+      "explanation": "Gỉ sắt xảy ra khi sắt tiếp xúc đồng thời với oxi và nước; sơn phủ hoặc bôi dầu mỡ giúp ngăn hai yếu tố này.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-026",
+      "sourceIndex": 26,
+      "cardTitle": "Thử thách: Phản ứng trung hòa",
+      "prompt": "Phản ứng trung hòa giữa axit clohiđric (HCl) và natri hiđroxit (NaOH) tạo thành sản phẩm gì?",
+      "options": {
+        "A": "Na₂O và H₂",
+        "B": "NaCl và H₂O",
+        "C": "Na₂CO₃ và CO₂",
+        "D": "NaCl và Cl₂"
+      },
+      "correctOption": "B",
+      "explanation": "Phản ứng trung hòa giữa axit và bazơ luôn tạo thành muối và nước: HCl + NaOH → NaCl + H₂O.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-027",
+      "sourceIndex": 27,
+      "cardTitle": "Thử thách: Phản ứng kết tủa",
+      "prompt": "Chất nào sau đây là kết tủa màu xanh lam đặc trưng thường gặp trong phản ứng trao đổi?",
+      "options": {
+        "A": "AgCl",
+        "B": "CaCO₃",
+        "C": "Cu(OH)₂",
+        "D": "Fe(OH)₃"
+      },
+      "correctOption": "C",
+      "explanation": "Đồng(II) hiđroxit Cu(OH)₂ là chất không tan dạng kết tủa màu xanh lam đặc trưng (AgCl và CaCO₃ trắng, Fe(OH)₃ nâu đỏ).",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-028",
+      "sourceIndex": 28,
+      "cardTitle": "Thử thách: Bảo toàn nguyên tử",
+      "prompt": "Trong mọi phản ứng hóa học, đại lượng nào sau đây luôn được bảo toàn trước và sau phản ứng?",
+      "options": {
+        "A": "Thể tích của mọi chất khí",
+        "B": "Số phân tử của các chất",
+        "C": "Màu sắc của dung dịch",
+        "D": "Số nguyên tử của mỗi nguyên tố"
+      },
+      "correctOption": "D",
+      "explanation": "Trong phản ứng hóa học chỉ có liên kết giữa các nguyên tử thay đổi, còn số nguyên tử của mỗi nguyên tố luôn được bảo toàn.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-029",
+      "sourceIndex": 29,
+      "cardTitle": "Thử thách: Khí cacbonic (CO₂)",
+      "prompt": "Vì sao khí cacbonic (CO₂) thường được dùng trong nhiều bình chữa cháy thông thường?",
+      "options": {
+        "A": "Vì CO₂ không duy trì sự cháy và nặng hơn không khí",
+        "B": "Vì CO₂ cháy mạnh hơn oxi",
+        "C": "Vì CO₂ nhẹ hơn không khí nên bay lên rất nhanh",
+        "D": "Vì CO₂ phản ứng với oxi tạo nước"
+      },
+      "correctOption": "A",
+      "explanation": "CO₂ không cháy, không duy trì sự cháy và nặng hơn không khí nên bao phủ, cách li ngọn lửa với oxi.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-030",
+      "sourceIndex": 30,
+      "cardTitle": "Thử thách: Vôi sống (CaO)",
+      "prompt": "Khi cho vôi sống (CaO) tác dụng với nước (H₂O), hiện tượng và sản phẩm tạo thành là gì?",
+      "options": {
+        "A": "Thu nhiệt mạnh và tạo thành CaCO₃",
+        "B": "Tỏa nhiều nhiệt và tạo thành Ca(OH)₂",
+        "C": "Không xảy ra phản ứng vì CaO không tan",
+        "D": "Giải phóng khí H₂ và tạo thành CaCl₂"
+      },
+      "correctOption": "B",
+      "explanation": "Vôi sống (CaO) tác dụng rất mạnh với nước, tỏa nhiều nhiệt và tạo canxi hiđroxit: CaO + H₂O → Ca(OH)₂.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-031",
+      "sourceIndex": 31,
+      "cardTitle": "Thử thách: Oxit lưỡng tính",
+      "prompt": "Cặp oxit nào sau đây đều là oxit lưỡng tính (vừa tác dụng với axit vừa tác dụng với dung dịch kiềm)?",
+      "options": {
+        "A": "CaO và MgO",
+        "B": "CO₂ và SO₂",
+        "C": "Al₂O₃ và ZnO",
+        "D": "Na₂O và FeO"
+      },
+      "correctOption": "C",
+      "explanation": "Al₂O₃ và ZnO là các oxit lưỡng tính tiêu biểu, phản ứng được với cả dung dịch axit mạnh và dung dịch bazơ mạnh.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-032",
+      "sourceIndex": 32,
+      "cardTitle": "Thử thách: Oxit sắt từ (Fe₃O₄)",
+      "prompt": "Khi đốt cháy dây sắt (Fe) trong bình đựng khí oxi (O₂) dư, oxit nào được tạo thành?",
+      "options": {
+        "A": "FeO",
+        "B": "Fe(OH)₃",
+        "C": "FeS",
+        "D": "Fe₃O₄"
+      },
+      "correctOption": "D",
+      "explanation": "Sắt cháy sáng bắn ra các hạt nhỏ nóng chảy là oxit sắt từ theo phương trình: 3Fe + 2O₂ → Fe₃O₄.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-033",
+      "sourceIndex": 33,
+      "cardTitle": "Thử thách: Đồng(II) oxit (CuO)",
+      "prompt": "Khi dẫn khí H₂ đi qua bột đồng(II) oxit (CuO) màu đen đang đun nóng, chất rắn thu được có màu gì?",
+      "options": {
+        "A": "Màu đỏ của kim loại đồng (Cu)",
+        "B": "Màu xanh lam của CuSO₄",
+        "C": "Màu trắng của MgO",
+        "D": "Màu vàng của lưu huỳnh"
+      },
+      "correctOption": "A",
+      "explanation": "Khí H₂ khử CuO (đen) ở nhiệt độ cao tạo kim loại đồng màu đỏ và hơi nước: CuO + H₂ → Cu + H₂O.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-034",
+      "sourceIndex": 34,
+      "cardTitle": "Thử thách: Cacbon oxit (CO)",
+      "prompt": "Tính chất hóa học quan trọng của khí cacbon oxit (CO) được ứng dụng trong luyện gang thép là gì?",
+      "options": {
+        "A": "Tính tẩy màu mạnh ở nhiệt độ thường",
+        "B": "Tính khử mạnh ở nhiệt độ cao, khử được nhiều oxit kim loại",
+        "C": "Tan rất nhiều trong nước tạo dung dịch axit mạnh",
+        "D": "Tính trung hòa trực tiếp với bazơ NaOH"
+      },
+      "correctOption": "B",
+      "explanation": "CO là oxit trung tính, rất độc nhưng có tính khử mạnh ở nhiệt độ cao, dùng để khử các oxit sắt như Fe₂O₃ trong lò cao.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-035",
+      "sourceIndex": 35,
+      "cardTitle": "Thử thách: Oxit axit và mưa axit",
+      "prompt": "Hai khí oxit axit nào sau đây là nguyên nhân phổ biến gây ra hiện tượng mưa axit?",
+      "options": {
+        "A": "H₂ và N₂",
+        "B": "CO và CH₄",
+        "C": "SO₂ và NO₂",
+        "D": "O₂ và H₂O"
+      },
+      "correctOption": "C",
+      "explanation": "Khí SO₂ và NO₂ khi phát thải vào khí quyển sẽ phản ứng với hơi nước và oxi tạo axit, gây ra mưa axit.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-036",
+      "sourceIndex": 36,
+      "cardTitle": "Thử thách: Lưu huỳnh trioxit (SO₃)",
+      "prompt": "Khi cho lưu huỳnh trioxit (SO₃) tác dụng với nước (H₂O), sản phẩm thu được là axit nào?",
+      "options": {
+        "A": "Axit clohiđric (HCl)",
+        "B": "Axit nitric (HNO₃)",
+        "C": "Axit cacbonic (H₂CO₃)",
+        "D": "Axit sunfuric (H₂SO₄)"
+      },
+      "correctOption": "D",
+      "explanation": "SO₃ là oxit axit của axit sunfuric, phản ứng mạnh với nước theo phương trình: SO₃ + H₂O → H₂SO₄.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-037",
+      "sourceIndex": 37,
+      "cardTitle": "Thử thách: Kẽm tác dụng HCl",
+      "prompt": "Trong phòng thí nghiệm, khi cho kẽm (Zn) tác dụng với dung dịch HCl loãng sẽ tạo ra sản phẩm nào?",
+      "options": {
+        "A": "ZnCl₂ và khí H₂",
+        "B": "ZnO và nước",
+        "C": "Zn(OH)₂ và khí Cl₂",
+        "D": "ZnSO₄ và khí H₂"
+      },
+      "correctOption": "A",
+      "explanation": "Kẽm đứng trước H nên đẩy được hiđro khỏi axit HCl loãng: Zn + 2HCl → ZnCl₂ + H₂↑.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-038",
+      "sourceIndex": 38,
+      "cardTitle": "Thử thách: Axit sunfuric (H₂SO₄)",
+      "prompt": "Dung dịch axit sunfuric loãng (H₂SO₄) KHÔNG phản ứng với chất nào sau đây?",
+      "options": {
+        "A": "Magiê (Mg)",
+        "B": "Đồng (Cu)",
+        "C": "Natri hiđroxit (NaOH)",
+        "D": "Đồng(II) oxit (CuO)"
+      },
+      "correctOption": "B",
+      "explanation": "Đồng đứng sau H trong dãy hoạt động hóa học nên không phản ứng với dung dịch H₂SO₄ loãng (còn Mg, NaOH, CuO đều phản ứng).",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-039",
+      "sourceIndex": 39,
+      "cardTitle": "Thử thách: Axit nitric (HNO₃)",
+      "prompt": "Điểm khác biệt nổi bật của axit nitric (HNO₃) so với dung dịch HCl loãng khi tác dụng với kim loại là gì?",
+      "options": {
+        "A": "HNO₃ không làm đổi màu quỳ tím",
+        "B": "HNO₃ chỉ tác dụng được với natri",
+        "C": "HNO₃ có tính oxi hóa rất mạnh, tác dụng được cả với đồng (Cu) và bạc (Ag)",
+        "D": "HNO₃ là chất rắn không tan trong nước"
+      },
+      "correctOption": "C",
+      "explanation": "HNO₃ là axit có tính oxi hóa rất mạnh, hòa tan được hầu hết kim loại kể cả Cu và Ag (chỉ trừ kim loại quý như Au).",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-040",
+      "sourceIndex": 40,
+      "cardTitle": "Thử thách: Axit yếu kém bền",
+      "prompt": "Axit cacbonic (H₂CO₃) có trong nước giải khát có gas dễ bị phân hủy thành những chất nào?",
+      "options": {
+        "A": "C và H₂O₂",
+        "B": "CO và H₂",
+        "C": "CaCO₃ và H₂O",
+        "D": "CO₂ và H₂O"
+      },
+      "correctOption": "D",
+      "explanation": "H₂CO₃ là axit rất yếu và kém bền, dễ phân hủy ngay thành khí cacbonic và nước: H₂CO₃ ⇌ CO₂↑ + H₂O.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-041",
+      "sourceIndex": 41,
+      "cardTitle": "Thử thách: Nước vôi trong Ca(OH)₂",
+      "prompt": "Khi thổi khí CO₂ vào dung dịch nước vôi trong Ca(OH)₂ thấy xuất hiện vẩn đục trắng là do tạo thành chất nào?",
+      "options": {
+        "A": "Canxi cacbonat (CaCO₃)",
+        "B": "Canxi oxit (CaO)",
+        "C": "Canxi clorua (CaCl₂)",
+        "D": "Natri cacbonat (Na₂CO₃)"
+      },
+      "correctOption": "A",
+      "explanation": "CO₂ phản ứng với dung dịch Ca(OH)₂ tạo kết tủa trắng canxi cacbonat: CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-042",
+      "sourceIndex": 42,
+      "cardTitle": "Thử thách: Nhiệt phân bazơ không tan",
+      "prompt": "Khi nung nóng sắt(III) hiđroxit Fe(OH)₃ màu nâu đỏ đến khối lượng không đổi, thu được chất rắn nào?",
+      "options": {
+        "A": "Sắt kim loại (Fe)",
+        "B": "Sắt(III) oxit (Fe₂O₃)",
+        "C": "Sắt(II) sunfua (FeS)",
+        "D": "Sắt(III) clorua (FeCl₃)"
+      },
+      "correctOption": "B",
+      "explanation": "Bazơ không tan bị nhiệt phân tạo thành oxit tương ứng và nước: 2Fe(OH)₃ → Fe₂O₃ + 3H₂O.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-043",
+      "sourceIndex": 43,
+      "cardTitle": "Thử thách: Sắt(II) hiđroxit Fe(OH)₂",
+      "prompt": "Để kết tủa sắt(II) hiđroxit Fe(OH)₂ (màu trắng xanh) ngoài không khí ẩm một thời gian, màu sắc sẽ biến đổi như thế nào?",
+      "options": {
+        "A": "Chuyển sang màu xanh lam đậm",
+        "B": "Chuyển thành chất khí không màu",
+        "C": "Chuyển dần sang màu nâu đỏ do bị oxi hóa thành Fe(OH)₃",
+        "D": "Giữ nguyên màu trắng xanh vĩnh viễn"
+      },
+      "correctOption": "C",
+      "explanation": "Fe(OH)₂ rất dễ phản ứng với O₂ và H₂O trong không khí chuyển thành Fe(OH)₃ màu nâu đỏ: 4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-044",
+      "sourceIndex": 44,
+      "cardTitle": "Thử thách: Phản ứng thế Fe + CuSO₄",
+      "prompt": "Khi ngâm một chiếc đinh sắt sạch vào dung dịch đồng(II) sunfat (CuSO₄) màu xanh lam, hiện tượng quan sát được là gì?",
+      "options": {
+        "A": "Không có hiện tượng gì xảy ra",
+        "B": "Có khí màu vàng lục thoát ra mạnh",
+        "C": "Xuất hiện kết tủa màu trắng không tan",
+        "D": "Có lớp kim loại đồng màu đỏ bám ngoài đinh sắt và màu xanh dung dịch nhạt dần"
+      },
+      "correctOption": "D",
+      "explanation": "Sắt hoạt động mạnh hơn đồng nên đẩy Cu ra khỏi muối: Fe + CuSO₄ → FeSO₄ + Cu (đồng màu đỏ bám vào sắt).",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-045",
+      "sourceIndex": 45,
+      "cardTitle": "Thử thách: Đá vôi (CaCO₃)",
+      "prompt": "Khi nhỏ dung dịch HCl vào mẫu đá vôi (CaCO₃), có hiện tượng sủi bọt khí không màu. Khí đó là gì?",
+      "options": {
+        "A": "Khí cacbonic (CO₂)",
+        "B": "Khí oxi (O₂)",
+        "C": "Khí clo (Cl₂)",
+        "D": "Khí amoniac (NH₃)"
+      },
+      "correctOption": "A",
+      "explanation": "Muối cacbonat tác dụng với dung dịch axit giải phóng khí CO₂: CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-046",
+      "sourceIndex": 46,
+      "cardTitle": "Thử thách: Nhận biết bằng AgNO₃",
+      "prompt": "Để nhận biết dung dịch muối ăn (NaCl) hoặc axit HCl, người ta thường dùng thuốc thử nào để tạo kết tủa trắng không tan trong axit?",
+      "options": {
+        "A": "Dung dịch NaOH",
+        "B": "Dung dịch bạc nitrat (AgNO₃)",
+        "C": "Nước nguyên chất (H₂O)",
+        "D": "Bột lưu huỳnh (S)"
+      },
+      "correctOption": "B",
+      "explanation": "AgNO₃ phản ứng với NaCl hoặc HCl tạo kết tủa trắng đặc trưng bạc clorua (AgCl) không tan trong axit.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-047",
+      "sourceIndex": 47,
+      "cardTitle": "Thử thách: Baking soda (NaHCO₃)",
+      "prompt": "Muối axit nào sau đây thường được gọi là baking soda, dùng làm bột nở thực phẩm và hỗ trợ giảm axit dạ dày?",
+      "options": {
+        "A": "NaCl",
+        "B": "Na₂SO₄",
+        "C": "NaHCO₃",
+        "D": "NaNO₃"
+      },
+      "correctOption": "C",
+      "explanation": "Natri hiđrocacbonat (NaHCO₃) phản ứng nhẹ với axit tạo khí CO₂ và trung hòa bớt axit HCl dư trong dạ dày.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-048",
+      "sourceIndex": 48,
+      "cardTitle": "Thử thách: Tạo thạch nhũ Ca(HCO₃)₂",
+      "prompt": "Sự hình thành thạch nhũ trong hang đá vôi và lớp cặn trắng dưới đáy ấm đun nước là do muối nào bị phân hủy khi đun nóng?",
+      "options": {
+        "A": "NaCl",
+        "B": "CuSO₄",
+        "C": "AgCl",
+        "D": "Ca(HCO₃)₂"
+      },
+      "correctOption": "D",
+      "explanation": "Canxi hiđrocacbonat tan trong nước, khi đun nóng phân hủy tạo kết tủa CaCO₃, khí CO₂ và H₂O.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-049",
+      "sourceIndex": 49,
+      "cardTitle": "Thử thách: Ứng dụng Al₂(SO₄)₃ và CaCl₂",
+      "prompt": "Muối nào sau đây được dùng làm phèn nhôm để keo tụ cặn bẩn, giúp làm trong nước sinh hoạt?",
+      "options": {
+        "A": "Nhôm sunfat Al₂(SO₄)₃",
+        "B": "Đồng(II) sunfua CuS",
+        "C": "Bạc oxit Ag₂O",
+        "D": "Sắt(II) sunfua FeS"
+      },
+      "correctOption": "A",
+      "explanation": "Nhôm sunfat Al₂(SO₄)₃ (phèn nhôm) tan trong nước giúp kết dính các hạt cặn lơ lửng lắng xuống để làm trong nước.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-050",
+      "sourceIndex": 50,
+      "cardTitle": "Thử thách: Amoniac (NH₃) và muối amoni",
+      "prompt": "Khí amoniac (NH₃) có tính chất đặc trưng nào sau đây?",
+      "options": {
+        "A": "Khí không mùi, không tan trong nước",
+        "B": "Khí có mùi khai đặc trưng, tan rất nhiều trong nước tạo dung dịch làm quỳ tím hóa xanh",
+        "C": "Chất rắn màu đỏ, làm quỳ tím hóa đỏ",
+        "D": "Khí nặng hơn không khí, có tính axit rất mạnh"
+      },
+      "correctOption": "B",
+      "explanation": "NH₃ nhẹ hơn không khí, mùi khai đặc trưng và tan rất nhiều trong nước tạo dung dịch bazơ yếu làm quỳ tím hóa xanh.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-051",
+      "sourceIndex": 51,
+      "cardTitle": "Thử thách: Khí mêtan (CH₄)",
+      "prompt": "Khí mêtan (CH₄) là thành phần chính của khí thiên nhiên và khí biogas. Khi cháy hoàn toàn trong khí oxi, CH₄ tạo ra sản phẩm nào?",
+      "options": {
+        "A": "C và H₂",
+        "B": "CO và H₂O₂",
+        "C": "CO₂ và H₂O",
+        "D": "SO₂ và H₂O"
+      },
+      "correctOption": "C",
+      "explanation": "Khí mêtan là hiđrocacbon đơn giản nhất, cháy tỏa nhiều nhiệt trong oxi tạo khí CO₂ và hơi nước: CH₄ + 2O₂ → CO₂ + 2H₂O.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    },
+    {
+      "questionCode": "Q-052",
+      "sourceIndex": 52,
+      "cardTitle": "Thử thách: Nước oxi già (H₂O₂)",
+      "prompt": "Dung dịch nước oxi già (H₂O₂ loãng) dùng để sát khuẩn vết thương dễ bị phân hủy thành những chất nào?",
+      "options": {
+        "A": "Khí H₂ và khí Cl₂",
+        "B": "Khí CO₂ và nước",
+        "C": "Axit HCl và khí O₂",
+        "D": "Nước (H₂O) và khí oxi (O₂)"
+      },
+      "correctOption": "D",
+      "explanation": "Hiđro peoxit (H₂O₂) dễ bị phân hủy giải phóng khí oxi và nước theo phương trình: 2H₂O₂ → 2H₂O + O₂↑.",
+      "timeLimitSeconds": 20,
+      "rewardLp": 300,
+      "isStandardMatchQuestion": true,
+      "linkedCardCode": "HC22-037"
+    }
+  ]
+}

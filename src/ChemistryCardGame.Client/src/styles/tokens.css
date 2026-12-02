@@ -1,0 +1,71 @@
+/* ============================================================================
+ * DESIGN SYSTEM TOKENS — TRÍCH XUẤT CHÍNH XÁC TỪ FIGMA MCP (4:2, 14:2, 14:27, 14:48)
+ * Tham chiếu: docs/design-audit.md
+ * ============================================================================ */
+
+:root {
+  /* Bề mặt phòng thí nghiệm Sci-Fi */
+  --bg-arena-canvas: #04142e;
+  --bg-card-shell: #101f39;
+  --bg-card-badge: #142b46;
+  --bg-card-formula: #07152e;
+  --bg-card-statbar: #07152c;
+  --bg-panel-glass: rgba(8, 25, 52, 0.9);
+  --bg-panel-soft: rgba(16, 31, 57, 0.88);
+
+  /* Khung kem Hiệu ứng & Kiến thức THCS (Figma 14:48) */
+  --card-ivory-bg: #f1f0e4;
+  --card-ivory-heading: #36526a;
+  --card-ivory-body: #142638;
+  --card-ivory-subhead: #617589;
+  --card-ivory-note: #496075;
+  --card-title-light: #f4f8ff;
+  --card-meta-muted: #9db6d0;
+
+  /* 6 Màu loại thẻ chính xác từ Figma */
+  --cat-element: #48c8fa;
+  --cat-compound: #bc92ff;
+  --cat-spell: #6bf1a6;
+  --cat-trap: #f18bda;
+  --cat-balance: #51f3d2;
+  --cat-challenge: #ffdc66;
+
+  /* 3 Cấp viền đồ họa chuẩn Figma (chỉ phân biệt hình thức, KHÔNG cộng chỉ số) */
+  --tier-bronze: #d99a69;
+  --tier-silver: #cee5f6;
+  --tier-gold: #ffe18a;
+
+  /* HUD, LP & Sân đấu (Figma 4:2) */
+  --lp-opp-track: #070f2a;
+  --lp-opp-border: #4777ab;
+  --lp-opp-fill: #fa504a;
+  --lp-self-track: #071e34;
+  --lp-self-border: #286888;
+  --lp-self-fill: #36f28e;
+
+  --hud-rank-gold: #ffd557;
+  --hud-mode-cream: #fff1af;
+  --hud-clock-gold: #ffed9a;
+  --hud-turn-gold: #ffe275;
+  --hud-turn-sec: #ffe372;
+  --hud-label-ice: #c4e9ff;
+  --hud-safety-ice: #c2def5;
+
+  --slot-monster-bg: rgba(6, 51, 91, 0.85);
+  --slot-monster-border: #83dcff;
+  --slot-deck-bg: #083965;
+  --slot-deck-inner: #063252;
+  --slot-deck-border: #5bddff;
+  --slot-grave-bg: #142341;
+  --slot-grave-border: #9aaed6;
+  --slot-spell-bg: #1b164b;
+  --slot-spell-inner: #231b55;
+  --slot-spell-border: #c78dff;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}

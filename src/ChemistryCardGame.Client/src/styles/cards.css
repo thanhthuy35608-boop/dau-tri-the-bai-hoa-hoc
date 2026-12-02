@@ -1,0 +1,527 @@
+/* ============================================================================
+ * CHEM CARD COMPONENT — BÁM SÁT FIGMA 14:48 (FULL 5:8) & 4:10..4:18 (HAND MINI)
+ * ============================================================================ */
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1200px) {
+  .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Full Figma 14:48 Card (scaled proportionally from 400x640 = 5:8) */
+.chem-card-full {
+  background: var(--bg-card-shell);
+  border: 3px solid var(--tier-color, var(--tier-bronze));
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 0 16px rgba(72, 200, 250, 0.2);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+}
+
+.chem-card-full:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 20px rgba(72, 200, 250, 0.35);
+}
+
+.chem-card-full.modal-size {
+  width: 380px;
+  max-width: 100%;
+  padding: 14px;
+  cursor: default;
+}
+
+.chem-card-full.modal-size:hover {
+  transform: none;
+}
+
+.cc-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cc-tier-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-card-badge);
+  border: 2px solid var(--tier-color, var(--tier-bronze));
+  color: var(--tier-color, var(--tier-bronze));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.chem-card-full.modal-size .cc-tier-badge {
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+}
+
+.cc-title {
+  flex: 1;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--card-title-light);
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chem-card-full.modal-size .cc-title {
+  font-size: 20px;
+}
+
+.cc-formula-box {
+  min-width: 52px;
+  padding: 4px 6px;
+  background: var(--bg-card-formula);
+  border: 1px solid var(--accent-color, var(--cat-element));
+  border-radius: 6px;
+  color: var(--accent-color, var(--cat-element));
+  font-weight: 800;
+  font-size: 13px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.chem-card-full.modal-size .cc-formula-box {
+  min-width: 72px;
+  font-size: 18px;
+  padding: 6px 8px;
+}
+
+.cc-art-frame {
+  width: 100%;
+  aspect-ratio: 372 / 310;
+  border-radius: 6px;
+  border: 1px solid var(--accent-color, var(--cat-element));
+  overflow: hidden;
+  background: #07152e;
+  position: relative;
+}
+
+.cc-art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cc-qty-pill {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(4, 20, 46, 0.88);
+  border: 1px solid var(--tier-color, var(--tier-gold));
+  color: var(--tier-gold);
+  font-weight: 800;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+.cc-stat-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--bg-card-statbar);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.cc-cat-label {
+  color: var(--accent-color, var(--cat-element));
+  font-weight: 800;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.cc-atkdef {
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.cc-ivory-box {
+  background: var(--card-ivory-bg);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.cc-ivory-head {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--card-ivory-heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cc-ivory-effect {
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--card-ivory-body);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.chem-card-full.modal-size .cc-ivory-effect {
+  font-size: 13px;
+  -webkit-line-clamp: unset;
+}
+
+.cc-ivory-sub {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: var(--card-ivory-subhead);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.cc-ivory-know {
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--card-ivory-note);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.chem-card-full.modal-size .cc-ivory-know {
+  font-size: 11.5px;
+  -webkit-line-clamp: unset;
+}
+
+.cc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  padding-top: 2px;
+}
+
+.cc-code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--tier-color, var(--tier-bronze));
+}
+
+.cc-meta {
+  color: var(--card-meta-muted);
+  font-weight: 600;
+}
+
+/* Hand Mini-Card (Figma 4:10..4:18 exact parchment gradient) */
+.hand-mini-card {
+  width: 86px;
+  height: 118px;
+  border-radius: 6px;
+  border: 2px solid var(--accent-color, #6cd8ff);
+  background: linear-gradient(180deg, #fff4cb 0%, var(--hand-via, #e1f5ff) 55%, #cda66b 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6), 0 0 8px rgba(108, 216, 255, 0.45);
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.hand-mini-card:hover {
+  transform: translateY(-7px) scale(1.04);
+  z-index: 10;
+}
+
+.hand-mini-card.selected {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 0 0 2px #fff, 0 0 18px var(--accent-color, #48c8fa);
+  z-index: 12;
+}
+
+.hmc-name {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #142638;
+  line-height: 1.08;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hmc-art {
+  width: 100%;
+  height: 52px;
+  border: 1px solid #705b39;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  background: #07152e;
+}
+
+.hmc-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hmc-symbol {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+.hmc-stats {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #142638;
+  font-family: var(--font-mono);
+}
+
+.hmc-sub {
+  font-size: 8px;
+  font-weight: 600;
+  color: #283839;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Field Monster Card (on 3x2 Arena Slots) */
+.field-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--bg-card-shell);
+  border: 2px solid var(--accent-color, var(--cat-element));
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.field-card.defense-pose {
+  border-color: var(--tier-silver);
+  box-shadow: inset 0 0 12px rgba(206, 229, 246, 0.25);
+}
+
+.field-card.selected {
+  box-shadow: 0 0 0 2px #fff, 0 0 16px var(--hud-turn-gold);
+}
+
+.field-card.targetable {
+  box-shadow: 0 0 0 2px #fa504a, 0 0 18px rgba(250, 80, 74, 0.85);
+  animation: pulseTarget 1.1s infinite;
+}
+
+.field-card.exhausted {
+  opacity: 0.72;
+}
+
+@keyframes pulseTarget {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px #fa504a, 0 0 12px rgba(250, 80, 74, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 3px #ff9a96, 0 0 22px rgba(250, 80, 74, 0.95);
+  }
+}
+
+.fc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.fc-formula {
+  color: var(--accent-color, var(--cat-element));
+  font-size: 11px;
+}
+
+.fc-pos-badge {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 800;
+}
+
+.fc-pos-badge.atk {
+  background: rgba(250, 80, 74, 0.25);
+  color: #ff9c98;
+  border: 1px solid #fa504a;
+}
+
+.fc-pos-badge.def {
+  background: rgba(72, 200, 250, 0.22);
+  color: #b4ebff;
+  border: 1px solid var(--cat-element);
+}
+
+.fc-art {
+  width: 100%;
+  flex: 1;
+  min-height: 52px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(72, 200, 250, 0.35);
+  margin: 2px 0;
+}
+
+.fc-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fc-stats {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--bg-card-statbar);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.fc-mod-dot {
+  position: absolute;
+  bottom: 24px;
+  right: 5px;
+  background: rgba(255, 226, 117, 0.92);
+  color: #142638;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+/* Mặt sau bài phòng thủ úp của đối thủ (giấu 100% danh tính) */
+.field-card.face-down-defense {
+  background: linear-gradient(145deg, #07224b 0%, #103b75 50%, #051633 100%);
+  border: 2px solid #5bddff;
+  box-shadow: inset 0 0 18px rgba(91, 221, 255, 0.3), 0 0 12px rgba(17, 130, 215, 0.45);
+  padding: 5px;
+}
+
+.fc-facedown-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  border: 1px dashed rgba(145, 232, 255, 0.65);
+  background: radial-gradient(circle at center, rgba(44, 152, 235, 0.28) 0%, rgba(5, 19, 44, 0.85) 75%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.fc-facedown-badge {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #b4ebff;
+  background: rgba(8, 43, 86, 0.9);
+  border: 1px solid rgba(91, 221, 255, 0.55);
+  padding: 1px 6px;
+  border-radius: 99px;
+  letter-spacing: 0.04em;
+}
+
+.fc-facedown-emblem {
+  width: 38px;
+  height: 38px;
+  filter: drop-shadow(0 0 8px rgba(91, 221, 255, 0.75));
+}
+
+.fc-facedown-q {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 8px rgba(91, 221, 255, 0.9);
+}
+
+.fc-facedown-sub {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #9ecce8;
+}
+
+/* Bài phòng thủ úp của CHÍNH BẠN (bạn nhìn thấy mờ nhẹ + nhãn ÚP để biết đối phương không thấy) */
+.field-card.own-facedown {
+  border-style: dashed;
+  border-color: #7ee3ff;
+  box-shadow: inset 0 0 16px rgba(91, 221, 255, 0.25);
+}
+
+.field-card.own-facedown .fc-art {
+  position: relative;
+}
+
+.field-card.own-facedown .fc-art img {
+  filter: brightness(0.78) saturate(0.88);
+}
+
+.fc-own-hidden-tag {
+  position: absolute;
+  inset: auto 4px 4px 4px;
+  text-align: center;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #e6f9ff;
+  background: rgba(5, 25, 58, 0.88);
+  border: 1px solid rgba(91, 221, 255, 0.65);
+  border-radius: 3px;
+  padding: 1px 3px;
+}
