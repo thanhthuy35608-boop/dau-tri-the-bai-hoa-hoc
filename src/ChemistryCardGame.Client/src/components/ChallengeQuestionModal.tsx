@@ -52,7 +52,7 @@ export function ChallengeQuestionModal({
                   ❓ THỬ THÁCH HÓA HỌC · {prompt.questionCode} ({prompt.cardTitle})
                 </h3>
                 <p className="muted-text">
-                  Rút ngẫu nhiên 1/100 câu hỏi THCS · Trả lời đúng trong 20 giây: +{prompt.rewardLp} LP (tối đa 5.000 LP)
+                  Rút ngẫu nhiên 1/500 câu hỏi THCS · Trả lời đúng trong 20 giây: +{prompt.rewardLp} LP (tối đa 5.000 LP)
                 </p>
               </div>
               <div

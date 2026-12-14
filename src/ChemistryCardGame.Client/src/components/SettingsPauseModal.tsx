@@ -300,11 +300,11 @@ export function SettingsPauseModal({
 
         <div className="lab-panel" style={{ padding: 14, fontSize: 12.5, lineHeight: 1.6 }}>
           <div className="form-label" style={{ marginBottom: 6, color: 'var(--hud-rank-gold)' }}>
-            Tóm tắt Luật chuẩn (224 thẻ · 100 câu hỏi THCS)
+            Tóm tắt Luật chuẩn (250 thẻ · 500 câu hỏi THCS)
           </div>
           • <strong>Bộ bài thi đấu 40 lá chuẩn:</strong> đúng <strong>32 Nguyên tố + 5 Bài Phép (gồm CB-∞) + 3 Bài Bẫy</strong> (0 Hợp chất trong bộ bài chính).
           <br />• <strong>Bàn đấu đối xứng, +1 lá cuối lượt &amp; Mức trần 6 lá:</strong> <strong>5 ô Nguyên tố/Hợp chất + 2 ô Phép/Bẫy</strong>; rút bù tức thì về đủ <strong>5 lá</strong> trong lượt và <strong>phát thêm +1 lá sau mỗi lượt đánh</strong>. Mức trần tối đa <strong>6 lá (Max = 6)</strong> — nếu vượt <strong>6 lá</strong>, hệ thống kích hoạt ngay <strong>pha Bỏ bài thừa</strong> (chọn bỏ vào Mộ hoặc xác nhận lá cũ nhất được đề xuất đến khi còn 6 lá).
-          <br />• <strong>Tổng hợp chọn nguyên liệu trước:</strong> ghép thành công lần đầu sẽ <strong>mở khóa vĩnh viễn</strong> hợp chất trong Bộ sưu tập (188 chất).
+          <br />• <strong>Tổng hợp chọn nguyên liệu trước &amp; Giới hạn trên sân:</strong> được phép tổng hợp lại nhiều lần cùng 1 loại hợp chất khi lá cũ rời sân, nhưng <strong>tối đa 1 lá cùng tên trên sân mỗi người tại một thời điểm</strong>; ghép thành công lần đầu sẽ <strong>mở khóa vĩnh viễn</strong> hợp chất trong Bộ sưu tập (214 chất).
         </div>
       </div>
     </div>

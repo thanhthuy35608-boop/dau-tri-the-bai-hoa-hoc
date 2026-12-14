@@ -13,6 +13,7 @@
   "maxChallengesPerMatch": 5,
   "maxElementFieldSlots": 5,
   "maxSpellTrapSlots": 2,
+  "maxSameCompoundOnField": 1,
   "maxNormalElementPlaysPerTurn": 1,
   "maxSpellOrTrapPlaysPerTurn": 1,
   "maxPositionChangesPerCardPerTurn": 1,

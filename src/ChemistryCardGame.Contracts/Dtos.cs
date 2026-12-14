@@ -141,7 +141,7 @@ public sealed record PlayerProfileDto(
     int CurrentWinStreak = 0,
     int BestWinStreak = 0,
     int UnlockedCompoundCount = 0,
-    int TotalCompoundCount = 188,
+    int TotalCompoundCount = 214,
     string RankIcon = "🥉",
     string RankColorHex = "#cd7f32",
     string? NextRankName = null,

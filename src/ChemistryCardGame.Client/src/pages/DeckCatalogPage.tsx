@@ -270,7 +270,7 @@ export function DeckCatalogPage() {
   }, [cards, search, classFilter]);
 
   const unlockedCount = collection?.unlockedCount ?? 0;
-  const totalCompounds = collection?.totalCompounds ?? 188;
+  const totalCompounds = collection?.totalCompounds ?? 214;
   const unlockPct = Math.round((unlockedCount / Math.max(1, totalCompounds)) * 100);
 
   return (
@@ -278,7 +278,7 @@ export function DeckCatalogPage() {
       <div className="lab-panel" style={{ marginBottom: 18 }}>
         <div className="lab-panel-header">
           <div>
-            <h2 className="section-title">🃏 BỘ BÀI 40 LÁ &amp; BỘ SƯU TẬP KHÁM PHÁ (224 THẺ)</h2>
+            <h2 className="section-title">🃏 BỘ BÀI 40 LÁ &amp; BỘ SƯU TẬP KHÁM PHÁ (250 THẺ)</h2>
             <p className="muted-text">
               Bộ bài thi đấu chuẩn gồm đúng <strong>40 lá (32 Nguyên tố + 5 Bài Phép/CB-∞ + 3 Bài Bẫy)</strong>. Hợp
               chất không đưa vào bộ bài 40 lá mà được <strong>tổng hợp &amp; mở khóa vĩnh viễn</strong> vào Bộ sưu tập!
@@ -614,7 +614,7 @@ export function DeckCatalogPage() {
       )}
 
       {/* ============================================================ */}
-      {/* TAB 2: BỘ SƯU TẬP MỞ KHÓA 188 HỢP CHẤT                        */}
+      {/* TAB 2: BỘ SƯU TẬP MỞ KHÓA 214 HỢP CHẤT                        */}
       {/* ============================================================ */}
       {tab === 'collection' && (
         <>
@@ -625,7 +625,7 @@ export function DeckCatalogPage() {
                   🧪 ĐÃ KHÁM PHÁ {unlockedCount} / {totalCompounds} HỢP CHẤT ({unlockPct}%)
                 </h3>
                 <p className="muted-text" style={{ marginTop: 4 }}>
-                  Tất cả 188 Hợp chất đều có thể tổng hợp ngay trong trận đấu — tổng hợp thành công lần đầu sẽ tự động{' '}
+                  Tất cả 214 Hợp chất đều có thể tổng hợp ngay trong trận đấu — tổng hợp thành công lần đầu sẽ tự động{' '}
                   <strong>mở khóa vĩnh viễn</strong> thẻ vào Bộ sưu tập cá nhân (không tự thêm vào bộ bài 40 lá).
                 </p>
               </div>

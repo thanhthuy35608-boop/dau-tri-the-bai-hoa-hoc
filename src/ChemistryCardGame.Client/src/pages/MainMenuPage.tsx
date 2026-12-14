@@ -77,14 +77,14 @@ export function MainMenuPage({ profile }: { profile: PlayerProfileDto }) {
           <div className="home-glass-panel">
             <div>
               <span className="brand-badge">
-                {profile.role === 'Teacher' ? '👩‍🏫 GIÁO VIÊN' : '🎓 HỌC SINH THCS'} · 224 THẺ &amp; 100 CÂU HỎI
+                {profile.role === 'Teacher' ? '👩‍🏫 GIÁO VIÊN' : '🎓 HỌC SINH THCS'} · 250 THẺ &amp; 500 CÂU HỎI
               </span>
               <h1 className="home-welcome-title" style={{ marginTop: 10 }}>
                 CHÀO MỪNG, {profile.displayName.toUpperCase()}!
               </h1>
               <p className="muted-text" style={{ fontSize: 13.5 }}>
                 Sẵn sàng chinh phục phòng thí nghiệm Sci-Fi với bộ bài chiến thuật <strong>40 lá chuẩn</strong> (32
-                Nguyên tố + 5 Bài Phép/CB-∞ + 3 Bài Bẫy) và khám phá kho <strong>188 Hợp chất</strong>!
+                Nguyên tố + 5 Bài Phép/CB-∞ + 3 Bài Bẫy) và khám phá kho <strong>214 Hợp chất</strong>!
               </p>
             </div>
 
@@ -105,7 +105,7 @@ export function MainMenuPage({ profile }: { profile: PlayerProfileDto }) {
               </div>
               <div className="home-stat-box">
                 <div className="home-stat-val purple">
-                  {profile.unlockedCompoundCount}/{profile.totalCompoundCount || 188}
+                  {profile.unlockedCompoundCount}/{profile.totalCompoundCount || 214}
                 </div>
                 <div className="home-stat-lbl">HỢP CHẤT ĐÃ MỞ</div>
               </div>

@@ -15,13 +15,13 @@ export function HowToPlayPage() {
       <div className="lab-panel" style={{ marginBottom: 18 }}>
         <div className="lab-panel-header">
           <div>
-            <span className="brand-badge">HƯỚNG DẪN DÀNH CHO HỌC SINH THCS · 224 THẺ &amp; 100 CÂU HỎI</span>
+            <span className="brand-badge">HƯỚNG DẪN DÀNH CHO HỌC SINH THCS · 250 THẺ &amp; 500 CÂU HỎI</span>
             <h1 className="section-title" style={{ fontSize: 25, marginTop: 8 }}>
               📖 CÁCH CHƠI HÓA HỌC CHIẾN THUẬT (MIND DUEL)
             </h1>
             <p className="muted-text" style={{ marginTop: 6, fontSize: 13.5 }}>
               Nắm vững toàn bộ luật chơi chỉ trong 3 phút: bộ bài 40 lá chuẩn, bàn đấu 5×2, tổng hợp chọn nguyên liệu
-              trước, công–thủ chuẩn, mở khóa 188 hợp chất và phím tắt thao tác nhanh.
+              trước, công–thủ chuẩn, mở khóa 214 hợp chất và phím tắt thao tác nhanh.
             </p>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -68,10 +68,10 @@ export function HowToPlayPage() {
               <strong>Thẻ Nguyên tố (25 loại):</strong> Kim loại (Na, Fe, Cu, Al, Mg, Zn, Ag...) và Phi kim (H, O, C, S, Cl, N...). Dùng để chiến đấu hoặc làm nguyên liệu Tổng hợp.
             </li>
             <li>
-              <strong>Thẻ Hợp chất (188 loại):</strong> Phân loại cụ thể thành <em>Oxit axit, Oxit bazơ, Oxit lưỡng tính, Oxit trung tính, Axit, Bazơ, Muối, Hợp chất hữu cơ, Hợp chất vô cơ khác</em> — triệu hồi bằng cách tổng hợp từ Nguyên tố!
+              <strong>Thẻ Hợp chất (214 loại):</strong> Phân loại cụ thể thành <em>Oxit axit, Oxit bazơ, Oxit lưỡng tính, Oxit trung tính, Axit, Bazơ, Muối, Hợp chất hữu cơ, Hợp chất vô cơ khác</em> — triệu hồi bằng cách tổng hợp từ Nguyên tố!
             </li>
             <li>
-              <strong>Phép, Cân Bằng (CB-∞), Bẫy &amp; Thử Thách:</strong> Bài Phép tạo hiệu ứng tức thời; <code>CB-∞</code> hỗ trợ cân bằng chỉ số nguyên tử khi tổng hợp chất phức tạp; Bài Bẫy úp sẵn tự lật phản đòn; <strong>Thẻ Thử Thách</strong> cố định (5 lần/trận, 100 câu hỏi THCS, đúng +300 LP).
+              <strong>Phép, Cân Bằng (CB-∞), Bẫy &amp; Thử Thách:</strong> Bài Phép tạo hiệu ứng tức thời; <code>CB-∞</code> hỗ trợ cân bằng chỉ số nguyên tử khi tổng hợp chất phức tạp; Bài Bẫy úp sẵn tự lật phản đòn; <strong>Thẻ Thử Thách</strong> cố định (5 lần/trận, 500 câu hỏi THCS, đúng +300 LP).
             </li>
           </ul>
         </div>
@@ -138,15 +138,16 @@ export function HowToPlayPage() {
               <br />— <code>H + O</code> → <strong>Nước (H₂O)</strong>.
               <br />— <code>Fe + O</code> → Hệ thống hiện cả <strong>FeO</strong> và <strong>Fe₂O₃</strong> để bạn chọn!
               <br />— <code>Fe + O + CB-∞</code> → <strong>Fe₃O₄</strong>.
+              <br />• <strong>Tổng hợp nhiều lần &amp; Giới hạn trên sân:</strong> Được phép tổng hợp lại cùng 1 loại hợp chất nhiều lần trong trận sau khi lá cũ rời sân, nhưng <strong>mỗi người chỉ được có tối đa 1 lá cùng tên trên sân tại một thời điểm</strong> (chống dựng 2–3 lá <code>H₂O</code> cùng lúc để thủ hòa).
               <br />• <strong>AI Cơ bản:</strong> có hộp gợi ý công thức cho người mới. <strong>Thử thách AI &amp; Online:</strong> tắt gợi ý tự động để rèn kiến thức thật!
             </p>
           </div>
 
           <div className="guide-example-card">
-            <div className="guide-ex-badge green">10–12. MỞ KHÓA 188 CHẤT · MỨC TRẦN 6 LÁ TAY · THẮNG THUA</div>
+            <div className="guide-ex-badge green">10–12. MỞ KHÓA 214 CHẤT · MỨC TRẦN 6 LÁ TAY · THẮNG THUA</div>
             <h3 className="guide-ex-title">Khám phá Bộ sưu tập &amp; Điều kiện chiến thắng</h3>
             <p className="guide-ex-body">
-              • <strong>Mở khóa Hợp chất:</strong> 188 hợp chất ban đầu ở trạng thái khóa bí ẩn. Tổng hợp đúng lần đầu tiên sẽ <strong>mở khóa vĩnh viễn</strong> vào Bộ sưu tập!
+              • <strong>Mở khóa Hợp chất:</strong> 214 hợp chất ban đầu ở trạng thái khóa bí ẩn. Tổng hợp đúng lần đầu tiên sẽ <strong>mở khóa vĩnh viễn</strong> vào Bộ sưu tập!
               <br />• <strong>Rút bù 5 lá, +1 lá cuối lượt &amp; Mức trần 6 lá (Max = 6):</strong> Trong lượt luôn rút bù về đủ <strong>5 lá</strong> khi thiếu; <strong>sau mỗi lượt đánh được phát thêm +1 lá bài</strong>. Bất kỳ khi nào lá phát cuối lượt, <strong>kỹ năng</strong> (<em>Điện phân</em>, <em>NaCl</em>...), <strong>hiệu ứng Công – Thủ</strong> hoặc <strong>phần thưởng</strong> khiến số bài <strong>&gt; 6 lá</strong>, hệ thống kích hoạt ngay <strong>pha Bỏ bài thừa (Discard Phase)</strong>: người chơi bắt buộc chọn bỏ vào Mộ hoặc xác nhận <strong>lá cũ nhất do hệ thống đề xuất</strong> (viền vàng) cho đến khi còn <strong>6 lá</strong> (chỉ tự bỏ khi hết giờ lượt).
               <br />• <strong>Thắng / Thua / Xếp hạng:</strong> Hạ LP đối thủ về 0 là thắng ngay; nếu hết giờ hoặc hết bộ bài thì so LP cao hơn. Elo BXH chỉ tính ở chế độ Online (Đồng III → Giáo Sư).
             </p>

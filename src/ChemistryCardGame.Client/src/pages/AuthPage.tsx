@@ -65,7 +65,7 @@ export function AuthPage({ onAuthenticated }: { onAuthenticated: (profile: Playe
             HÓA HỌC CHIẾN THUẬT
           </h1>
           <p className="muted-text" style={{ marginTop: 4 }}>
-            Mind Duel THCS · Bộ bài 40 lá chuẩn (32 Nguyên tố + 5 Phép + 3 Bẫy) · 224 thẻ &amp; 100 câu hỏi
+            Mind Duel THCS · Bộ bài 40 lá chuẩn (32 Nguyên tố + 5 Phép + 3 Bẫy) · 250 thẻ &amp; 500 câu hỏi
           </p>
         </div>
 

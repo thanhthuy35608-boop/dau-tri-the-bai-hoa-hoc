@@ -31,8 +31,8 @@ export function InMatchGuideModal({ open, onClose }: { open: boolean; onClose: (
             <strong>TỔNG HỢP</strong> (<kbd>S</kbd>) → chọn các lá Nguyên tố trên tay/sân (kèm <code>CB-∞</code> nếu
             cần) → bấm <strong>Kiểm tra nguyên liệu</strong> → chọn chất hợp lệ để triệu hồi. Ví dụ: <code>H + O</code>{' '}
             → <code>H₂O</code>; <code>Fe + O</code> → chọn <code>FeO</code> hoặc <code>Fe₂O₃</code>;{' '}
-            <code>Fe + O + CB-∞</code> → <code>Fe₃O₄</code>. Tổng hợp thành công lần đầu sẽ{' '}
-            <strong>mở khóa vĩnh viễn</strong> hợp chất trong Bộ sưu tập!
+            <code>Fe + O + CB-∞</code> → <code>Fe₃O₄</code>. Được phép <strong>tổng hợp nhiều lần cùng 1 loại hợp chất</strong> trong trận sau khi lá cũ rời sân, nhưng <strong>mỗi người chỉ được có tối đa 1 lá cùng tên trên sân tại một thời điểm</strong>. Tổng hợp thành công lần đầu sẽ{' '}
+            <strong>mở khóa vĩnh viễn</strong> hợp chất trong Bộ sưu tập (214 chất)!
           </div>
 
           <div className="lab-panel" style={{ padding: 12 }}>
@@ -51,7 +51,7 @@ export function InMatchGuideModal({ open, onClose }: { open: boolean; onClose: (
 
           <div className="lab-panel" style={{ padding: 12 }}>
             <strong style={{ color: 'var(--cat-spell)' }}>4. Thử Thách Hóa Học &amp; Phím tắt:</strong> Bấm thẻ{' '}
-            <strong>Thử Thách</strong> (5 lần/trận, 100 câu hỏi THCS, 20 giây) — trả lời đúng nhận <strong>+300 LP</strong>.
+            <strong>Thử Thách</strong> (5 lần/trận, 500 câu hỏi THCS, 20 giây) — trả lời đúng nhận <strong>+300 LP</strong>.
             Phím tắt: <kbd>1</kbd>–<kbd>6</kbd> chọn bài, <kbd>S</kbd> Tổng hợp, <kbd>A</kbd> Công, <kbd>D</kbd> Thủ,{' '}
             <kbd>E</kbd> Kết lượt, <kbd>I</kbd> Xem chi tiết, <kbd>M</kbd> Tắt/bật tiếng.
           </div>

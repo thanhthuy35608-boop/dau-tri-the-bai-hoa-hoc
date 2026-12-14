@@ -304,6 +304,7 @@ public sealed class ElectrolysisSpellEffectHandler : ICardEffectHandler
         ctx.Actor.Board.RemoveMonster(compound.InstanceId);
         compound.ClearRuntimeBoardState();
         compound.Zone = CardZone.ExtraDeck;
+        ctx.Actor.ExtraDeck.RemoveAll(c => c.Definition.CardCode.Equals(compound.Definition.CardCode, StringComparison.OrdinalIgnoreCase));
         ctx.Actor.ExtraDeck.Add(compound);
 
         var returnedNames = new List<string>();

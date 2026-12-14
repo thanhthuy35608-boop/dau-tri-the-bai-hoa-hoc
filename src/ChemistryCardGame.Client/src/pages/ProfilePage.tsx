@@ -129,7 +129,7 @@ export function ProfilePage({
     profile.rankedMatchesPlayed > 0 ? Math.round((profile.rankedWins / profile.rankedMatchesPlayed) * 100) : 0;
   const aiWinRate = profile.aiMatchesPlayed > 0 ? Math.round((profile.aiWins / profile.aiMatchesPlayed) * 100) : 0;
   const unlockPct = Math.round(
-    (profile.unlockedCompoundCount / Math.max(1, profile.totalCompoundCount || 188)) * 100
+    (profile.unlockedCompoundCount / Math.max(1, profile.totalCompoundCount || 214)) * 100
   );
   const rankProgressPct =
     profile.nextRankMinRating && profile.nextRankMinRating > profile.rating
@@ -349,7 +349,7 @@ export function ProfilePage({
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 13, fontWeight: 700 }}>
               <span>🧪 Tiến độ khám phá Hợp chất</span>
               <span style={{ color: 'var(--cat-compound)' }}>
-                {profile.unlockedCompoundCount} / {profile.totalCompoundCount || 188} ({unlockPct}%)
+                {profile.unlockedCompoundCount} / {profile.totalCompoundCount || 214} ({unlockPct}%)
               </span>
             </div>
             <div className="progress-track">

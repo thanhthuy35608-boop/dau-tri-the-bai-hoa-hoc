@@ -1049,4 +1049,70 @@ public sealed class Tv1GameplayUnitTests
         Assert.Equal(p1, restored.Turn.ActivePlayerId);
         Assert.Equal(5, restored.Turn.TurnNumber);
     }
+
+    [Fact]
+    public void UT_TV1_27_RepeatableSynthesis_BlocksSecondSameCompoundOnField_AllowsOpponentAndResynthesizeAfterLeavingField()
+    {
+        var (engine, session, _, p1, p2) = CreateTestMatch();
+        TrimHandTo(session, p1, 0);
+        TrimHandTo(session, p2, 0);
+
+        // 1. P1 tổng hợp Nước (H₂O, HC22-026) lần 1 -> đặt lên sân P1; ExtraDeck vẫn giữ bản mẫu để có thể tổng hợp lại về sau
+        var h1 = GiveHandCard(session, p1, "HC22-001");
+        var o1 = GiveHandCard(session, p1, "HC22-002");
+        var extraCountBefore = session.Player1.ExtraDeck.Count;
+
+        engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p1, "HC22-026", [h1.InstanceId, o1.InstanceId], null, BattlePosition.Defense, null), _clock.UtcNow);
+        var p1Water1 = Assert.Single(session.Player1.Board.GetOccupiedMonsters(), m => m.Definition.CardCode == "HC22-026");
+        Assert.Equal(extraCountBefore, session.Player1.ExtraDeck.Count);
+
+        // 2. Khi đã có 1 lá H₂O trên sân P1: P1 cầm thêm H + O không thể dựng lá H₂O thứ 2 cùng lúc!
+        TrimHandTo(session, p1, 0);
+        var h2 = GiveHandCard(session, p1, "HC22-001");
+        var o2 = GiveHandCard(session, p1, "HC22-002");
+
+        var eval = engine.SynthesisResolver.EvaluateMaterials(session.Player1, [h2.InstanceId, o2.InstanceId], null, _rules);
+        Assert.False(eval.CanSynthesize);
+        Assert.Empty(eval.ValidMatches);
+        var blockedWater = Assert.Single(eval.BlockedMatches, b => b.RecipeCardCode == "HC22-026");
+        Assert.Contains("Giới hạn trên sân", blockedWater.UnavailableReason ?? "");
+
+        var avail = engine.SynthesisResolver.ComputeAvailableSyntheses(session.Player1, _rules);
+        var waterCandidate = Assert.Single(avail, c => c.RecipeCardCode == "HC22-026");
+        Assert.False(waterCandidate.CanSynthesizeNow);
+        Assert.Contains("Giới hạn trên sân", waterCandidate.UnavailableReason ?? "");
+
+        // Thực thi trực tiếp lệnh tổng hợp H₂O thứ 2 -> ném ngoại lệ & không trừ nguyên liệu (Atomic)
+        var ex = Assert.Throws<MatchRuleViolationException>(() =>
+            engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p1, "HC22-026", [h2.InstanceId, o2.InstanceId], null, BattlePosition.Defense, null), _clock.UtcNow));
+        Assert.Contains("Giới hạn trên sân", ex.Message);
+        Assert.Contains(h2, session.Player1.Hand);
+        Assert.Contains(o2, session.Player1.Hand);
+        Assert.Single(session.Player1.Board.GetOccupiedMonsters(), m => m.Definition.CardCode == "HC22-026");
+
+        // 3. Chuyển lượt sang P2 -> P2 vẫn được tổng hợp H₂O lên sân riêng của P2 (giới hạn áp dụng riêng cho từng người chơi!)
+        engine.ExecuteCommand(session, new EndTurnCommand(Guid.NewGuid(), p1), _clock.UtcNow);
+        TrimHandTo(session, p2, 0);
+        var p2H = GiveHandCard(session, p2, "HC22-001");
+        var p2O = GiveHandCard(session, p2, "HC22-002");
+        engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p2, "HC22-026", [p2H.InstanceId, p2O.InstanceId], null, BattlePosition.Attack, null), _clock.UtcNow);
+        Assert.Single(session.Player2.Board.GetOccupiedMonsters(), m => m.Definition.CardCode == "HC22-026");
+
+        // 4. Khi lá H₂O lần 1 của P1 rời sân (bị tiêu diệt đưa vào Mộ) -> P1 có thể tổng hợp H₂O LẦN 2 trong cùng trận!
+        session.Player1.SendToGraveyard(p1Water1);
+        Assert.Empty(session.Player1.Board.GetOccupiedMonsters());
+        engine.ExecuteCommand(session, new EndTurnCommand(Guid.NewGuid(), p2), _clock.UtcNow);
+
+        TrimHandTo(session, p1, 0);
+        var h3 = GiveHandCard(session, p1, "HC22-001");
+        var o3 = GiveHandCard(session, p1, "HC22-002");
+        var evalAgain = engine.SynthesisResolver.EvaluateMaterials(session.Player1, [h3.InstanceId, o3.InstanceId], null, _rules);
+        Assert.True(evalAgain.CanSynthesize);
+        Assert.Contains(evalAgain.ValidMatches, m => m.RecipeCardCode == "HC22-026");
+
+        engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p1, "HC22-026", [h3.InstanceId, o3.InstanceId], null, BattlePosition.Defense, null), _clock.UtcNow);
+        var p1Water2 = Assert.Single(session.Player1.Board.GetOccupiedMonsters(), m => m.Definition.CardCode == "HC22-026");
+        Assert.NotEqual(p1Water1.InstanceId, p1Water2.InstanceId);
+        Assert.Contains(p1Water1, session.Player1.Graveyard);
+    }
 }

@@ -1,5 +1,16 @@
 # CHANGELOG — HÓA HỌC CHIẾN THUẬT (MIND DUEL V3)
 
+## [3.2.0] — 2026-12-15
+
+### 1. Đồng bộ 250 thẻ (214 Hợp chất theo mô hình PA3 + PA4) & 500 câu hỏi THCS
+- Cập nhật toàn bộ `ATK/DEF` của **188 hợp chất hiện có** và bổ sung **26 hợp chất mới (`HC22-225`–`HC22-250`)** vào `data/cards.json` (**250 thẻ**), `data/standard_deck_v2_2.json` (**214 Hợp chất Extra Deck**, 3 bộ bài chuẩn phủ trọn **25/25 nguyên tố** và **214/214 hợp chất**), đồng bộ ảnh thẻ V3 trong thư mục đồ họa (`The_Le_224`) và minh họa trong game (`public/assets/cards/MD-PDF-225.jpg`–`MD-PDF-250.jpg`).
+- Mở rộng ngân hàng câu hỏi `data/questions_v2_2.json` từ **100** lên **500 câu hỏi Hóa học THCS** (`Q-001`–`Q-500`) đồng bộ 100% từ Excel.
+
+### 2. Luật Tổng hợp nhiều lần 1 loại thẻ bài + Giới hạn tối đa 1 lá cùng tên trên sân
+- Thêm `MaxSameCompoundOnField = 1` trong `GameRulesConfig` & `data/rules_v2_2.json`.
+- Cập nhật `SynthesisResolver`: giữ lại bản mẫu hợp chất trong `ExtraDeck` để người chơi có thể **tổng hợp lại cùng 1 loại hợp chất nhiều lần trong trận** sau khi lá cũ bị tiêu diệt hoặc rời sân (`Điện phân`), đồng thời **chặn tổng hợp bản sao thứ 2 khi đã có 1 lá cùng tên đang đứng trên sân của mình** (chống chiến thuật dựng 2–3 lá `H₂O` DEF 1200 cùng lúc để thủ hòa; đối thủ vẫn được tổng hợp lên sân riêng của họ).
+- Cập nhật giao diện (500 câu hỏi, 250 thẻ / 214 hợp chất, mô tả luật tổng hợp mới), `GAME_RULES.md`, `README.md` và bổ sung bộ kiểm thử tự động.
+
 ## [3.1.1] — 2026-12-14
 
 ### Cập nhật 3 Bộ bài gợi ý chuẩn luật mới (`data/standard_deck_v2_2.json`)

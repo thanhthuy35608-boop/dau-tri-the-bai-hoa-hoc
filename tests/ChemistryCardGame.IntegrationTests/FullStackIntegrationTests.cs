@@ -75,18 +75,24 @@ public sealed class FullStackIntegrationTests : IClassFixture<ChemistryApiFactor
     }
 
     [Fact]
-    public async Task IT_01_HealthAndCatalog_LoadExact224Cards_188Compounds_40CardDecks_And11KnowledgeTopics()
+    public async Task IT_01_HealthAndCatalog_LoadExact250Cards_214Compounds_500Questions_40CardDecks_And11KnowledgeTopics()
     {
         var client = _factory.CreateClient();
 
         var health = await client.GetAsync("/api/health");
         health.EnsureSuccessStatusCode();
+        using (var healthJson = JsonDocument.Parse(await health.Content.ReadAsStringAsync()))
+        {
+            Assert.Equal(250, healthJson.RootElement.GetProperty("totalCards").GetInt32());
+            Assert.Equal(214, healthJson.RootElement.GetProperty("totalCompounds").GetInt32());
+            Assert.Equal(500, healthJson.RootElement.GetProperty("totalQuestions").GetInt32());
+        }
 
         var cards = await client.GetFromJsonAsync<List<CardDefinitionDto>>("/api/catalog/cards", JsonOpts);
         Assert.NotNull(cards);
-        Assert.Equal(224, cards!.Count);
+        Assert.Equal(250, cards!.Count);
         Assert.Equal(36, cards.Count(c => c.DeckSection == DeckSection.MainDeck));
-        Assert.Equal(188, cards.Count(c => c.DeckSection == DeckSection.ExtraDeck));
+        Assert.Equal(214, cards.Count(c => c.DeckSection == DeckSection.ExtraDeck));
         Assert.Single(cards, c => c.Category == CardCategory.Challenge);
 
         // Kiểm tra phân loại chất cụ thể (không còn dùng mỗi chữ "Hợp chất" chung chung)
@@ -97,10 +103,19 @@ public sealed class FullStackIntegrationTests : IClassFixture<ChemistryApiFactor
         Assert.Contains(cards, c => c.ChemicalClass == "Muối");
         Assert.Contains(cards, c => c.ChemicalClass == "Hợp chất hữu cơ");
 
+        // Kiểm tra chỉ số PA3+PA4 tiêu biểu và các hợp chất mới bổ sung (STT 225..250)
+        var cardMap = cards.ToDictionary(c => c.CardCode, StringComparer.OrdinalIgnoreCase);
+        Assert.Equal((1600, 900), (cardMap["HC22-052"].BaseAtk, cardMap["HC22-052"].BaseDef)); // H2SO4
+        Assert.Equal((800, 1600), (cardMap["HC22-160"].BaseAtk, cardMap["HC22-160"].BaseDef)); // BaSO4
+        Assert.Equal((700, 1300), (cardMap["HC22-071"].BaseAtk, cardMap["HC22-071"].BaseDef)); // AgCl
+        Assert.Equal((1600, 900), (cardMap["HC22-241"].BaseAtk, cardMap["HC22-241"].BaseDef)); // HClO4 (mới)
+        Assert.Equal((1100, 1500), (cardMap["HC22-233"].BaseAtk, cardMap["HC22-233"].BaseDef)); // KAl(SO4)2 (mới)
+        Assert.Equal((1200, 1200), (cardMap["HC22-250"].BaseAtk, cardMap["HC22-250"].BaseDef)); // Na2S2O3 (mới)
+
         var stdDeck = await client.GetFromJsonAsync<StandardDeckDto>("/api/catalog/standard-deck", JsonOpts);
         Assert.NotNull(stdDeck);
         Assert.Equal(40, stdDeck!.MainDeckSize);
-        Assert.Equal(188, stdDeck.ExtraDeckSize);
+        Assert.Equal(214, stdDeck.ExtraDeckSize);
         Assert.NotNull(stdDeck.PresetDecks);
         Assert.True(stdDeck.PresetDecks!.Count >= 3);
 
@@ -418,10 +433,10 @@ public sealed class FullStackIntegrationTests : IClassFixture<ChemistryApiFactor
         var (client, auth) = await RegisterAuthenticatedClientAsync("col");
         var initialRating = auth.Profile.Rating;
 
-        // 188 hợp chất ban đầu bị khóa & ẩn chi tiết
+        // 214 hợp chất ban đầu bị khóa & ẩn chi tiết
         var rawCol = await client.GetStringAsync("/api/collection/compounds");
         var col = JsonSerializer.Deserialize<CompoundCollectionDto>(rawCol, JsonOpts)!;
-        Assert.Equal(188, col.TotalCompounds);
+        Assert.Equal(214, col.TotalCompounds);
         Assert.Equal(0, col.UnlockedCount);
         Assert.All(col.Items, item => Assert.Null(item.Card));
 
@@ -461,7 +476,7 @@ public sealed class FullStackIntegrationTests : IClassFixture<ChemistryApiFactor
     }
 
     [Fact]
-    public async Task IT_15_ThreePresetDecks_RespectRuleAndMaxCopies_AndCoverAll25ElementsAnd188Compounds()
+    public async Task IT_15_ThreePresetDecks_RespectRuleAndMaxCopies_AndCoverAll25ElementsAnd214Compounds()
     {
         var (client, _) = await RegisterAuthenticatedClientAsync("presets");
 
@@ -470,7 +485,15 @@ public sealed class FullStackIntegrationTests : IClassFixture<ChemistryApiFactor
         var allElements = allCards.Where(c => c.Category == CardCategory.Element).ToList();
         var allCompounds = allCards.Where(c => c.Category == CardCategory.Compound).ToList();
         Assert.Equal(25, allElements.Count);
-        Assert.Equal(188, allCompounds.Count);
+        Assert.Equal(214, allCompounds.Count);
+
+        // Mọi thẻ mới 225..250 đều có artworkPath hợp lệ
+        for (var id = 225; id <= 250; id++)
+        {
+            var code = $"HC22-{id:D3}";
+            Assert.True(cardByCode.ContainsKey(code), $"Thiếu thẻ mới {code}");
+            Assert.Equal($"/assets/cards/MD-PDF-{id:D3}.jpg", cardByCode[code].ArtworkPath);
+        }
 
         var decks = (await client.GetFromJsonAsync<List<CustomDeckDto>>("/api/decks/mine", JsonOpts))!;
         var presets = decks.Where(d => d.IsPreset).ToList();
@@ -510,6 +533,6 @@ public sealed class FullStackIntegrationTests : IClassFixture<ChemistryApiFactor
         }
 
         Assert.Equal(25, coveredElementSymbols.Count);
-        Assert.Equal(188, coveredCompoundCodes.Count);
+        Assert.Equal(214, coveredCompoundCodes.Count);
     }
 }

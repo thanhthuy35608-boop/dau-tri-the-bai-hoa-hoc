@@ -17,6 +17,8 @@ public sealed class GameRulesConfig
     public int MaxChallengesPerMatch { get; init; } = 5;
     public int MaxElementFieldSlots { get; init; } = 5;
     public int MaxSpellTrapSlots { get; init; } = 2;
+    /// <summary>Giới hạn trên sân: mỗi người chỉ được có tối đa 1 lá hợp chất cùng tên trên sân tại một thời điểm (cho phép tổng hợp lại nhiều lần sau khi lá cũ rời sân).</summary>
+    public int MaxSameCompoundOnField { get; init; } = 1;
     public int MaxAttacksPerTurn { get; init; } = 1;
     public int MaxNormalElementPlaysPerTurn { get; init; } = 1;
     public int MaxSpellOrTrapPlaysPerTurn { get; init; } = 1;
@@ -57,6 +59,7 @@ public sealed class GameRulesConfig
             MaxChallengesPerMatch = MaxChallengesPerMatch,
             MaxElementFieldSlots = MaxElementFieldSlots,
             MaxSpellTrapSlots = MaxSpellTrapSlots,
+            MaxSameCompoundOnField = MaxSameCompoundOnField,
             MaxAttacksPerTurn = MaxAttacksPerTurn,
             MaxNormalElementPlaysPerTurn = MaxNormalElementPlaysPerTurn,
             MaxSpellOrTrapPlaysPerTurn = MaxSpellOrTrapPlaysPerTurn,

@@ -15,8 +15,8 @@ Mỗi bộ bài hợp lệ (cả 3 Bộ chuẩn có sẵn lẫn Bộ bài tùy c
 - **5 lá Bài Phép** (bao gồm Bài Phép thông thường và lá Cân Bằng nguyên tử `CB-∞`)
 - **3 lá Bài Bẫy**
 - **0 lá Hợp chất** và **0 lá Thử Thách** trong bộ bài 40 lá chính:
-  - **188 Hợp chất** được triệu hồi trực tiếp bằng cơ chế **Tổng hợp Hợp chất** từ nguyên liệu trong trận.
-  - **1 thẻ Thử Thách Hóa Học** cố định được cấp sẵn ngoài tay bài cho mỗi người chơi (dùng tối đa **5 lần / trận**, mỗi lượt tối đa **1 lần**, rút ngẫu nhiên trong **100 câu hỏi THCS**).
+  - **214 Hợp chất** được triệu hồi trực tiếp bằng cơ chế **Tổng hợp Hợp chất** từ nguyên liệu trong trận.
+  - **1 thẻ Thử Thách Hóa Học** cố định được cấp sẵn ngoài tay bài cho mỗi người chơi (dùng tối đa **5 lần / trận**, mỗi lượt tối đa **1 lần**, rút ngẫu nhiên trong **500 câu hỏi THCS**).
 - Mỗi lá bài phải tuân thủ giới hạn số bản sao tối đa (`maxCopies`) theo bộ thẻ chuẩn Excel.
 
 ## 3. Cấu trúc bàn đấu đối xứng (5×2)
@@ -85,13 +85,14 @@ Mỗi phía bàn đấu gồm:
    - Hợp chất **phức tạp** (≥ 3 nguyên tố hoặc có chỉ số ≥ 3, trừ ngoại lệ `Fe₂O₃`): bắt buộc kèm 1 lá `CB-∞` trên tay (`CB-∞` chỉ bù chỉ số, không thay thế nguyên tố thiếu).
    - Một số phản ứng cần điều kiện nhiệt (vd `MgO`): cần đã kích hoạt bài phép **`Đun nóng (t°)`** trong lượt.
    - Nếu sân đã đầy 5/5 ô: phải chọn ít nhất 1 nguyên liệu đang nằm trên sân để giải phóng ô.
+   - **Tổng hợp nhiều lần & Giới hạn trên sân (`MaxSameCompoundOnField = 1`):** Người chơi được phép tổng hợp lại cùng một loại hợp chất **nhiều lần trong trận** (khi lá cũ đã bị tiêu diệt hoặc rời sân), nhưng **mỗi người chỉ được có tối đa 1 lá cùng tên trên sân tại một thời điểm** (chống chiến thuật dựng 2–3 lá `H₂O` DEF 1200 cùng lúc để thủ hòa; đối thủ vẫn có thể tổng hợp lá cùng tên lên sân riêng của mình).
    - Nếu nguyên liệu không hợp lệ hoặc thiếu điều kiện: báo lỗi chi tiết và **không mất bất kỳ lá bài nào**.
 3. **Khác biệt giữa các chế độ:**
    - **Luyện AI Cơ bản:** bật hộp gợi ý công thức khả dụng cho người mới học.
    - **Thử thách AI & Đấu Online:** tắt hoàn toàn gợi ý tự động để người chơi tự vận dụng kiến thức Hóa học THCS.
 
-## 9. Hệ thống Mở khóa & Bộ sưu tập 188 Hợp chất
-- Toàn bộ **188 Hợp chất** bắt đầu ở trạng thái **khóa** trong Bộ sưu tập cá nhân (chỉ hiện Mã thẻ & STT).
+## 9. Hệ thống Mở khóa & Bộ sưu tập 214 Hợp chất
+- Toàn bộ **214 Hợp chất** bắt đầu ở trạng thái **khóa** trong Bộ sưu tập cá nhân (chỉ hiện Mã thẻ & STT).
 - Người chơi **không cần mở khóa trước** mới được tổng hợp trong trận; ngay lần đầu tổng hợp thành công bất kỳ hợp chất nào, thẻ đó sẽ **mở khóa vĩnh viễn** cho tài khoản kèm thông báo chúc mừng và âm thanh đặc biệt.
 - Hợp chất mở khóa chỉ lưu trong Bộ sưu tập để tra cứu kiến thức & thành tích, **không tự thêm** vào bộ bài thi đấu 40 lá.
 

@@ -196,7 +196,7 @@ builder.Services.AddHostedService<MatchTimeoutBackgroundService>();
 
 var app = builder.Build();
 
-// Khởi tạo SQLite + tự động nâng cấp schema + kiểm định toàn bộ 224 thẻ & 100 câu hỏi ngay lúc startup
+// Khởi tạo SQLite + tự động nâng cấp schema + kiểm định toàn bộ 250 thẻ & 500 câu hỏi ngay lúc startup
 using (var scope = app.Services.CreateScope())
 {
     var cfg = scope.ServiceProvider.GetRequiredService<IConfiguration>();
@@ -228,7 +228,7 @@ app.UseAuthorization();
 app.MapGet("/api/health", (IGameDataCatalog catalog) => Results.Ok(new
 {
     status = "healthy",
-    product = "Mind Duel · Hóa Học Chiến Thuật V3 (224 thẻ · 100 câu hỏi)",
+    product = "Mind Duel · Hóa Học Chiến Thuật V3 (250 thẻ · 500 câu hỏi)",
     totalCards = catalog.GetAllCards().Count,
     standardMain = catalog.StandardDeckDto.MainDeckSize,
     totalCompounds = catalog.TotalCompoundCount,

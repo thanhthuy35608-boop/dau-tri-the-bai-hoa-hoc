@@ -95,6 +95,10 @@ public sealed class SynthesisResolver
         return stack.Pop();
     }
 
+    private static int CountSameCompoundOnField(PlayerMatchState actor, string cardCode) =>
+        actor.Board.GetOccupiedMonsters()
+            .Count(m => m.Definition.CardCode.Equals(cardCode, StringComparison.OrdinalIgnoreCase));
+
     public static bool IsComplexFormula(IReadOnlyDictionary<string, int> elementCounts)
     {
         if (elementCounts is null || elementCounts.Count == 0)
@@ -200,7 +204,9 @@ public sealed class SynthesisResolver
                 continue;
 
             string? reason = null;
-            if (!hasFreeSlotAfterSacrifice)
+            if (rules.MaxSameCompoundOnField > 0 && CountSameCompoundOnField(actor, compound.CardCode) >= rules.MaxSameCompoundOnField)
+                reason = $"Giới hạn trên sân: Bạn đã có 1 lá {compound.Name} ({compound.Formula}) trên sân (mỗi người chỉ được có tối đa {rules.MaxSameCompoundOnField} lá cùng tên trên sân tại một thời điểm).";
+            else if (!hasFreeSlotAfterSacrifice)
                 reason = $"Không còn ô đặt bài trống ({actor.Board.MaxMonsterSlots}/{actor.Board.MaxMonsterSlots} ô đầy) — hãy chọn ít nhất 1 nguyên liệu đang trên sân để giải phóng ô.";
             else if (recipe.RequiresHeating && !actor.HeatingActiveThisTurn)
                 reason = $"Thiếu điều kiện phản ứng: cần kích hoạt bài phép Đun nóng (t°) trong lượt này để tổng hợp {compound.Formula}.";
@@ -269,7 +275,11 @@ public sealed class SynthesisResolver
         var extraCopy = actor.ExtraDeck.FirstOrDefault(c =>
             c.Definition.CardCode.Equals(recipeCardCode, StringComparison.OrdinalIgnoreCase));
         if (extraCopy is null || extraCopy.Definition is not CompoundCard compound)
-            throw new InsufficientSynthesisMaterialsException($"Hợp chất '{recipeCardCode}' không có trong danh mục tổng hợp hoặc đã được tổng hợp trước đó trong trận này.");
+            throw new InsufficientSynthesisMaterialsException($"Hợp chất '{recipeCardCode}' không có trong danh mục tổng hợp Extra Deck.");
+
+        if (rules.MaxSameCompoundOnField > 0 && CountSameCompoundOnField(actor, compound.CardCode) >= rules.MaxSameCompoundOnField)
+            throw new MatchRuleViolationException(
+                $"Giới hạn trên sân: Bạn đã có 1 lá '{compound.Name} ({compound.Formula})' trên sân. Mỗi người chỉ được có tối đa {rules.MaxSameCompoundOnField} lá cùng tên trên sân tại một thời điểm.");
 
         var recipe = compound.Recipe;
 
@@ -363,6 +373,8 @@ public sealed class SynthesisResolver
 
     /// <summary>
     /// Thanh toán nguyên tử: chỉ trừ nguyên liệu & CB-∞ sau khi toàn bộ ValidateAndPlan thành công.
+    /// Luật tổng hợp nhiều lần 1 loại thẻ bài: giữ lại bản mẫu trong Extra Deck để có thể tổng hợp lại sau khi lá cũ rời sân,
+    /// đồng thời tạo bản sao thực thể mới lên sân (bị giới hạn tối đa MaxSameCompoundOnField = 1 lá cùng tên trên sân cùng lúc).
     /// </summary>
     public CardInstance ExecuteAtomic(PlayerMatchState actor, SynthesisPlan plan, BattlePosition position)
     {
@@ -374,15 +386,14 @@ public sealed class SynthesisResolver
         if (plan.SacrificedBalanceCard is not null)
             actor.SendToGraveyard(plan.SacrificedBalanceCard);
 
-        actor.ExtraDeck.Remove(plan.ExtraDeckCopy);
-        plan.ExtraDeckCopy.ClearRuntimeBoardState();
-        plan.ExtraDeckCopy.RecordSynthesisMaterials(materialIds);
-        actor.Board.PlaceMonster(plan.ExtraDeckCopy, position, plan.TargetMonsterSlotIndex);
+        var summoned = new CardInstance(Guid.NewGuid(), actor.PlayerId, plan.RecipeCard, CardZone.FieldMonster);
+        summoned.RecordSynthesisMaterials(materialIds);
+        actor.Board.PlaceMonster(summoned, position, plan.TargetMonsterSlotIndex);
 
         if (plan.RecipeCard.Recipe.RequiresHeating)
             actor.HeatingActiveThisTurn = false;
 
-        return plan.ExtraDeckCopy;
+        return summoned;
     }
 
     public IReadOnlyList<SynthesisCandidateDto> ComputeAvailableSyntheses(PlayerMatchState actor, GameRulesConfig rules)
@@ -418,7 +429,9 @@ public sealed class SynthesisResolver
                 continue; // Chỉ gợi ý những hợp chất có đủ nguyên tố (tối ưu hiệu năng cho 188 hợp chất!)
 
             string? reason = null;
-            if (recipe.RequiresHeating && !actor.HeatingActiveThisTurn)
+            if (rules.MaxSameCompoundOnField > 0 && CountSameCompoundOnField(actor, compound.CardCode) >= rules.MaxSameCompoundOnField)
+                reason = $"Giới hạn trên sân: đã có 1 lá {compound.Name} ({compound.Formula}) trên sân (tối đa {rules.MaxSameCompoundOnField} lá cùng tên cùng lúc)";
+            else if (recipe.RequiresHeating && !actor.HeatingActiveThisTurn)
                 reason = "Cần kích hoạt Đun nóng (t°) trong lượt";
             else if (recipe.RequiresBalanceCard && !hasBalance)
                 reason = "Cần 1 lá Cân Bằng nguyên tử (CB-∞) trên tay";

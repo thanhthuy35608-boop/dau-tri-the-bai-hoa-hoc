@@ -1746,7 +1746,7 @@ export function MatchArenaPage() {
                       'challengeOpen'
                     )
                   }
-                  title="Lá Thử Thách Hóa Học cố định: bấm mở ngẫu nhiên 1/100 câu hỏi THCS (20s, đúng +300 LP)"
+                  title="Lá Thử Thách Hóa Học cố định: bấm mở ngẫu nhiên 1/500 câu hỏi THCS (20s, đúng +300 LP)"
                 >
                   <span className="dcc-uses-pill">
                     {snapshot.viewer.challengesRemaining}/{snapshot.viewer.maxChallengesPerMatch} LẦN
@@ -1757,7 +1757,7 @@ export function MatchArenaPage() {
                       src={snapshot.viewer.dedicatedChallengeCard.artworkPath || '/assets/cards/HC22-037.jpg'}
                       alt="Thử Thách Hóa Học"
                     />
-                    <span className="dcc-symbol">100 CÂU</span>
+                    <span className="dcc-symbol">500 CÂU</span>
                   </div>
                   <div className="dcc-stats">+300 LP · 20s</div>
                 </button>
