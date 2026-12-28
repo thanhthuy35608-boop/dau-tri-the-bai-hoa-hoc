@@ -168,27 +168,19 @@ public sealed class Tv1GameplayUnitTests
     private void TrimHandTo(MatchSession s, Guid playerId, int targetCount)
     {
         var p = s.GetPlayer(playerId);
-        while (p.Hand.Count > targetCount) p.Hand.RemoveAt(p.Hand.Count - 1);
+        while (p.Hand.Count > targetCount) p.RemoveFromHand(p.Hand[^1]);
     }
 
     private void AdvanceTurnClean(RuleEngine engine, MatchSession session, Guid currentPlayerId)
     {
         var cur = session.GetPlayer(currentPlayerId);
         while (cur.Hand.Count > session.Rules.MaxHandSize)
-            cur.Hand.RemoveAt(cur.Hand.Count - 1);
+            cur.RemoveFromHand(cur.Hand[^1]);
         if (session.Turn.CurrentState.Phase == TurnPhase.DiscardPending)
             session.Turn.TransitionTo(TurnPhase.Action);
 
         var nextPlayer = session.GetOpponent(currentPlayerId);
-        if (nextPlayer.MainDeck.Count > 1 && nextPlayer.MainDeck[0].Definition is ChallengeCard)
-        {
-            var nonChallengeIdx = nextPlayer.MainDeck.FindIndex(c => c.Definition is not ChallengeCard);
-            if (nonChallengeIdx > 0)
-            {
-                (nextPlayer.MainDeck[0], nextPlayer.MainDeck[nonChallengeIdx]) =
-                    (nextPlayer.MainDeck[nonChallengeIdx], nextPlayer.MainDeck[0]);
-            }
-        }
+        nextPlayer.MoveFirstNonChallengeToTopOfMainDeck();
         engine.ExecuteCommand(session, new EndTurnCommand(Guid.NewGuid(), currentPlayerId), _clock.UtcNow);
         if (session.ActiveChallenge is not null && !session.ActiveChallenge.IsResolved)
         {
@@ -655,7 +647,7 @@ public sealed class Tv1GameplayUnitTests
 
         var (e2, s2, _, a, _) = CreateTestMatch();
         TrimHandTo(s2, a, 4); // Cần rút bù 1 lá về đủ 5 lá khi kết lượt
-        s2.Player1.MainDeck.Clear();
+        s2.Player1.ClearMainDeck();
         s2.Player2.LifePoints.ApplyDamage(500);
         // P1 kết thúc lượt -> cần rút bù về đủ 5 lá nhưng hết MainDeck -> DeckOut, P1 vẫn thắng nhờ LP cao hơn (4000 vs 3500)
         e2.ExecuteCommand(s2, new EndTurnCommand(Guid.NewGuid(), a), _clock.UtcNow);
@@ -1114,5 +1106,51 @@ public sealed class Tv1GameplayUnitTests
         var p1Water2 = Assert.Single(session.Player1.Board.GetOccupiedMonsters(), m => m.Definition.CardCode == "HC22-026");
         Assert.NotEqual(p1Water1.InstanceId, p1Water2.InstanceId);
         Assert.Contains(p1Water1, session.Player1.Graveyard);
+    }
+
+    [Fact]
+    public void UT_TV1_28_SynthesizedCompound_CanAttackImmediatelyOnSameTurn_WithoutSummoningSickness()
+    {
+        var (engine, session, _, p1, p2) = CreateTestMatch();
+
+        // Kết thúc Lượt 1 (P1) -> sang Lượt 2 (P2) để kích hoạt pha Chiến đấu hợp lệ
+        engine.ExecuteCommand(session, new EndTurnCommand(Guid.NewGuid(), p1), _clock.UtcNow);
+        Assert.Equal(2, session.Turn.TurnNumber);
+        Assert.Equal(p2, session.Turn.ActivePlayerId);
+
+        TrimHandTo(session, p2, 0);
+        var h = GiveHandCard(session, p2, "HC22-001");
+        var o = GiveHandCard(session, p2, "HC22-002");
+
+        // P2 tổng hợp Nước (H2O, ATK 900) ở Thế Công
+        engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p2, "HC22-026", [h.InstanceId, o.InstanceId], null, BattlePosition.Attack, null), _clock.UtcNow);
+        var water = Assert.Single(session.Player2.Board.GetOccupiedMonsters(), m => m.Definition.CardCode == "HC22-026");
+        Assert.Equal(BattlePosition.Attack, water.Position);
+        Assert.False(water.HasAttackedThisTurn);
+        Assert.False(water.CannotAttackNextTurn);
+
+        // Ngay trong cùng lượt vừa tổng hợp, lá H2O có thể tấn công trực tiếp lập tức (không bị khóa lượt triệu hồi)
+        var p1LpBefore = session.Player1.LifePoints.CurrentLp;
+        engine.ExecuteCommand(session, new AttackCommand(Guid.NewGuid(), p2, water.InstanceId, null), _clock.UtcNow);
+
+        Assert.Equal(p1LpBefore - water.GetEffectiveAtk(), session.Player1.LifePoints.CurrentLp);
+        Assert.True(water.HasAttackedThisTurn);
+        Assert.Equal(1, session.Player2.AttacksUsedThisTurn);
+    }
+
+    [Fact]
+    public void UT_TV1_29_PlayerMatchState_ExposesReadOnlyCollections_PreservingEncapsulationInvariant()
+    {
+        var (_, session, _, _, _) = CreateTestMatch();
+        var props = typeof(PlayerMatchState).GetProperties();
+
+        foreach (var name in new[] { "MainDeck", "ExtraDeck", "Hand", "Graveyard" })
+        {
+            var prop = Assert.Single(props, p => p.Name == name);
+            Assert.Equal(typeof(IReadOnlyList<CardInstance>), prop.PropertyType);
+        }
+
+        Assert.Equal(5, session.Player1.Hand.Count);
+        Assert.True(session.Player1.MainDeck.Count > 0);
     }
 }

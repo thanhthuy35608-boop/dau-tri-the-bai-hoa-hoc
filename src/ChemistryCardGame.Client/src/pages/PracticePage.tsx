@@ -35,8 +35,8 @@ export function PracticePage() {
       setDecks(d);
       const active = d.find((x) => x.isSelected && x.validation.isValid) || d.find((x) => x.validation.isValid);
       if (active) setSelectedDeckId(active.deckId);
-    } catch {
-      // ignore initial
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Không thể tải danh sách bộ bài và bản lưu trận đấu.');
     }
   };
 

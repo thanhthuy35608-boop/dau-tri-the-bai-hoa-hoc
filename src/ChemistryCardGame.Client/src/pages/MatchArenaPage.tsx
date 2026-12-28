@@ -97,8 +97,8 @@ function loadSeenNotificationKeys(matchId: string): Set<string> {
 function persistSeenNotificationKeys(matchId: string, keys: Set<string>): void {
   try {
     sessionStorage.setItem(`hhct_seen_notifs_${matchId}`, JSON.stringify(Array.from(keys).slice(-300)));
-  } catch {
-    // ignore storage quota errors
+  } catch (err) {
+    console.warn('Không thể lưu trạng thái thông báo vào sessionStorage:', err);
   }
 }
 
@@ -589,8 +589,8 @@ export function MatchArenaPage() {
   }, [snapshot, applySnapshot]);
 
   const sendCommand = useCallback(
-    async (cmd: CommandRequestDto, sfx?: Parameters<typeof audioService.playSfx>[0]) => {
-      if (!snapshot) return;
+    async (cmd: CommandRequestDto, sfx?: Parameters<typeof audioService.playSfx>[0]): Promise<MatchSnapshotDto | null> => {
+      if (!snapshot) return null;
       // Khi người chơi thao tác -> ẩn toàn bộ thông báo cũ trước khi gửi lệnh mới
       dismissTransientNotifications();
       audioService.startBgmOnInteraction();
@@ -602,10 +602,12 @@ export function MatchArenaPage() {
         setSelectedHandId(null);
         setSelectedFieldId(null);
         setTargetingMode('none');
+        return updated;
       } catch (ex) {
         const msg = ex instanceof ApiError ? ex.message : 'Thao tác không hợp lệ.';
         setError(msg);
         pushTransientToast(`⚠ ${msg}`, 'error');
+        return null;
       } finally {
         setBusy(false);
       }
@@ -799,11 +801,21 @@ export function MatchArenaPage() {
       return;
     }
 
-    const attacker =
-      selectedFieldCard ||
-      snapshot.viewer.monsterSlots.find(
-        (s) => s.card && s.card.position === 'Attack' && !s.card.hasAttackedThisTurn && !s.card.cannotAttackNextTurn
-      )?.card;
+    const isSelectedAttackReady =
+      selectedFieldCard &&
+      selectedFieldCard.position === 'Attack' &&
+      !selectedFieldCard.hasAttackedThisTurn &&
+      !selectedFieldCard.cannotAttackNextTurn;
+
+    const attacker = isSelectedAttackReady
+      ? selectedFieldCard
+      : snapshot.viewer.monsterSlots
+          .map((s) => s.card)
+          .filter(
+            (c): c is NonNullable<typeof c> =>
+              Boolean(c) && c!.position === 'Attack' && !c!.hasAttackedThisTurn && !c!.cannotAttackNextTurn
+          )
+          .sort((a, b) => b.effectiveAtk - a.effectiveAtk)[0];
 
     if (!attacker) {
       pushTransientToast('⚠ Chọn 1 lá ở Thế Công chưa tấn công trên sân của bạn.', 'error');
@@ -1624,6 +1636,21 @@ export function MatchArenaPage() {
                   Trên sân: {selectedFieldCard.name} (ATK {selectedFieldCard.effectiveAtk} / DEF {selectedFieldCard.effectiveDef})
                 </strong>
                 {isMyTurn &&
+                  snapshot.turnNumber >= 2 &&
+                  snapshot.viewer.attacksUsedThisTurn < 1 &&
+                  snapshot.currentPhase !== 'ChallengePending' &&
+                  selectedFieldCard.position === 'Attack' &&
+                  !selectedFieldCard.hasAttackedThisTurn &&
+                  !selectedFieldCard.cannotAttackNextTurn && (
+                    <button
+                      className="btn btn-danger btn-sm"
+                      disabled={busy}
+                      onClick={() => void handleAttackButton()}
+                    >
+                      ⚔ Tấn công ngay <kbd>A</kbd>
+                    </button>
+                  )}
+                {isMyTurn &&
                   snapshot.currentPhase === 'Action' &&
                   !selectedFieldCard.hasChangedPositionThisTurn &&
                   !selectedFieldCard.hasAttackedThisTurn && (
@@ -2018,7 +2045,10 @@ export function MatchArenaPage() {
           busy={busy}
           onClose={() => setShowSynthesis(false)}
           onConfirm={async (payload) => {
-            await sendCommand(
+            const prevIds = new Set(
+              snapshot.viewer.monsterSlots.map((s) => s.card?.instanceId).filter((id): id is string => Boolean(id))
+            );
+            const updated = await sendCommand(
               {
                 actionId: payload.actionId,
                 commandType: 'SynthesizeCompound',
@@ -2030,6 +2060,15 @@ export function MatchArenaPage() {
               'synthesize'
             );
             setShowSynthesis(false);
+            if (updated) {
+              const summoned = updated.viewer.monsterSlots
+                .map((s) => s.card)
+                .find((c) => c && (!prevIds.has(c.instanceId) || c.cardCode === payload.recipeCardCode));
+              if (summoned) {
+                setSelectedFieldId(summoned.instanceId);
+                setSelectedHandId(null);
+              }
+            }
           }}
         />
       )}

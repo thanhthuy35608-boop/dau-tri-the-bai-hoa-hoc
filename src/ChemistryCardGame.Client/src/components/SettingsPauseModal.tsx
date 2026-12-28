@@ -38,8 +38,9 @@ export function SettingsPauseModal({
     try {
       const updated = await api.updateAudio(next);
       saveStoredProfile(updated);
-    } catch {
-      // Đã lưu bền vững trong localStorage
+    } catch (err) {
+      console.warn('Không thể đồng bộ cài đặt âm thanh lên máy chủ, đã lưu cục bộ:', err);
+      setStatusMsg('Đã lưu cài đặt âm thanh trên trình duyệt (chưa đồng bộ máy chủ).');
     }
   };
 

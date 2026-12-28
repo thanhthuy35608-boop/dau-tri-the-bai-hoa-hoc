@@ -248,7 +248,7 @@ public sealed class RuleEngine
 
         var lpBefore = actor.LifePoints.CurrentLp;
         var slotIndex = actor.Board.PlaceMonster(card, cmd.Position, cmd.FieldSlotIndex);
-        actor.Hand.Remove(card);
+        actor.RemoveFromHand(card);
         actor.ElementPlayedThisTurn = true;
 
         var triggerNotes = _effectResolver.ApplyOnElementPlayTriggers(actor, card);
@@ -341,7 +341,7 @@ public sealed class RuleEngine
             throw new MatchRuleViolationException($"Lá '{card.Definition.Name}' không phải là Bài bẫy.");
 
         var trapSlotIdx = actor.Board.PlaceSpellTrap(card, faceDown: true, cmd.FieldSlotIndex);
-        actor.Hand.Remove(card);
+        actor.RemoveFromHand(card);
         actor.SpellOrTrapPlayedThisTurn = true;
 
         var targetHandSize = GetRefillTargetHandSize(session);

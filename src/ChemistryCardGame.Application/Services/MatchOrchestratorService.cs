@@ -560,9 +560,9 @@ public sealed class MatchOrchestratorService
                     var attackCmd = GameCommandFactory.FromDto(aiPlayerId, attackDecision);
                     _ruleEngine.ExecuteCommand(session, attackCmd, _clock.UtcNow);
                 }
-                catch (ChemistryGameException)
+                catch (ChemistryGameException ex)
                 {
-                    // Bỏ qua an toàn nếu mục tiêu không còn hợp lệ
+                    System.Diagnostics.Trace.TraceWarning($"[MatchOrchestrator] AI attack skipped in match {matchId}: {ex.Message}");
                 }
 
                 if (session.Status == MatchStatus.InProgress && session.Turn.ActivePlayerId == aiPlayerId)
@@ -601,9 +601,9 @@ public sealed class MatchOrchestratorService
                 sem.Release();
             }
         }
-        catch
+        catch (Exception ex)
         {
-            // Background AI continuation guard
+            System.Diagnostics.Trace.TraceWarning($"[MatchOrchestrator] Background AI continuation error in match {matchId}: {ex.Message}");
         }
     }
 

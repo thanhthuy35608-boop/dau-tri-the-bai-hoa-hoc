@@ -105,7 +105,7 @@ public sealed class QuestionResolver
         }
 
         if (actor.DedicatedChallengeCard is null || challengeCard.InstanceId != actor.DedicatedChallengeCard.InstanceId)
-            actor.Hand.Remove(challengeCard);
+            actor.RemoveFromHand(challengeCard);
         challengeCard.Zone = CardZone.ChallengePending;
         actor.ChallengesUsedThisTurn++;
         actor.ChallengesUsedThisMatch++;

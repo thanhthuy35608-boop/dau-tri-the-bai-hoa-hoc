@@ -51,7 +51,7 @@ Mỗi phía bàn đấu gồm:
    - Đặt tối đa **1 lá Nguyên tố** vào 1 trong 5 ô trống (Thế Công đặt ngửa hoặc Thế Thủ đặt úp).
    - Kích hoạt tối đa **1 Bài Phép** hoặc úp **1 Bài Bẫy** vào 1 trong 2 ô Phép/Bẫy.
    - Đổi thế Công ↔ Thủ tối đa **1 lần/lượt** cho mỗi lá chưa tấn công.
-   - **Tổng hợp Hợp chất** từ nguyên liệu trên tay/sân.
+   - **Tổng hợp Hợp chất** từ nguyên liệu trên tay/sân. **Sau khi tổng hợp thành công ở Thế Công (từ Lượt 2 trở đi và chưa dùng lượt tấn công), lá Hợp chất vừa tổng hợp vẫn có thể tấn công ngay trong chính lượt đó** (không bị khóa lượt triệu hồi, trừ khi kích hoạt bẫy `Kết tủa` của đối thủ).
    - Kích hoạt thẻ **Thử Thách Hóa Học** (tối đa 1 lần/lượt, 5 lần/trận; trả lời trong 20 giây; đúng **+300 LP**, sai/hết giờ 0 LP và không trừ LP).
 3. **Pha Chiến đấu (Battle — từ Lượt 2):** Tấn công tối đa **1 lần / lượt**.
 4. **Kết thúc lượt & Phát thêm +1 lá bài** (nhấn 1 lần để kết lượt, nhận ngay **+1 lá bài** từ Main Deck; nếu tay vượt `> 6` lá sẽ kích hoạt ngay pha Bỏ bài thừa trước khi chuyển lượt; nếu cạn Main Deck sẽ xử `DeckOut`).

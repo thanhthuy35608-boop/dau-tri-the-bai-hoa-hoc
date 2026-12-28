@@ -302,10 +302,7 @@ public sealed class ElectrolysisSpellEffectHandler : ICardEffectHandler
         var slotIdx = ctx.Actor.Board.FindMonsterSlotIndex(compound.InstanceId);
         var materialIds = compound.SynthesizedFromInstanceIds.ToList();
         ctx.Actor.Board.RemoveMonster(compound.InstanceId);
-        compound.ClearRuntimeBoardState();
-        compound.Zone = CardZone.ExtraDeck;
-        ctx.Actor.ExtraDeck.RemoveAll(c => c.Definition.CardCode.Equals(compound.Definition.CardCode, StringComparison.OrdinalIgnoreCase));
-        ctx.Actor.ExtraDeck.Add(compound);
+        ctx.Actor.ReturnCompoundToExtraDeck(compound);
 
         var returnedNames = new List<string>();
         foreach (var matId in materialIds)
@@ -313,7 +310,7 @@ public sealed class ElectrolysisSpellEffectHandler : ICardEffectHandler
             var matInGrave = ctx.Actor.Graveyard.FirstOrDefault(g => g.InstanceId == matId);
             if (matInGrave is not null)
             {
-                ctx.Actor.Graveyard.Remove(matInGrave);
+                ctx.Actor.RemoveFromGraveyard(matInGrave);
                 ctx.Actor.AddCardToHand(matInGrave);
                 returnedNames.Add(matInGrave.Definition.Formula);
             }

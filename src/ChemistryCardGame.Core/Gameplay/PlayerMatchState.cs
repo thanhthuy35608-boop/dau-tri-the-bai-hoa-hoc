@@ -17,12 +17,17 @@ public sealed class PlayerMatchState
     public bool IsConnected { get; set; } = true;
     public DateTime? DisconnectedAtUtc { get; set; }
 
+    private readonly List<CardInstance> _mainDeck;
+    private readonly List<CardInstance> _extraDeck;
+    private readonly List<CardInstance> _hand = new();
+    private readonly List<CardInstance> _graveyard = new();
+
     public LifePointManager LifePoints { get; }
     public DuelBoard Board { get; }
-    public List<CardInstance> MainDeck { get; }
-    public List<CardInstance> ExtraDeck { get; }
-    public List<CardInstance> Hand { get; }
-    public List<CardInstance> Graveyard { get; }
+    public IReadOnlyList<CardInstance> MainDeck => _mainDeck;
+    public IReadOnlyList<CardInstance> ExtraDeck => _extraDeck;
+    public IReadOnlyList<CardInstance> Hand => _hand;
+    public IReadOnlyList<CardInstance> Graveyard => _graveyard;
     public CardInstance? DedicatedChallengeCard { get; private set; }
 
     public void AttachDedicatedChallengeCard(CardInstance challengeCard)
@@ -67,10 +72,8 @@ public sealed class PlayerMatchState
 
         LifePoints = new LifePointManager(rules.StartingLp, rules.MaxLp, rules.MinLp);
         Board = new DuelBoard(rules.MaxElementFieldSlots, rules.MaxSpellTrapSlots);
-        MainDeck = mainDeck;
-        ExtraDeck = extraDeck;
-        Hand = new List<CardInstance>();
-        Graveyard = new List<CardInstance>();
+        _mainDeck = new List<CardInstance>(mainDeck ?? throw new ArgumentNullException(nameof(mainDeck)));
+        _extraDeck = new List<CardInstance>(extraDeck ?? throw new ArgumentNullException(nameof(extraDeck)));
     }
 
     public void AddCardToHand(CardInstance card)
@@ -78,46 +81,76 @@ public sealed class PlayerMatchState
         card.Zone = CardZone.Hand;
         card.IsFaceDown = false;
         card.AddedToHandOrder = ++_handAddSequence;
-        if (!Hand.Contains(card))
-            Hand.Add(card);
+        if (!_hand.Contains(card))
+            _hand.Add(card);
+    }
+
+    public bool RemoveFromHand(CardInstance card) => _hand.Remove(card);
+
+    public void AddToGraveyard(CardInstance card)
+    {
+        card.Zone = CardZone.Graveyard;
+        if (!_graveyard.Contains(card))
+            _graveyard.Add(card);
+    }
+
+    public bool RemoveFromGraveyard(CardInstance card) => _graveyard.Remove(card);
+
+    public void ReturnCompoundToExtraDeck(CardInstance compound)
+    {
+        compound.ClearRuntimeBoardState();
+        compound.Zone = CardZone.ExtraDeck;
+        _extraDeck.RemoveAll(c => c.Definition.CardCode.Equals(compound.Definition.CardCode, StringComparison.OrdinalIgnoreCase));
+        _extraDeck.Add(compound);
+    }
+
+    public void ClearMainDeck() => _mainDeck.Clear();
+
+    public void MoveFirstNonChallengeToTopOfMainDeck()
+    {
+        if (_mainDeck.Count <= 1 || _mainDeck[0].Definition is not ChallengeCard)
+            return;
+        var idx = _mainDeck.FindIndex(c => c.Definition is not ChallengeCard);
+        if (idx > 0)
+            (_mainDeck[0], _mainDeck[idx]) = (_mainDeck[idx], _mainDeck[0]);
     }
 
     public CardInstance? GetOldestHandCard() =>
-        Hand.OrderBy(c => c.AddedToHandOrder).FirstOrDefault();
+        _hand.OrderBy(c => c.AddedToHandOrder).FirstOrDefault();
 
     public CardInstance? DrawTopCard()
     {
-        if (MainDeck.Count == 0)
+        if (_mainDeck.Count == 0)
             return null;
 
-        var top = MainDeck[0];
-        MainDeck.RemoveAt(0);
+        var top = _mainDeck[0];
+        _mainDeck.RemoveAt(0);
         AddCardToHand(top);
         return top;
     }
 
     public CardInstance? DrawTopNonChallengeCard()
     {
-        var idx = MainDeck.FindIndex(c => c.Definition is not ChallengeCard);
+        var idx = _mainDeck.FindIndex(c => c.Definition is not ChallengeCard);
         if (idx < 0)
             return DrawTopCard();
 
-        var card = MainDeck[idx];
-        MainDeck.RemoveAt(idx);
+        var card = _mainDeck[idx];
+        _mainDeck.RemoveAt(idx);
         AddCardToHand(card);
         return card;
     }
 
-    public CardInstance? FindInHand(Guid instanceId) => Hand.FirstOrDefault(c => c.InstanceId == instanceId);
+    public CardInstance? FindInHand(Guid instanceId) => _hand.FirstOrDefault(c => c.InstanceId == instanceId);
 
     public CardInstance? FindOwnedCardAnyZone(Guid instanceId) =>
         (DedicatedChallengeCard?.InstanceId == instanceId ? DedicatedChallengeCard : null)
-        ?? Hand.FirstOrDefault(c => c.InstanceId == instanceId)
+        ?? _hand.FirstOrDefault(c => c.InstanceId == instanceId)
         ?? Board.FindMonster(instanceId)
         ?? Board.FindSpellTrap(instanceId)
-        ?? Graveyard.FirstOrDefault(c => c.InstanceId == instanceId)
-        ?? ExtraDeck.FirstOrDefault(c => c.InstanceId == instanceId)
-        ?? MainDeck.FirstOrDefault(c => c.InstanceId == instanceId);
+        ?? _graveyard.FirstOrDefault(c => c.InstanceId == instanceId)
+        ?? _extraDeck.FirstOrDefault(c => c.InstanceId == instanceId)
+        ?? _mainDeck.FirstOrDefault(c => c.InstanceId == instanceId);
 
     public void SendToGraveyard(CardInstance card)
     {
@@ -127,16 +160,16 @@ public sealed class PlayerMatchState
             return;
         }
 
-        Hand.Remove(card);
+        _hand.Remove(card);
         Board.RemoveMonster(card.InstanceId);
         Board.RemoveSpellTrap(card.InstanceId);
-        ExtraDeck.Remove(card);
-        MainDeck.Remove(card);
+        _extraDeck.Remove(card);
+        _mainDeck.Remove(card);
 
         card.ClearRuntimeBoardState();
         card.Zone = CardZone.Graveyard;
-        if (!Graveyard.Contains(card))
-            Graveyard.Add(card);
+        if (!_graveyard.Contains(card))
+            _graveyard.Add(card);
     }
 
     public void StartNewTurnReset()

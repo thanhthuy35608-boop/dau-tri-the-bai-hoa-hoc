@@ -400,7 +400,7 @@ public sealed class MatchSession
         foreach (var h in dto.Hand)
             state.AddCardToHand(RestoreCard(h, dto.PlayerId, CardZone.Hand, deckProvider));
         foreach (var g in dto.Graveyard)
-            state.Graveyard.Add(RestoreCard(g, dto.PlayerId, CardZone.Graveyard, deckProvider));
+            state.AddToGraveyard(RestoreCard(g, dto.PlayerId, CardZone.Graveyard, deckProvider));
         foreach (var m in dto.MonsterSlots)
         {
             var card = RestoreCard(m, dto.PlayerId, CardZone.FieldMonster, deckProvider);
