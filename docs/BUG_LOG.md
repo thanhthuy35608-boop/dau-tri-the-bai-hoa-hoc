@@ -26,7 +26,7 @@ Tài liệu ghi nhận **6 lỗi thực tế (3 TV1 + 3 TV2)** phát hiện tron
 | PT-03 | TV1 | TV2 Private Room | Tài khoản A tạo phòng 6 ký tự (0 có O/0/I/1) → Tài khoản B nhập mã sai (404) → nhập mã đúng → vào Lobby | PASS |
 | PT-04 | TV1 | TV2 Room Ready & Leave | Chủ phòng rời phòng khi có 2 người → quyền chủ phòng chuyển cho B, trạng thái về `Waiting`, hủy Ready | PASS |
 | PT-05 | TV1 | TV2 Quick Match | A & B cùng bấm Đấu nhanh → tự ghép cặp vào trận 1v1, bài tay đối thủ ẩn `HIDDEN` | PASS |
-| PT-06 | TV1 | TV2 Catalog 104 thẻ | Mở `/decks`: kiểm tra đủ 40 Main chuẩn, 20 Extra chuẩn, 13 Dự phòng, 56 Hợp chất mở rộng, 11 chủ đề THCS | PASS |
+| PT-06 | TV1 | TV2 Catalog 250 thẻ | Mở `/decks`: kiểm tra đủ 36 Main Deck, 214 Extra Deck (mở khóa khi tổng hợp), 500 câu hỏi, 11 chủ đề THCS | PASS |
 | PT-07 | TV1 | TV2 Save/Load JSON | Đánh 2 lượt trận AI → bấm Lưu JSON → về `/practice` tải lại → khớp 100% LP, sân, tay, Mộ, lượt | PASS |
 | PT-08 | TV1 | TV2 AI Easy vs Hard | Chơi 5 lượt với AI Easy và 5 lượt với AI Hard → AI Hard ưu tiên tổng hợp & dùng phép hợp lý, phản hồi `< 50ms` | PASS |
 | PT-09 | TV2 | TV1 Đặt Nguyên tố & Đổi thế | Đặt 1 Nguyên tố ở Lượt 1 → thử đặt lá thứ 2 (bị chặn) → đổi thế Công/Thủ → thử đổi lần 2 (bị chặn) | PASS |

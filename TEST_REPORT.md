@@ -1,7 +1,7 @@
 # BÁO CÁO KIỂM THỬ — HÓA HỌC CHIẾN THUẬT (MIND DUEL V3)
 
-**Ngày kiểm thử:** 2026-12-05  
-**Môi trường:** Windows · .NET SDK 10.0.401 · Node.js v22.23.5 · Vite 6.4.6 · SQLite EF Core
+**Ngày cập nhật kiểm thử:** 2026-12-28  
+**Môi trường:** Windows · .NET SDK 10.0 · Node.js · Vite 6.4.6 · SQLite EF Core
 
 ---
 
@@ -11,10 +11,10 @@
 | --- | --- | --- | --- |
 | Backend Build | `dotnet build src/ChemistryCardGame.WebApi/ChemistryCardGame.WebApi.csproj` | **PASS** | 0 Error(s) (chỉ còn 4 cảnh báo NuGet NU1903 có sẵn từ baseline) |
 | Frontend TypeScript + Vite Build | `npm.cmd run build` (`tsc --noEmit && vite build`) | **PASS** | 0 lỗi TS/build, xuất bundle vào `WebApi/wwwroot` trong 1.8s–2.7s |
-| Unit Tests (`Core.Tests`) | `dotnet test ChemistryCardGame.sln` | **34 / 34 PASS** | 0 Failed, 0 Skipped |
+| Unit Tests (`Core.Tests`) | `dotnet test ChemistryCardGame.sln` | **42 / 42 PASS** | 0 Failed, 0 Skipped (`29` TV1 + `13` TV2) |
 | Application Mock Tests (`Application.Tests`) | `dotnet test ChemistryCardGame.sln` | **5 / 5 PASS** | 0 Failed, 0 Skipped |
-| Full-Stack Integration Tests (`IntegrationTests`) | `dotnet test ChemistryCardGame.sln` | **14 / 14 PASS** | 0 Failed, 0 Skipped (SQLite thật, HTTP REST API, JSON round-trip) |
-| **Tổng Automated Tests** | `dotnet test ChemistryCardGame.sln` | **53 / 53 PASS** | **100% PASS** |
+| Full-Stack Integration Tests (`IntegrationTests`) | `dotnet test ChemistryCardGame.sln` | **15 / 15 PASS** | 0 Failed, 0 Skipped (SQLite thật, HTTP REST API, JSON round-trip) |
+| **Tổng Automated Tests** | `dotnet test ChemistryCardGame.sln` | **62 / 62 PASS** | **100% PASS** |
 | Kiểm thử trình duyệt E2E (`http://localhost:5090`) | Live Webview Browser Verification | **PASS (sau khi sửa 3 lỗi nhỏ)** | `0` console error, `0` page error, kiểm tra desktop `1280×800` & responsive `768×1024` |
 
 ---
@@ -48,7 +48,7 @@
 | **TC23** | BXH dùng dữ liệu thật 100%, Elo Online cập nhật đúng 1 lần/trận, AI không làm lệch Elo Online | Automated (`UT_TV2_09`, `IT_13`, `IT_14`) + Browser E2E | **PASS** | Trận AI giữ nguyên Elo `1000`; trận Online cộng/trừ Elo chính xác cho 2 phía |
 | **TC24** | Điều khiển âm thanh Master / BGM / SFX bền vững sau khi tải lại trang | Automated (`UT_TV2_10`, `IT_02`) + Browser E2E | **PASS** | Lưu cả SQLite và `localStorage` |
 | **TC25** | Banner thông báo giao chiến gọn, tự đóng và không chặn thao tác sân | Browser E2E + CSS Audit | **PASS** | Thanh trượt trên cùng `pointer-events: none` ở lớp bọc, tự đóng sau 2.4s |
-| **TC26** | Đồng bộ đủ 224 thẻ, 188 hợp chất, 100 câu hỏi, phân loại chất cụ thể, tỷ lệ thẻ 5:8 đồng nhất | Automated (`IT_01`) + Browser E2E | **PASS** | Xác nhận 224 thẻ, 188 hợp chất, tỷ lệ thẻ `0.625` (`5:8`) chuẩn |
+| **TC26** | Đồng bộ đủ 250 thẻ, 214 hợp chất, 500 câu hỏi, phân loại chất cụ thể, tỷ lệ thẻ 5:7/5:8 đồng nhất | Automated (`IT_01`) + Browser E2E | **PASS** | Xác nhận 250 thẻ (36 Main + 214 Extra), 500 câu hỏi, 250/250 ảnh minh họa |
 | **TC27** | Chống bấm đúp / gửi trùng lệnh bằng `actionId` idempotency | Automated (`UT_TV1_14`, `IT_10`) + Frontend `submittingRef` | **PASS** | Lần gửi trùng cùng `actionId` bị bỏ qua an toàn, không nhân đôi lượt hay lá bài |
 | **TC28** | Giao diện responsive ở desktop `1280×800` và tablet/hẹp `768×1024` không tràn ngang hay chồng nút | Browser E2E + CSS Fix | **PASS** | Đã kiểm chứng chụp màn hình `768×1024` sạch đẹp; đã sửa sticky nav ở màn hình hẹp `≤ 980px` |
 | **TC29** | Mở Hướng dẫn nhanh & Phím tắt ngay trong trận không làm mất trạng thái trận đấu | Browser E2E | **PASS** | Mở `📖 Luật` ngay trên bàn đấu giữ nguyên bài, LP và lượt |
@@ -63,10 +63,7 @@
 
 ---
 
-## 4. Báo cáo Kiểm toán Dữ liệu Ảnh minh họa (131 thẻ đang chờ ảnh chính thức)
-- **Tổng số thẻ chính thức từ Excel:** **224 thẻ** (36 Main Deck + 188 Extra Deck).
-- **Đã gắn đúng ảnh minh họa chính thức (`.jpg`):** **93 thẻ** (khắc phục hoàn toàn lỗi lệch ảnh ở các thẻ STT 49–98 so với phiên bản trước).
-- **Chưa có file ảnh `.jpg` chính thức (đang hiển thị khung biểu tượng hóa học vector + nhãn `Chờ minh họa`, không gắn ảnh giả):** **131 thẻ**, gồm:
-  - **9 Nguyên tố mới (`HC22-094` → `HC22-102`):** `P` (Photpho), `Br` (Brom), `F` (Flo), `I` (Iot), `K` (Kali), `Mn` (Mangan), `Hg` (Thủy ngân), `Pb` (Chì), `Ba` (Bari).
-  - **122 Hợp chất mở rộng (`HC22-103` → `HC22-224`):** Từ `K₂O` (`HC22-103`) đến `Urê CO(NH₂)₂` (`HC22-224`), gồm các Oxit, Axit, Bazơ, Muối, Hợp chất vô cơ khác và 7 Hợp chất hữu cơ (`C₂H₄`, `C₂H₂`, `C₂H₅OH`, `CH₃COOH`, `C₆H₁₂O₆`, `C₁₂H₂₂O₁₁`, `CO(NH₂)₂`).
-- **Ghi chú tài liệu đầu vào:** Tệp `ĐỀ XUẤT CHỈNH SỬA.pdf` không có mặt trong thư mục `D:\OOP v1`; toàn bộ yêu cầu đã được đối chiếu đầy đủ với file `prompt chỉnh sửa (1).docx`, file Excel `Bo_the_Hoa_hoc_chien_thuat_THCS_Bo_Bai_Chuan.xlsx`, file Figma `jPjL5iB9p6kg6PuGHYETku`, và 7 ảnh đồ họa trong `D:\OOP v1\Hình ảnh đồ họa\`.
+## 4. Báo cáo Kiểm toán Đồng bộ Dữ liệu & Ảnh minh họa (250 / 250 Hoàn thiện)
+- **Tổng số thẻ chính thức từ Excel:** **250 thẻ** (36 Main Deck + 214 Extra Deck) và **500 câu hỏi** (`questions_v2_2.json`).
+- **Đã đồng bộ đầy đủ ảnh minh họa (`.jpg` `720×640`):** **250 / 250 thẻ** (khớp 100% mã băm MD5 giữa `src/ChemistryCardGame.Client/public/assets/` và `src/ChemistryCardGame.WebApi/wwwroot/assets/`, `0` thẻ thiếu ảnh).
+- **Đã cập nhật đồng bộ mô tả `HC22-037` (`Thử Thách Hóa Học`):** thống nhất hiển thị **Ngân hàng 500 câu hỏi THCS** trong `data/cards.json`.
