@@ -11,6 +11,7 @@ TestResults/
 tests/
 docs/
 thebai/
+demo/
 
 # Local databases, saves, logs & env files
 *.db
