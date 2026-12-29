@@ -108,9 +108,9 @@ public sealed class PlayerMatchState
 
     public void MoveFirstNonChallengeToTopOfMainDeck()
     {
-        if (_mainDeck.Count <= 1 || _mainDeck[0].Definition is not ChallengeCard)
+        if (_mainDeck.Count <= 1 || !_mainDeck[0].Definition.OpensChallengeModal())
             return;
-        var idx = _mainDeck.FindIndex(c => c.Definition is not ChallengeCard);
+        var idx = _mainDeck.FindIndex(c => !c.Definition.OpensChallengeModal());
         if (idx > 0)
             (_mainDeck[0], _mainDeck[idx]) = (_mainDeck[idx], _mainDeck[0]);
     }
@@ -131,7 +131,7 @@ public sealed class PlayerMatchState
 
     public CardInstance? DrawTopNonChallengeCard()
     {
-        var idx = _mainDeck.FindIndex(c => c.Definition is not ChallengeCard);
+        var idx = _mainDeck.FindIndex(c => !c.Definition.OpensChallengeModal());
         if (idx < 0)
             return DrawTopCard();
 

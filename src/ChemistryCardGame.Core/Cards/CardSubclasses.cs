@@ -78,6 +78,8 @@ public sealed class ElementCard : CardDefinition
     public override bool CanNormalPlayFromHand() => true;
     public override bool CanParticipateInCombat() => true;
     public override bool CanBeSynthesisMaterial() => true;
+    public override string? GetElementSymbol() => Formula;
+    public override bool IsDiluteAcidSusceptible() => IsValidDiluteAcidTarget;
     public override CardZone GetDefaultPlayedZone() => CardZone.FieldMonster;
 }
 
@@ -101,6 +103,7 @@ public sealed class CompoundCard : CardDefinition
 
     public override bool CanOccupyMonsterSlot() => true;
     public override bool CanParticipateInCombat() => true;
+    public override SynthesisRecipe? GetSynthesisRecipe() => Recipe;
     public override CardZone GetDefaultPlayedZone() => CardZone.FieldMonster;
 
     public override CardDefinitionDto ToDto() => base.ToDto() with { Synthesis = Recipe.ToDto() };
@@ -122,6 +125,7 @@ public sealed class SpellCard : CardDefinition
     { }
 
     public override bool CanOccupySpellTrapSlot() => true;
+    public override bool CanActivateAsSpell() => true;
     public override CardZone GetDefaultPlayedZone() => CardZone.Graveyard;
 }
 
@@ -141,6 +145,7 @@ public sealed class TrapCard : CardDefinition
     { }
 
     public override bool CanOccupySpellTrapSlot() => true;
+    public override bool CanSetAsTrap() => true;
     public override CardZone GetDefaultPlayedZone() => CardZone.FieldSpellTrap;
 }
 
@@ -188,6 +193,7 @@ public sealed class ChallengeCard : CardDefinition
     }
 
     public override bool OpensChallengeModal() => true;
+    public override string? GetLinkedQuestionCode() => LinkedQuestionCode;
     public override CardZone GetDefaultPlayedZone() => CardZone.ChallengePending;
 
     public override CardDefinitionDto ToDto() => base.ToDto() with { LinkedQuestionCode = LinkedQuestionCode };

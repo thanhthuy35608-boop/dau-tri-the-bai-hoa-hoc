@@ -85,6 +85,12 @@ public abstract class CardDefinition
     public virtual bool CanBeSynthesisMaterial() => false;
     public virtual bool IsBalanceWildcard() => false;
     public virtual bool OpensChallengeModal() => false;
+    public virtual bool CanActivateAsSpell() => false;
+    public virtual bool CanSetAsTrap() => false;
+    public virtual string? GetElementSymbol() => null;
+    public virtual bool IsDiluteAcidSusceptible() => false;
+    public virtual SynthesisRecipe? GetSynthesisRecipe() => null;
+    public virtual string? GetLinkedQuestionCode() => null;
     public virtual CardZone GetDefaultPlayedZone() => CardZone.Graveyard;
 
     public virtual CardDefinitionDto ToDto() => new(

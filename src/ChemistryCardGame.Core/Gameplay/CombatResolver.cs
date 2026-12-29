@@ -110,10 +110,10 @@ public sealed class CombatResolver
         // Tính thưởng ATK theo ngữ cảnh trận chiến (từ dữ liệu chính thức Excel)
         var battleAtkBonus = 0;
         // HCl (STT 31): +200 ATK khi tấn công kim loại đứng trước H (Mg, Al, Zn, Fe)
-        if (attacker.Definition.SourceCardId == 31 && defender.Definition is ElementCard targetEl && targetEl.IsValidDiluteAcidTarget)
+        if (attacker.Definition.SourceCardId == 31 && defender.Definition.IsDiluteAcidSusceptible())
             battleAtkBonus += rules.HclMetalAtkBonus;
         // Flo (STT 96): +100 ATK khi tấn công lá Nguyên tố/đơn chất ở thế Thủ
-        if (attacker.Definition.SourceCardId == 96 && defender.Definition is ElementCard && defenderPosition == BattlePosition.Defense)
+        if (attacker.Definition.SourceCardId == 96 && defender.Definition.CanBeSynthesisMaterial() && defenderPosition == BattlePosition.Defense)
             battleAtkBonus += 100;
 
         var atkStat = attacker.GetEffectiveAtk(battleAtkBonus);

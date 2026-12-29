@@ -71,7 +71,7 @@ public sealed class QuestionResolver
         GameRulesConfig rules,
         bool triggeredOnDraw = false)
     {
-        if (challengeCard.Definition is not ChallengeCard)
+        if (!challengeCard.Definition.OpensChallengeModal())
             throw new MatchRuleViolationException("Lá đã chọn không phải là lá Thử Thách.");
         if (!triggeredOnDraw)
         {
