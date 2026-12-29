@@ -39,7 +39,7 @@ public sealed class CombatResolver
         int turnNumber,
         GameRulesConfig rules)
     {
-        if (turnNumber == 1 && !rules.AllowFirstTurnAttack)
+        if (turnNumber <= 1 && !rules.AllowFirstTurnAttack)
             throw new MatchRuleViolationException("Không thể tấn công ở Lượt 1 (quy tắc cân bằng đi trước).");
         if (attackerOwner.AttacksUsedThisTurn >= rules.MaxAttacksPerTurn)
             throw new MatchRuleViolationException($"Mỗi lượt chỉ được tấn công tối đa {rules.MaxAttacksPerTurn} lần.");
