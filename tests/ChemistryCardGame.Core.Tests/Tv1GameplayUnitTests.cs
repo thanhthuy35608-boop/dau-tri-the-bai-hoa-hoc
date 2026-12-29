@@ -1153,4 +1153,137 @@ public sealed class Tv1GameplayUnitTests
         Assert.Equal(5, session.Player1.Hand.Count);
         Assert.True(session.Player1.MainDeck.Count > 0);
     }
+
+    private sealed class CustomPolymorphicElementCard : CardDefinition
+    {
+        public override CardCategory Category => CardCategory.Element;
+
+        public CustomPolymorphicElementCard(string code, int sourceId, string name, string symbol, int atk, int def)
+            : base(code, sourceId, DeckSection.MainDeck, "Nguyên tố mở rộng", name, symbol, atk, def, 1, false,
+                CardGraphicTier.Bronze, "Hiệu ứng", "Kiến thức", "Kim loại", "", "")
+        { }
+
+        public override bool CanOccupyMonsterSlot() => true;
+        public override bool CanNormalPlayFromHand() => true;
+        public override bool CanParticipateInCombat() => true;
+        public override bool CanBeSynthesisMaterial() => true;
+        public override string? GetElementSymbol() => Formula;
+        public override bool IsDiluteAcidSusceptible() => true;
+        public override CardZone GetDefaultPlayedZone() => CardZone.FieldMonster;
+    }
+
+    private sealed class CustomPolymorphicCompoundCard : CardDefinition
+    {
+        private readonly SynthesisRecipe _recipe;
+        public override CardCategory Category => CardCategory.Compound;
+
+        public CustomPolymorphicCompoundCard(string code, int sourceId, string name, string formula, int atk, int def, SynthesisRecipe recipe)
+            : base(code, sourceId, DeckSection.ExtraDeck, "Hợp chất mở rộng", name, formula, atk, def, 1, false,
+                CardGraphicTier.Silver, "Hiệu ứng", "Kiến thức", "Oxit bazơ", "", "", "Oxit bazơ", 1)
+        {
+            _recipe = recipe;
+        }
+
+        public override bool CanOccupyMonsterSlot() => true;
+        public override bool CanParticipateInCombat() => true;
+        public override SynthesisRecipe? GetSynthesisRecipe() => _recipe;
+        public override CardZone GetDefaultPlayedZone() => CardZone.FieldMonster;
+    }
+
+    [Fact]
+    public void UT_TV1_30_PolymorphicCardContracts_ReturnExpectedCapabilitiesAcrossAllSixCategories()
+    {
+        // Arrange
+        CardDefinition mg = _deck.GetCardByCode("HC22-006");
+        CardDefinition cu = _deck.GetCardByCode("HC22-010");
+        CardDefinition h2o = _deck.GetCardByCode("HC22-026");
+        CardDefinition heat = _deck.GetCardByCode("HC22-017");
+        CardDefinition trap = _deck.GetCardByCode("HC22-022");
+        CardDefinition balance = _deck.GetCardByCode("HC22-036");
+        CardDefinition challenge = _deck.GetCardByCode("HC22-037");
+
+        // Act & Assert: Element (Mg vs Cu)
+        Assert.True(mg.CanOccupyMonsterSlot());
+        Assert.True(mg.CanNormalPlayFromHand());
+        Assert.True(mg.CanParticipateInCombat());
+        Assert.True(mg.CanBeSynthesisMaterial());
+        Assert.Equal("Mg", mg.GetElementSymbol());
+        Assert.True(mg.IsDiluteAcidSusceptible());
+        Assert.False(cu.IsDiluteAcidSusceptible());
+        Assert.Null(mg.GetSynthesisRecipe());
+        Assert.False(mg.CanActivateAsSpell());
+        Assert.False(mg.CanSetAsTrap());
+        Assert.Equal(CardZone.FieldMonster, mg.GetDefaultPlayedZone());
+
+        // Compound
+        Assert.True(h2o.CanOccupyMonsterSlot());
+        Assert.False(h2o.CanNormalPlayFromHand());
+        Assert.True(h2o.CanParticipateInCombat());
+        Assert.False(h2o.CanBeSynthesisMaterial());
+        Assert.Null(h2o.GetElementSymbol());
+        Assert.NotNull(h2o.GetSynthesisRecipe());
+        Assert.Equal("H₂O", h2o.GetSynthesisRecipe()!.Formula);
+        Assert.Equal(CardZone.FieldMonster, h2o.GetDefaultPlayedZone());
+
+        // Spell, Trap, Balance, Challenge
+        Assert.True(heat.CanOccupySpellTrapSlot());
+        Assert.True(heat.CanActivateAsSpell());
+        Assert.False(heat.CanSetAsTrap());
+        Assert.Equal(CardZone.Graveyard, heat.GetDefaultPlayedZone());
+
+        Assert.True(trap.CanOccupySpellTrapSlot());
+        Assert.True(trap.CanSetAsTrap());
+        Assert.False(trap.CanActivateAsSpell());
+        Assert.Equal(CardZone.FieldSpellTrap, trap.GetDefaultPlayedZone());
+
+        Assert.True(balance.IsBalanceWildcard());
+        Assert.False(balance.CanOccupyMonsterSlot());
+        Assert.False(balance.CanBeSynthesisMaterial());
+        Assert.Equal(CardZone.Graveyard, balance.GetDefaultPlayedZone());
+
+        Assert.True(challenge.OpensChallengeModal());
+        Assert.Null(challenge.GetLinkedQuestionCode());
+        Assert.Equal(CardZone.ChallengePending, challenge.GetDefaultPlayedZone());
+    }
+
+    [Fact]
+    public void UT_TV1_31_CustomPolymorphicCardSubclasses_WorkThroughResolversWithoutConcreteDowncast()
+    {
+        // Arrange: các lớp con tùy biến kế thừa trực tiếp CardDefinition (KHÔNG kế thừa ElementCard hay CompoundCard)
+        var (engine, session, _, p1, p2) = CreateTestMatch();
+        AdvanceTurnClean(engine, session, p1);
+        TrimHandTo(session, p2, 0);
+
+        var customMetal = new CustomPolymorphicElementCard("CUST-001", 901, "Kim loại thử nghiệm", "Xm", 600, 500);
+        var customRecipe = new SynthesisRecipe("XmO", new Dictionary<string, int> { ["Xm"] = 1, ["O"] = 1 }, requiresHeating: false);
+        var customCompound = new CustomPolymorphicCompoundCard("CUST-002", 902, "Oxit thử nghiệm", "XmO", 1100, 900, customRecipe);
+
+        var metalInst = new CardInstance(Guid.NewGuid(), p2, customMetal, CardZone.Hand);
+        session.Player2.AddCardToHand(metalInst);
+        var oHand = GiveHandCard(session, p2, "HC22-002");
+        session.Player2.ReturnCompoundToExtraDeck(new CardInstance(Guid.NewGuid(), p2, customCompound, CardZone.ExtraDeck));
+
+        // Act 1: EvaluateMaterials + ValidateAndPlan + ExecuteAtomic dùng đa hình thuần túy
+        var eval = engine.SynthesisResolver.EvaluateMaterials(session.Player2, [metalInst.InstanceId, oHand.InstanceId], null, _rules);
+        Assert.True(eval.CanSynthesize);
+        Assert.Contains(eval.ValidMatches, m => m.RecipeCardCode == "CUST-002");
+
+        var plan = engine.SynthesisResolver.ValidateAndPlan(session.Player2, "CUST-002", [metalInst.InstanceId, oHand.InstanceId], null, null, _rules);
+        var summoned = engine.SynthesisResolver.ExecuteAtomic(session.Player2, plan, BattlePosition.Attack);
+
+        // Assert 1 & Act 2: CombatResolver nhận diện IsDiluteAcidSusceptible() đa hình của CustomPolymorphicElementCard
+        Assert.Equal("CUST-002", summoned.Definition.CardCode);
+        Assert.Contains(metalInst, session.Player2.Graveyard);
+
+        var metalOnP1 = new CardInstance(Guid.NewGuid(), p1, customMetal, CardZone.FieldMonster);
+        session.Player1.Board.PlaceMonster(metalOnP1, BattlePosition.Attack);
+        var p2Hcl = PutOnField(session, p2, "HC22-031", BattlePosition.Attack); // ATK 1200 + 200 bonus nếu mục tiêu IsDiluteAcidSusceptible()
+        var p1LpBefore = session.Player1.LifePoints.CurrentLp;
+
+        engine.ExecuteCommand(session, new AttackCommand(Guid.NewGuid(), p2, p2Hcl.InstanceId, metalOnP1.InstanceId), _clock.UtcNow);
+
+        // 1200 + 200 (bonus axit loãng) - 600 = 800 LP sát thương
+        Assert.Equal(p1LpBefore - 800, session.Player1.LifePoints.CurrentLp);
+        Assert.Contains(metalOnP1, session.Player1.Graveyard);
+    }
 }
