@@ -34,7 +34,11 @@ public sealed class SynthesisResolver
             throw new InvalidCardDataException("Công thức hóa học không được để trống.");
 
         var normalized = new string(formula.Trim().Select(c => SubscriptMap.TryGetValue(c, out var d) ? d : c).ToArray());
-        var tokens = TokenRegex.Matches(normalized).Select(m => m.Value).ToList();
+        var compact = new string(normalized.Where(c => !char.IsWhiteSpace(c)).ToArray());
+        var tokens = TokenRegex.Matches(compact).Select(m => m.Value).ToList();
+        if (tokens.Count == 0 || string.Concat(tokens) != compact)
+            throw new InvalidCardDataException($"Công thức hóa học '{formula}' chứa ký tự không hợp lệ.");
+
         var stack = new Stack<Dictionary<string, int>>();
         stack.Push(new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase));
 
@@ -52,9 +56,14 @@ public sealed class SynthesisResolver
                 if (stack.Count <= 1)
                     throw new InvalidCardDataException($"Dấu ngoặc không cân xứng trong công thức '{formula}'.");
                 var group = stack.Pop();
+                if (group.Count == 0)
+                    throw new InvalidCardDataException($"Nhóm ngoặc rỗng không hợp lệ trong công thức '{formula}'.");
+
                 var mult = 1;
                 if (i + 1 < tokens.Count && int.TryParse(tokens[i + 1], out var parsedMult))
                 {
+                    if (parsedMult <= 0)
+                        throw new InvalidCardDataException($"Chỉ số nhóm ngoặc phải > 0 trong công thức '{formula}'.");
                     mult = parsedMult;
                     i += 2;
                 }
@@ -72,6 +81,8 @@ public sealed class SynthesisResolver
                 var count = 1;
                 if (i + 1 < tokens.Count && int.TryParse(tokens[i + 1], out var parsedCount))
                 {
+                    if (parsedCount <= 0)
+                        throw new InvalidCardDataException($"Chỉ số nguyên tử phải > 0 trong công thức '{formula}'.");
                     count = parsedCount;
                     i += 2;
                 }
@@ -85,14 +96,18 @@ public sealed class SynthesisResolver
             }
             else
             {
-                i++;
+                throw new InvalidCardDataException($"Token '{token}' không hợp lệ trong công thức '{formula}'.");
             }
         }
 
         if (stack.Count != 1)
             throw new InvalidCardDataException($"Dấu ngoặc chưa đóng trong công thức '{formula}'.");
 
-        return stack.Pop();
+        var result = stack.Pop();
+        if (result.Count == 0)
+            throw new InvalidCardDataException($"Công thức '{formula}' không chứa nguyên tố hợp lệ nào.");
+
+        return result;
     }
 
     private static int CountSameCompoundOnField(PlayerMatchState actor, string cardCode) =>
@@ -269,6 +284,9 @@ public sealed class SynthesisResolver
         int? preferredSlotIndex,
         GameRulesConfig rules)
     {
+        ArgumentNullException.ThrowIfNull(actor);
+        ArgumentNullException.ThrowIfNull(rules);
+
         if (string.IsNullOrWhiteSpace(recipeCardCode))
             throw new InsufficientSynthesisMaterialsException("Vui lòng chọn hợp chất muốn tổng hợp.");
 
@@ -314,6 +332,10 @@ public sealed class SynthesisResolver
             .Select(m => m.Definition.GetElementSymbol()!)
             .ToList();
 
+        if (providedSymbols.Distinct(StringComparer.OrdinalIgnoreCase).Count() != providedSymbols.Count)
+            throw new InsufficientSynthesisMaterialsException(
+                $"Theo quy ước game, tổng hợp {compound.Formula} chỉ hiến tế đúng 1 lá cho mỗi nguyên tố khác nhau (không chọn trùng cùng nguyên tố).");
+
         var missingElements = recipe.RequiredElements
             .Where(req => !providedSymbols.Any(p => p.Equals(req, StringComparison.OrdinalIgnoreCase)))
             .ToList();
@@ -321,6 +343,14 @@ public sealed class SynthesisResolver
         if (missingElements.Count > 0)
             throw new InsufficientSynthesisMaterialsException(
                 $"Thiếu nguyên tố bắt buộc để tổng hợp {compound.Formula}: {string.Join(", ", missingElements)}. (Cân Bằng nguyên tử không thể thay thế nguyên tố vắng mặt).");
+
+        var unexpectedElements = providedSymbols
+            .Where(p => !recipe.RequiredElements.Any(req => req.Equals(p, StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+
+        if (unexpectedElements.Count > 0)
+            throw new InsufficientSynthesisMaterialsException(
+                $"Nguyên liệu dư thừa không thuộc công thức {compound.Formula}: {string.Join(", ", unexpectedElements)}.");
 
         if (resolvedMaterials.Count != recipe.RequiredElements.Count)
             throw new InsufficientSynthesisMaterialsException(
@@ -378,6 +408,37 @@ public sealed class SynthesisResolver
     /// </summary>
     public CardInstance ExecuteAtomic(PlayerMatchState actor, SynthesisPlan plan, BattlePosition position)
     {
+        ArgumentNullException.ThrowIfNull(actor);
+        ArgumentNullException.ThrowIfNull(plan);
+
+        var recipe = plan.RecipeCard.GetSynthesisRecipe()
+            ?? throw new InsufficientSynthesisMaterialsException($"Thẻ '{plan.RecipeCard.Name}' không phải hợp chất có công thức tổng hợp.");
+
+        // Kiểm tra toàn bộ bất biến TRƯỚC khi sửa bất kỳ vùng bài nào (Atomic Precondition Guard -> 0 rollback rò rỉ)
+        if (plan.SacrificedMaterials.Count == 0 || plan.SacrificedMaterials.Distinct().Count() != plan.SacrificedMaterials.Count)
+            throw new InsufficientSynthesisMaterialsException("Danh sách nguyên liệu hiến tế không hợp lệ.");
+
+        foreach (var mat in plan.SacrificedMaterials)
+        {
+            var stillOwned = actor.Board.FindMonster(mat.InstanceId) is not null || actor.FindInHand(mat.InstanceId) is not null;
+            if (!stillOwned || !mat.Definition.CanBeSynthesisMaterial())
+                throw new InsufficientSynthesisMaterialsException($"Nguyên liệu '{mat.Definition.Name}' không còn hợp lệ để hiến tế.");
+        }
+
+        if (plan.SacrificedBalanceCard is not null)
+        {
+            var balOwned = actor.FindInHand(plan.SacrificedBalanceCard.InstanceId);
+            if (balOwned is null || !balOwned.Definition.IsBalanceWildcard())
+                throw new InsufficientSynthesisMaterialsException("Lá Cân Bằng nguyên tử (CB-∞) không còn trên tay để hiến tế.");
+        }
+
+        if (plan.TargetMonsterSlotIndex < 0 || plan.TargetMonsterSlotIndex >= actor.Board.MaxMonsterSlots)
+            throw new MatchRuleViolationException("Ô sân chỉ định để triệu hồi hợp chất không hợp lệ.");
+
+        var currentOccupant = actor.Board.MonsterSlots[plan.TargetMonsterSlotIndex].Occupant;
+        if (currentOccupant is not null && !plan.SacrificedMaterials.Contains(currentOccupant))
+            throw new MatchRuleViolationException($"Ô sân số {plan.TargetMonsterSlotIndex + 1} đang bận và không được giải phóng trong kế hoạch tổng hợp.");
+
         var materialIds = plan.SacrificedMaterials.Select(m => m.InstanceId).ToList();
 
         foreach (var mat in plan.SacrificedMaterials)
@@ -390,7 +451,7 @@ public sealed class SynthesisResolver
         summoned.RecordSynthesisMaterials(materialIds);
         actor.Board.PlaceMonster(summoned, position, plan.TargetMonsterSlotIndex);
 
-        if (plan.RecipeCard.GetSynthesisRecipe()?.RequiresHeating == true)
+        if (recipe.RequiresHeating)
             actor.HeatingActiveThisTurn = false;
 
         return summoned;

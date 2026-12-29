@@ -1286,4 +1286,87 @@ public sealed class Tv1GameplayUnitTests
         Assert.Equal(p1LpBefore - 800, session.Player1.LifePoints.CurrentLp);
         Assert.Contains(metalOnP1, session.Player1.Graveyard);
     }
+
+    [Fact]
+    public void UT_TV1_32_SynthesisResolver_RejectsInvalidFormulas_WrongMaterialTypes_DuplicateSymbols_AndFullBoardWithoutSacrifice()
+    {
+        // Arrange
+        Assert.Throws<InvalidCardDataException>(() => SynthesisResolver.ParseChemicalFormula(""));
+        Assert.Throws<InvalidCardDataException>(() => SynthesisResolver.ParseChemicalFormula("()"));
+        Assert.Throws<InvalidCardDataException>(() => SynthesisResolver.ParseChemicalFormula("H0O"));
+        Assert.Throws<InvalidCardDataException>(() => SynthesisResolver.ParseChemicalFormula("2H2O"));
+        Assert.Throws<InvalidCardDataException>(() => SynthesisResolver.ParseChemicalFormula("H2O!"));
+
+        var (engine, session, _, p1, _) = CreateTestMatch();
+        TrimHandTo(session, p1, 0);
+
+        var h1 = GiveHandCard(session, p1, "HC22-001");
+        var h2 = GiveHandCard(session, p1, "HC22-001");
+        var o1 = GiveHandCard(session, p1, "HC22-002");
+        var trap = GiveHandCard(session, p1, "HC22-022");
+        var heat = GiveHandCard(session, p1, "HC22-017");
+
+        // Act & Assert 1: Sai loại nguyên liệu (đưa Bẫy vào làm nguyên liệu) -> chặn, không mất bài
+        var checkWrongType = engine.SynthesisResolver.EvaluateMaterials(session.Player1, [h1.InstanceId, trap.InstanceId], null, _rules);
+        Assert.False(checkWrongType.CanSynthesize);
+        Assert.Contains("không phải là lá Nguyên tố", checkWrongType.ErrorMessage);
+
+        Assert.Throws<InsufficientSynthesisMaterialsException>(() =>
+            engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p1, "HC22-026", [h1.InstanceId, trap.InstanceId], null, BattlePosition.Attack, null), _clock.UtcNow));
+
+        // Act & Assert 2: Chọn trùng cùng nguyên tố (H1 + H2 + O1 cho H2O) -> chặn, không mất bài
+        Assert.Throws<InsufficientSynthesisMaterialsException>(() =>
+            engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p1, "HC22-026", [h1.InstanceId, h2.InstanceId, o1.InstanceId], null, BattlePosition.Attack, null), _clock.UtcNow));
+
+        // Act & Assert 3: Dùng CB-∞ sai loại (đưa lá Phép làm CB-∞) -> chặn
+        Assert.Throws<InsufficientSynthesisMaterialsException>(() =>
+            engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p1, "HC22-043", [h1.InstanceId, o1.InstanceId], heat.InstanceId, BattlePosition.Attack, null), _clock.UtcNow));
+
+        // Act & Assert 4: Sân đầy 5 ô và nguyên liệu chỉ ở trên tay -> chặn, 0 lá nào vào Mộ
+        for (var i = 0; i < 5; i++)
+            PutOnField(session, p1, "HC22-003", BattlePosition.Defense);
+
+        var checkFull = engine.SynthesisResolver.EvaluateMaterials(session.Player1, [h1.InstanceId, o1.InstanceId], null, _rules);
+        Assert.False(checkFull.CanSynthesize);
+        Assert.Contains(checkFull.BlockedMatches, m => m.RecipeCardCode == "HC22-026" && (m.UnavailableReason?.Contains("ô", StringComparison.OrdinalIgnoreCase) ?? false));
+
+        Assert.Throws<MatchRuleViolationException>(() =>
+            engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p1, "HC22-026", [h1.InstanceId, o1.InstanceId], null, BattlePosition.Attack, null), _clock.UtcNow));
+
+        Assert.Contains(h1, session.Player1.Hand);
+        Assert.Contains(o1, session.Player1.Hand);
+        Assert.Contains(trap, session.Player1.Hand);
+        Assert.Empty(session.Player1.Graveyard);
+    }
+
+    [Fact]
+    public void UT_TV1_33_SynthesisExecuteAtomic_PreservesAllCardsAndHeatingFlagWhenPreconditionFails()
+    {
+        // Arrange: chuẩn bị plan hợp lệ trước rồi làm ô sân đích bị chiếm bởi lá không thuộc danh sách hiến tế
+        var (engine, session, _, p1, _) = CreateTestMatch();
+        TrimHandTo(session, p1, 0);
+
+        var mg = GiveHandCard(session, p1, "HC22-006");
+        var o = GiveHandCard(session, p1, "HC22-002");
+        var heat = GiveHandCard(session, p1, "HC22-017");
+
+        engine.ExecuteCommand(session, new ActivateSpellCommand(Guid.NewGuid(), p1, heat.InstanceId, null), _clock.UtcNow);
+        Assert.True(session.Player1.HeatingActiveThisTurn);
+
+        var plan = engine.SynthesisResolver.ValidateAndPlan(session.Player1, "HC22-029", [mg.InstanceId, o.InstanceId], null, preferredSlotIndex: 0, _rules);
+        // Ô số 0 bị chiếm trước khi ExecuteAtomic chạy
+        var blocker = PutOnField(session, p1, "HC22-003", BattlePosition.Attack);
+        Assert.Equal(0, session.Player1.Board.FindMonsterSlotIndex(blocker.InstanceId));
+
+        // Act & Assert: ExecuteAtomic ném ngoại lệ TRƯỚC KHI trừ nguyên liệu hay tắt cờ HeatingActiveThisTurn
+        Assert.Throws<MatchRuleViolationException>(() =>
+            engine.SynthesisResolver.ExecuteAtomic(session.Player1, plan, BattlePosition.Attack));
+
+        Assert.Contains(mg, session.Player1.Hand);
+        Assert.Contains(o, session.Player1.Hand);
+        Assert.DoesNotContain(mg, session.Player1.Graveyard);
+        Assert.DoesNotContain(o, session.Player1.Graveyard);
+        Assert.True(session.Player1.HeatingActiveThisTurn);
+        Assert.Same(blocker, session.Player1.Board.MonsterSlots[0].Occupant);
+    }
 }
