@@ -39,3 +39,9 @@ IT_07,IntegrationTests,TV2,1.2;2.2;5.2,JsonMatchSaveStorage;/api/saves/{id}/load
 IT_08,IntegrationTests,TV1;TV2,2.1;5.2,/api/matches/{id}/rematch;/api/history,Regression,Surrender persists history & Rematch resets all state cleanly
 IT_09,IntegrationTests,TV1;TV2,2.2;5.2,/api/matches/{id}/commands,Security;Regression,Rejects outsider (403) and out-of-turn action (403)
 IT_10,IntegrationTests,TV1;TV2,2.2;5.2,/api/matches/{id}/commands,Security;Regression,Duplicate ActionId idempotent & raw JSON hides correctOption
+UT_TV1_30,Core.Tests,TV1,4.4;4.6;5.1,CardDefinition;CardSubclasses,OOP;Polymorphism,All 6 polymorphic CardDefinition subclasses report accurate virtual capabilities without concrete downcasts
+UT_TV1_31,Core.Tests,TV1,4.4;4.6;5.1,CardDefinition;SynthesisResolver;EffectResolver;QuestionResolver,LSP;Polymorphism,Custom CardDefinition subclasses execute cleanly through resolvers via virtual contracts
+UT_TV1_32,Core.Tests,TV1,3.3;5.1,SynthesisResolver,BVA;EP,Rejects invalid formulas, wrong material categories, duplicate material IDs, and full 5-slot board without sacrifice
+UT_TV1_33,Core.Tests,TV1,3.1;3.3;5.1,SynthesisResolver.ExecuteAtomic,Atomic;Rollback,Preserves 100% hand/field cards and IsHeatingActiveWhenFailed precondition guard triggers
+UT_TV1_34,Core.Tests,TV1,3.3;5.1,CombatResolver.ResolveAttack,EP;BVA,Applies HCl +200 ATK vs metal, Fluorine +100 ATK vs Defense, and transitions match to Finished at 0 LP
+UT_TV1_35,Core.Tests,TV1,4.2;5.1,TurnPhaseState;TurnManager;RuleEngine,State;BVA,Enforces phase guards across Draw/Action/Challenge/Battle/DiscardPending/End, locks transitions after Finished, and enforces ActionId idempotency
