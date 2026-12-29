@@ -6,7 +6,7 @@ using ChemistryCardGame.Core.Common;
 namespace ChemistryCardGame.Core.Gameplay;
 
 public sealed record SynthesisPlan(
-    CompoundCard RecipeCard,
+    CardDefinition RecipeCard,
     CardInstance ExtraDeckCopy,
     IReadOnlyList<CardInstance> SacrificedMaterials,
     CardInstance? SacrificedBalanceCard,
@@ -34,7 +34,11 @@ public sealed class SynthesisResolver
             throw new InvalidCardDataException("Công thức hóa học không được để trống.");
 
         var normalized = new string(formula.Trim().Select(c => SubscriptMap.TryGetValue(c, out var d) ? d : c).ToArray());
-        var tokens = TokenRegex.Matches(normalized).Select(m => m.Value).ToList();
+        var compact = new string(normalized.Where(c => !char.IsWhiteSpace(c)).ToArray());
+        var tokens = TokenRegex.Matches(compact).Select(m => m.Value).ToList();
+        if (tokens.Count == 0 || string.Concat(tokens) != compact)
+            throw new InvalidCardDataException($"Công thức hóa học '{formula}' chứa ký tự không hợp lệ.");
+
         var stack = new Stack<Dictionary<string, int>>();
         stack.Push(new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase));
 
@@ -52,9 +56,14 @@ public sealed class SynthesisResolver
                 if (stack.Count <= 1)
                     throw new InvalidCardDataException($"Dấu ngoặc không cân xứng trong công thức '{formula}'.");
                 var group = stack.Pop();
+                if (group.Count == 0)
+                    throw new InvalidCardDataException($"Nhóm ngoặc rỗng không hợp lệ trong công thức '{formula}'.");
+
                 var mult = 1;
                 if (i + 1 < tokens.Count && int.TryParse(tokens[i + 1], out var parsedMult))
                 {
+                    if (parsedMult <= 0)
+                        throw new InvalidCardDataException($"Chỉ số nhóm ngoặc phải > 0 trong công thức '{formula}'.");
                     mult = parsedMult;
                     i += 2;
                 }
@@ -72,6 +81,8 @@ public sealed class SynthesisResolver
                 var count = 1;
                 if (i + 1 < tokens.Count && int.TryParse(tokens[i + 1], out var parsedCount))
                 {
+                    if (parsedCount <= 0)
+                        throw new InvalidCardDataException($"Chỉ số nguyên tử phải > 0 trong công thức '{formula}'.");
                     count = parsedCount;
                     i += 2;
                 }
@@ -85,14 +96,18 @@ public sealed class SynthesisResolver
             }
             else
             {
-                i++;
+                throw new InvalidCardDataException($"Token '{token}' không hợp lệ trong công thức '{formula}'.");
             }
         }
 
         if (stack.Count != 1)
             throw new InvalidCardDataException($"Dấu ngoặc chưa đóng trong công thức '{formula}'.");
 
-        return stack.Pop();
+        var result = stack.Pop();
+        if (result.Count == 0)
+            throw new InvalidCardDataException($"Công thức '{formula}' không chứa nguyên tố hợp lệ nào.");
+
+        return result;
     }
 
     private static int CountSameCompoundOnField(PlayerMatchState actor, string cardCode) =>
@@ -146,7 +161,7 @@ public sealed class SynthesisResolver
                     Array.Empty<SynthesisCandidateDto>(), Array.Empty<SynthesisCandidateDto>(),
                     "Một số nguyên liệu đã chọn không còn nằm trên sân hoặc trên tay của bạn.");
             }
-            if (card.Definition is not ElementCard)
+            if (!card.Definition.CanBeSynthesisMaterial() || string.IsNullOrWhiteSpace(card.Definition.GetElementSymbol()))
             {
                 return new SynthesisCheckResponseDto(
                     false, Array.Empty<string>(), false,
@@ -164,14 +179,14 @@ public sealed class SynthesisResolver
             {
                 return new SynthesisCheckResponseDto(
                     false,
-                    resolved.Select(r => ((ElementCard)r.Definition).ElementSymbol).ToList(),
+                    resolved.Select(r => r.Definition.GetElementSymbol()!).ToList(),
                     false,
                     Array.Empty<SynthesisCandidateDto>(), Array.Empty<SynthesisCandidateDto>(),
                     "Lá Cân Bằng nguyên tử (CB-∞) đã chọn không hợp lệ hoặc không có trên tay.");
             }
         }
 
-        var symbols = resolved.Select(r => ((ElementCard)r.Definition).ElementSymbol).ToList();
+        var symbols = resolved.Select(r => r.Definition.GetElementSymbol()!).ToList();
         var uniqueSymbols = symbols.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         if (uniqueSymbols.Count != symbols.Count)
         {
@@ -186,7 +201,7 @@ public sealed class SynthesisResolver
         var hasFreeSlotAfterSacrifice = actor.Board.HasFreeMonsterSlot || resolved.Any(m => m.Zone == CardZone.FieldMonster);
 
         var grouped = actor.ExtraDeck
-            .Where(c => c.Definition is CompoundCard)
+            .Where(c => c.Definition.GetSynthesisRecipe() is not null)
             .GroupBy(c => c.Definition.CardCode);
 
         var validMatches = new List<SynthesisCandidateDto>();
@@ -194,8 +209,8 @@ public sealed class SynthesisResolver
 
         foreach (var group in grouped)
         {
-            var compound = (CompoundCard)group.First().Definition;
-            var recipe = compound.Recipe;
+            var compound = group.First().Definition;
+            var recipe = compound.GetSynthesisRecipe()!;
 
             // Đối chiếu chính xác tập nguyên tố thành phần
             if (recipe.RequiredElements.Count != symbolSet.Count)
@@ -269,19 +284,22 @@ public sealed class SynthesisResolver
         int? preferredSlotIndex,
         GameRulesConfig rules)
     {
+        ArgumentNullException.ThrowIfNull(actor);
+        ArgumentNullException.ThrowIfNull(rules);
+
         if (string.IsNullOrWhiteSpace(recipeCardCode))
             throw new InsufficientSynthesisMaterialsException("Vui lòng chọn hợp chất muốn tổng hợp.");
 
         var extraCopy = actor.ExtraDeck.FirstOrDefault(c =>
             c.Definition.CardCode.Equals(recipeCardCode, StringComparison.OrdinalIgnoreCase));
-        if (extraCopy is null || extraCopy.Definition is not CompoundCard compound)
+        var recipe = extraCopy?.Definition.GetSynthesisRecipe();
+        if (extraCopy is null || recipe is null)
             throw new InsufficientSynthesisMaterialsException($"Hợp chất '{recipeCardCode}' không có trong danh mục tổng hợp Extra Deck.");
 
+        var compound = extraCopy.Definition;
         if (rules.MaxSameCompoundOnField > 0 && CountSameCompoundOnField(actor, compound.CardCode) >= rules.MaxSameCompoundOnField)
             throw new MatchRuleViolationException(
                 $"Giới hạn trên sân: Bạn đã có 1 lá '{compound.Name} ({compound.Formula})' trên sân. Mỗi người chỉ được có tối đa {rules.MaxSameCompoundOnField} lá cùng tên trên sân tại một thời điểm.");
-
-        var recipe = compound.Recipe;
 
         if (recipe.RequiresHeating && !actor.HeatingActiveThisTurn)
             throw new InsufficientSynthesisMaterialsException($"Tổng hợp '{compound.Name} ({compound.Formula})' yêu cầu đã kích hoạt bài phép Đun nóng (t°) trong lượt này.");
@@ -304,15 +322,19 @@ public sealed class SynthesisResolver
             if (card is null)
                 throw new InsufficientSynthesisMaterialsException("Nguyên liệu đã chọn không thuộc sân/tay hợp lệ của bạn.");
 
-            if (!card.Definition.CanBeSynthesisMaterial() || card.Definition is not ElementCard)
+            if (!card.Definition.CanBeSynthesisMaterial() || string.IsNullOrWhiteSpace(card.Definition.GetElementSymbol()))
                 throw new InsufficientSynthesisMaterialsException($"Lá '{card.Definition.Name}' không phải là lá Nguyên tố hợp lệ để tổng hợp.");
 
             resolvedMaterials.Add(card);
         }
 
         var providedSymbols = resolvedMaterials
-            .Select(m => ((ElementCard)m.Definition).ElementSymbol)
+            .Select(m => m.Definition.GetElementSymbol()!)
             .ToList();
+
+        if (providedSymbols.Distinct(StringComparer.OrdinalIgnoreCase).Count() != providedSymbols.Count)
+            throw new InsufficientSynthesisMaterialsException(
+                $"Theo quy ước game, tổng hợp {compound.Formula} chỉ hiến tế đúng 1 lá cho mỗi nguyên tố khác nhau (không chọn trùng cùng nguyên tố).");
 
         var missingElements = recipe.RequiredElements
             .Where(req => !providedSymbols.Any(p => p.Equals(req, StringComparison.OrdinalIgnoreCase)))
@@ -321,6 +343,14 @@ public sealed class SynthesisResolver
         if (missingElements.Count > 0)
             throw new InsufficientSynthesisMaterialsException(
                 $"Thiếu nguyên tố bắt buộc để tổng hợp {compound.Formula}: {string.Join(", ", missingElements)}. (Cân Bằng nguyên tử không thể thay thế nguyên tố vắng mặt).");
+
+        var unexpectedElements = providedSymbols
+            .Where(p => !recipe.RequiredElements.Any(req => req.Equals(p, StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+
+        if (unexpectedElements.Count > 0)
+            throw new InsufficientSynthesisMaterialsException(
+                $"Nguyên liệu dư thừa không thuộc công thức {compound.Formula}: {string.Join(", ", unexpectedElements)}.");
 
         if (resolvedMaterials.Count != recipe.RequiredElements.Count)
             throw new InsufficientSynthesisMaterialsException(
@@ -378,6 +408,37 @@ public sealed class SynthesisResolver
     /// </summary>
     public CardInstance ExecuteAtomic(PlayerMatchState actor, SynthesisPlan plan, BattlePosition position)
     {
+        ArgumentNullException.ThrowIfNull(actor);
+        ArgumentNullException.ThrowIfNull(plan);
+
+        var recipe = plan.RecipeCard.GetSynthesisRecipe()
+            ?? throw new InsufficientSynthesisMaterialsException($"Thẻ '{plan.RecipeCard.Name}' không phải hợp chất có công thức tổng hợp.");
+
+        // Kiểm tra toàn bộ bất biến TRƯỚC khi sửa bất kỳ vùng bài nào (Atomic Precondition Guard -> 0 rollback rò rỉ)
+        if (plan.SacrificedMaterials.Count == 0 || plan.SacrificedMaterials.Distinct().Count() != plan.SacrificedMaterials.Count)
+            throw new InsufficientSynthesisMaterialsException("Danh sách nguyên liệu hiến tế không hợp lệ.");
+
+        foreach (var mat in plan.SacrificedMaterials)
+        {
+            var stillOwned = actor.Board.FindMonster(mat.InstanceId) is not null || actor.FindInHand(mat.InstanceId) is not null;
+            if (!stillOwned || !mat.Definition.CanBeSynthesisMaterial())
+                throw new InsufficientSynthesisMaterialsException($"Nguyên liệu '{mat.Definition.Name}' không còn hợp lệ để hiến tế.");
+        }
+
+        if (plan.SacrificedBalanceCard is not null)
+        {
+            var balOwned = actor.FindInHand(plan.SacrificedBalanceCard.InstanceId);
+            if (balOwned is null || !balOwned.Definition.IsBalanceWildcard())
+                throw new InsufficientSynthesisMaterialsException("Lá Cân Bằng nguyên tử (CB-∞) không còn trên tay để hiến tế.");
+        }
+
+        if (plan.TargetMonsterSlotIndex < 0 || plan.TargetMonsterSlotIndex >= actor.Board.MaxMonsterSlots)
+            throw new MatchRuleViolationException("Ô sân chỉ định để triệu hồi hợp chất không hợp lệ.");
+
+        var currentOccupant = actor.Board.MonsterSlots[plan.TargetMonsterSlotIndex].Occupant;
+        if (currentOccupant is not null && !plan.SacrificedMaterials.Contains(currentOccupant))
+            throw new MatchRuleViolationException($"Ô sân số {plan.TargetMonsterSlotIndex + 1} đang bận và không được giải phóng trong kế hoạch tổng hợp.");
+
         var materialIds = plan.SacrificedMaterials.Select(m => m.InstanceId).ToList();
 
         foreach (var mat in plan.SacrificedMaterials)
@@ -390,7 +451,7 @@ public sealed class SynthesisResolver
         summoned.RecordSynthesisMaterials(materialIds);
         actor.Board.PlaceMonster(summoned, position, plan.TargetMonsterSlotIndex);
 
-        if (plan.RecipeCard.Recipe.RequiresHeating)
+        if (recipe.RequiresHeating)
             actor.HeatingActiveThisTurn = false;
 
         return summoned;
@@ -399,30 +460,35 @@ public sealed class SynthesisResolver
     public IReadOnlyList<SynthesisCandidateDto> ComputeAvailableSyntheses(PlayerMatchState actor, GameRulesConfig rules)
     {
         var allowHand = !rules.SynthesisMaterialSource.Equals("FieldOnly", StringComparison.OrdinalIgnoreCase);
-        var availableMaterials = new List<CardInstance>(actor.Board.GetOccupiedMonsters().Where(c => c.Definition is ElementCard));
+        var availableMaterials = new List<CardInstance>(
+            actor.Board.GetOccupiedMonsters().Where(c => c.Definition.CanBeSynthesisMaterial()));
         if (allowHand)
-            availableMaterials.AddRange(actor.Hand.Where(c => c.Definition is ElementCard));
+            availableMaterials.AddRange(actor.Hand.Where(c => c.Definition.CanBeSynthesisMaterial()));
 
         var availableSymbols = availableMaterials
-            .Select(c => ((ElementCard)c.Definition).ElementSymbol)
+            .Select(c => c.Definition.GetElementSymbol())
+            .Where(s => !string.IsNullOrWhiteSpace(s))
+            .Select(s => s!)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         var hasBalance = actor.Hand.Any(c => c.Definition.IsBalanceWildcard());
         var fieldFull = !actor.Board.HasFreeMonsterSlot;
         var fieldSymbols = actor.Board.GetOccupiedMonsters()
-            .Where(c => c.Definition is ElementCard)
-            .Select(c => ((ElementCard)c.Definition).ElementSymbol)
+            .Where(c => c.Definition.CanBeSynthesisMaterial())
+            .Select(c => c.Definition.GetElementSymbol())
+            .Where(s => !string.IsNullOrWhiteSpace(s))
+            .Select(s => s!)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         var grouped = actor.ExtraDeck
-            .Where(c => c.Definition is CompoundCard)
+            .Where(c => c.Definition.GetSynthesisRecipe() is not null)
             .GroupBy(c => c.Definition.CardCode);
 
         var list = new List<SynthesisCandidateDto>();
         foreach (var group in grouped)
         {
-            var compound = (CompoundCard)group.First().Definition;
-            var recipe = compound.Recipe;
+            var compound = group.First().Definition;
+            var recipe = compound.GetSynthesisRecipe()!;
 
             var missing = recipe.RequiredElements.Where(el => !availableSymbols.Contains(el)).ToList();
             if (missing.Count > 0)

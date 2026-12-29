@@ -287,7 +287,7 @@ public sealed class RuleEngine
 
         var card = actor.FindInHand(cmd.CardInstanceId)
             ?? throw new MatchRuleViolationException("Không tìm thấy lá Phép trong tay của bạn.");
-        if (card.Definition is not SpellCard)
+        if (!card.Definition.CanActivateAsSpell())
             throw new MatchRuleViolationException($"Lá '{card.Definition.Name}' không phải là Bài phép.");
 
         var oppLpBefore = opponent.LifePoints.CurrentLp;
@@ -337,7 +337,7 @@ public sealed class RuleEngine
 
         var card = actor.FindInHand(cmd.CardInstanceId)
             ?? throw new MatchRuleViolationException("Không tìm thấy lá Bẫy trong tay của bạn.");
-        if (card.Definition is not TrapCard)
+        if (!card.Definition.CanSetAsTrap())
             throw new MatchRuleViolationException($"Lá '{card.Definition.Name}' không phải là Bài bẫy.");
 
         var trapSlotIdx = actor.Board.PlaceSpellTrap(card, faceDown: true, cmd.FieldSlotIndex);
@@ -555,10 +555,10 @@ public sealed class RuleEngine
 
         if (card is null)
             throw new MatchRuleViolationException("Không tìm thấy lá Thử Thách của bạn.");
-        if (card.Definition is not ChallengeCard chCard)
+        if (!card.Definition.OpensChallengeModal())
             throw new MatchRuleViolationException($"Lá '{card.Definition.Name}' không phải là lá Thử Thách.");
 
-        var question = PickQuestionForChallenge(session, chCard);
+        var question = PickQuestionForChallenge(session, card.Definition);
         var active = _questionResolver.OpenChallenge(actor, card, question, _random, utcNow, session.Rules, triggeredOnDraw: false);
         session.ActiveChallenge = active;
         session.LastChallengeOutcome = null;
@@ -566,16 +566,17 @@ public sealed class RuleEngine
         session.Turn.TransitionTo(TurnPhase.ChallengePending);
 
         var remaining = Math.Max(0, session.Rules.MaxChallengesPerMatch - actor.ChallengesUsedThisMatch);
-        var summary = $"{actor.DisplayName} kích hoạt {chCard.Name} ({actor.ChallengesUsedThisMatch}/{session.Rules.MaxChallengesPerMatch} lần, còn {remaining}) — mở câu hỏi {question.QuestionCode} (20s).";
+        var summary = $"{actor.DisplayName} kích hoạt {card.Definition.Name} ({actor.ChallengesUsedThisMatch}/{session.Rules.MaxChallengesPerMatch} lần, còn {remaining}) — mở câu hỏi {question.QuestionCode} (20s).";
         session.AppendLog(actor.PlayerId, "ActivateChallenge", summary, utcNow);
         _events.Publish(new ChallengeOpenedEvent(Guid.NewGuid(), session.MatchId, actor.PlayerId, question.QuestionCode, utcNow, summary));
     }
 
-    private QuestionDefinition PickQuestionForChallenge(MatchSession session, ChallengeCard chCard)
+    private QuestionDefinition PickQuestionForChallenge(MatchSession session, CardDefinition challengeCard)
     {
-        if (!string.IsNullOrWhiteSpace(chCard.LinkedQuestionCode))
+        var linkedCode = challengeCard.GetLinkedQuestionCode();
+        if (!string.IsNullOrWhiteSpace(linkedCode))
         {
-            var fixedQ = _deckProvider.GetQuestionByCode(chCard.LinkedQuestionCode);
+            var fixedQ = _deckProvider.GetQuestionByCode(linkedCode);
             session.MarkQuestionUsed(fixedQ.QuestionCode);
             return fixedQ;
         }
@@ -598,19 +599,19 @@ public sealed class RuleEngine
 
     private void TriggerChallengeIfDrawn(MatchSession session, PlayerMatchState actor, CardInstance drawn, DateTime utcNow)
     {
-        if (drawn.Definition is not ChallengeCard chCard)
+        if (!drawn.Definition.OpensChallengeModal())
             return;
         if (session.Status != MatchStatus.InProgress || session.ActiveChallenge is { IsResolved: false })
             return;
 
-        var question = PickQuestionForChallenge(session, chCard);
+        var question = PickQuestionForChallenge(session, drawn.Definition);
         var active = _questionResolver.OpenChallenge(actor, drawn, question, _random, utcNow, session.Rules, triggeredOnDraw: true);
         session.ActiveChallenge = active;
         session.LastChallengeOutcome = null;
         session.LastChallengeOutcomePlayerId = null;
         session.Turn.TransitionTo(TurnPhase.ChallengePending);
 
-        var summary = $"{actor.DisplayName} rút trúng lá {chCard.Name}! Tự động mở câu hỏi {question.QuestionCode} (1 trong {_deckProvider.GetAllQuestions().Count} câu hỏi, trả lời đúng +{question.RewardLp} LP).";
+        var summary = $"{actor.DisplayName} rút trúng lá {drawn.Definition.Name}! Tự động mở câu hỏi {question.QuestionCode} (1 trong {_deckProvider.GetAllQuestions().Count} câu hỏi, trả lời đúng +{question.RewardLp} LP).";
         session.AppendLog(actor.PlayerId, "ChallengeDrawn", summary, utcNow);
         _events.Publish(new ChallengeOpenedEvent(Guid.NewGuid(), session.MatchId, actor.PlayerId, question.QuestionCode, utcNow, summary));
     }

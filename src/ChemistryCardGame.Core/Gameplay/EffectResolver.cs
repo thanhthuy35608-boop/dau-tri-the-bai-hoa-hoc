@@ -68,9 +68,9 @@ public sealed class OxygenBoostEffectHandler : ICardEffectHandler
 
         var target = ctx.TargetCardInstanceId.HasValue
             ? ctx.Actor.Board.FindMonster(ctx.TargetCardInstanceId.Value)
-            : ctx.Actor.Board.GetOccupiedMonsters().FirstOrDefault(m => m.Definition is ElementCard && m.Position == BattlePosition.Attack);
+            : ctx.Actor.Board.GetOccupiedMonsters().FirstOrDefault(m => m.Definition.CanBeSynthesisMaterial() && m.Position == BattlePosition.Attack);
 
-        if (target is null || target.Definition is not ElementCard || target.Position != BattlePosition.Attack)
+        if (target is null || !target.Definition.CanBeSynthesisMaterial() || target.Position != BattlePosition.Attack)
             throw new MatchRuleViolationException("Cần chọn 1 lá Nguyên tố/đơn chất đang ở thế Công trên sân của bạn.");
 
         var added = target.AddModifier(new StatModifier("OXI_BOOST", $"+{ctx.Rules.OxygenAtkBonus} ATK (Oxi)", ctx.Rules.OxygenAtkBonus, 0, remainingTurns: 1, allowStacking: false));
@@ -157,7 +157,7 @@ public sealed class DiluteAcidSpellEffectHandler : ICardEffectHandler
     {
         var target = ctx.TargetCardInstanceId.HasValue
             ? ctx.Opponent.Board.FindMonster(ctx.TargetCardInstanceId.Value)
-            : ctx.Opponent.Board.GetOccupiedMonsters().FirstOrDefault(m => !m.IsFaceDown && m.Definition is ElementCard el && el.IsValidDiluteAcidTarget);
+            : ctx.Opponent.Board.GetOccupiedMonsters().FirstOrDefault(m => !m.IsFaceDown && m.Definition.IsDiluteAcidSusceptible());
 
         if (target is null)
             throw new MatchRuleViolationException("Cần chọn 1 lá kim loại đứng trước H đang ngửa trên sân đối thủ (Mg, Al, Zn hoặc Fe).");
@@ -168,7 +168,7 @@ public sealed class DiluteAcidSpellEffectHandler : ICardEffectHandler
         if (target.Definition.SourceCardId == 12) // Vàng (Au): miễn nhiễm hoàn toàn
             throw new MatchRuleViolationException("Vàng (Au) đứng sau H và miễn nhiễm hoàn toàn hiệu ứng Axit loãng.");
 
-        if (target.Definition is not ElementCard elCard || !elCard.IsValidDiluteAcidTarget)
+        if (!target.Definition.IsDiluteAcidSusceptible())
             throw new MatchRuleViolationException("Axit loãng chỉ tác dụng với kim loại đứng trước H (Mg, Al, Zn, Fe); không áp dụng cho Cu, Hg, Ag, Au hoặc phi kim.");
 
         var tgtSlot = ctx.Opponent.Board.FindMonsterSlotIndex(target.InstanceId);
@@ -294,9 +294,9 @@ public sealed class ElectrolysisSpellEffectHandler : ICardEffectHandler
     {
         var compound = ctx.TargetCardInstanceId.HasValue
             ? ctx.Actor.Board.FindMonster(ctx.TargetCardInstanceId.Value)
-            : ctx.Actor.Board.GetOccupiedMonsters().FirstOrDefault(m => m.Definition is CompoundCard && m.SynthesizedFromInstanceIds.Count > 0);
+            : ctx.Actor.Board.GetOccupiedMonsters().FirstOrDefault(m => m.Definition.GetSynthesisRecipe() is not null && m.SynthesizedFromInstanceIds.Count > 0);
 
-        if (compound is null || compound.Definition is not CompoundCard || compound.SynthesizedFromInstanceIds.Count == 0)
+        if (compound is null || compound.Definition.GetSynthesisRecipe() is null || compound.SynthesizedFromInstanceIds.Count == 0)
             throw new MatchRuleViolationException("Cần chọn 1 Hợp chất của bạn trên sân đã được tổng hợp hợp lệ để Điện phân.");
 
         var slotIdx = ctx.Actor.Board.FindMonsterSlotIndex(compound.InstanceId);
@@ -411,7 +411,7 @@ public sealed class ProtectivePaintEffectHandler : ICardEffectHandler
     {
         var target = ctx.TargetCardInstanceId.HasValue
             ? ctx.Actor.Board.FindMonster(ctx.TargetCardInstanceId.Value)
-            : ctx.Actor.Board.GetOccupiedMonsters().FirstOrDefault(m => m.Definition is ElementCard);
+            : ctx.Actor.Board.GetOccupiedMonsters().FirstOrDefault(m => m.Definition.CanBeSynthesisMaterial());
 
         if (target is null)
             throw new MatchRuleViolationException("Cần chọn 1 lá kim loại của bạn trên sân để phủ Sơn bảo vệ.");

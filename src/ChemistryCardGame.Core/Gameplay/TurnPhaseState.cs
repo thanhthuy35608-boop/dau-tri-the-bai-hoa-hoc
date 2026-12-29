@@ -88,6 +88,12 @@ public sealed class BattlePhaseState : TurnPhaseStateBase
         GameCommandType.Surrender;
 }
 
+public sealed class EndPhaseState : TurnPhaseStateBase
+{
+    public override TurnPhase Phase => TurnPhase.End;
+    public override bool Allows(GameCommandType commandType) => commandType == GameCommandType.Surrender;
+}
+
 public sealed class FinishedPhaseState : TurnPhaseStateBase
 {
     public override TurnPhase Phase => TurnPhase.Finished;
@@ -101,6 +107,7 @@ public static class TurnPhaseStateFactory
     private static readonly ActionPhaseState Action = new();
     private static readonly ChallengePendingState Challenge = new();
     private static readonly BattlePhaseState Battle = new();
+    private static readonly EndPhaseState End = new();
     private static readonly FinishedPhaseState Finished = new();
 
     public static ITurnPhaseState Get(TurnPhase phase) => phase switch
@@ -110,6 +117,7 @@ public static class TurnPhaseStateFactory
         TurnPhase.Action => Action,
         TurnPhase.ChallengePending => Challenge,
         TurnPhase.Battle => Battle,
+        TurnPhase.End => End,
         TurnPhase.Finished => Finished,
         _ => Action
     };
@@ -139,6 +147,9 @@ public sealed class TurnManager
 
     public void TransitionTo(TurnPhase nextPhase)
     {
+        if (CurrentState.Phase == TurnPhase.Finished && nextPhase != TurnPhase.Finished)
+            throw new MatchRuleViolationException("Trận đấu đã kết thúc — không thể chuyển sang pha khác.");
+
         if (nextPhase == TurnPhase.DiscardPending)
         {
             EnterDiscardPending();
@@ -151,6 +162,9 @@ public sealed class TurnManager
 
     public void EnterDiscardPending(TurnPhase? explicitReturnPhase = null)
     {
+        if (CurrentState.Phase == TurnPhase.Finished)
+            throw new MatchRuleViolationException("Trận đấu đã kết thúc — không thể vào pha Bỏ bài thừa.");
+
         if (CurrentState.Phase == TurnPhase.DiscardPending)
         {
             if (explicitReturnPhase == TurnPhase.End)
@@ -166,6 +180,9 @@ public sealed class TurnManager
 
     public void ExitDiscardPending()
     {
+        if (CurrentState.Phase == TurnPhase.Finished)
+            throw new MatchRuleViolationException("Trận đấu đã kết thúc — không thể thoát pha Bỏ bài thừa.");
+
         var resumePhase = ReturnPhaseAfterDiscard == TurnPhase.Battle
             ? TurnPhase.Battle
             : TurnPhase.Action;
@@ -175,6 +192,9 @@ public sealed class TurnManager
 
     public void AdvanceTurn(Guid nextPlayerId, DateTime utcNow)
     {
+        if (CurrentState.Phase == TurnPhase.Finished)
+            throw new MatchRuleViolationException("Trận đấu đã kết thúc — không thể chuyển lượt.");
+
         TurnNumber++;
         ActivePlayerId = nextPlayerId;
         TurnStartedAtUtc = utcNow;

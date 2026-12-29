@@ -37,3 +37,17 @@ Thiết kế phân công theo **lát dọc cân bằng (Vertical Slices)** thỏ
 | **Live OCP (tắt AI, 0 sửa lớp cũ)** | Tạo mới 1 lớp `ICardEffectHandler` cho 1 hiệu ứng thẻ dự phòng (vd `ProtectivePaintEffectHandler` cho lá `Sơn bảo vệ`), đăng ký tại Composition Root và chạy thật. | Tạo mới 1 lớp `IAiStrategy` (vd `DefensiveAiStrategy` ưu tiên đặt thế Thủ & tích hợp chất DEF cao), đăng ký tại Factory và chọn chạy thật trên màn Practice AI. |
 | **Cross-Module LSP** | Nhận mọi lớp con `CardDefinition` do `CardFactory` (TV2) sinh ra vào `RuleEngine` / `DuelBoard` (TV1) chạy đa hình không `is/as` downcast. | Nhận mọi `DomainEvent` từ `MatchSession` (TV1) qua `IMatchObserver` (TV2) để cập nhật SignalR HUD & `MatchHistory`. |
 | **Live Fault-Injection & Debug** | Tiêm lỗi đổi `LP <= 0` thành `LP < 0` hoặc bỏ kiểm tra `CB-∞` trong `SynthesisResolver` → chạy xUnit thấy FAIL đỏ → đặt Breakpoint/Watch chỉ Root Cause & sửa xanh. | Tiêm lỗi bỏ lưu 1 trường trong `JsonMatchSaveStorage` hoặc làm lệch điều kiện `RoomCode` đầy → chạy Integration Test thấy FAIL đỏ → Debug Call Stack & sửa xanh. |
+
+---
+
+## 4. Nhật ký Đóng góp Bổ sung của TV1 (`feature/tv1-gameplay-improvements`)
+
+- **Tác giả Git xác nhận của TV1:** `ptt28042006-droid <ptt28042006@gmail.com>`
+- **Nhánh làm việc:** `feature/tv1-gameplay-improvements` (tách từ `main` tại `4c8ba89`)
+- **Phạm vi thực hiện (TV1 Gameplay Core & Unit Tests):**
+  1. Refactor đa hình `CardDefinition` (`CardDefinition.cs`, `CardSubclasses.cs`, `SynthesisResolver.cs`, `CombatResolver.cs`, `EffectResolver.cs`, `PlayerMatchState.cs`, `QuestionResolver.cs`, `RuleEngine.cs`) — Commit `36bb406`.
+  2. Bổ sung Unit Test đa hình & LSP (`UT_TV1_30`, `UT_TV1_31` trong `Tv1GameplayUnitTests.cs`) — Commit `79762f5`.
+  3. Củng cố kiểm định đầu vào & rollback nguyên tử trong `SynthesisResolver` + test biên (`UT_TV1_32`, `UT_TV1_33`) — Commit `f456904`.
+  4. Hoàn thiện Guard trạng thái `TurnPhaseState` (`EndPhaseState`, khóa bất biến `TurnPhase.Finished`), guard `turnNumber <= 1` trong `CombatResolver`, và test hồi quy (`UT_TV1_34`, `UT_TV1_35`) — Commit `78c7b53`.
+  5. Đồng bộ UML (`ClassDiagram.puml`, `State_TurnPhase.puml`), `TEST_TRACEABILITY_MATRIX.csv`, `GIT_CONTRIBUTION_AUDIT.md`, và `TV1_GIT_WORK_REPORT.md` (commit tài liệu hiện tại).
+- **Tổng số test sau hoàn thiện:** `48 Core + 5 Application + 15 Integration = 68 PASS` (`0 Failed`, `0 Skipped`). Chi tiết đối chiếu xem tại [`docs/GIT_CONTRIBUTION_AUDIT.md`](./GIT_CONTRIBUTION_AUDIT.md) và [`docs/TV1_GIT_WORK_REPORT.md`](./TV1_GIT_WORK_REPORT.md).

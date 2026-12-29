@@ -17,6 +17,12 @@ package "TV1 — Gameplay Domain & Rule Engine (ChemistryCardGame.Core)" #EEF6FF
     +CanOccupyMonsterSlot(): bool
     +CanBeSynthesisMaterial(): bool
     +IsBalanceWildcard(): bool
+    +CanActivateAsSpell(): bool
+    +CanSetAsTrap(): bool
+    +GetElementSymbol(): string?
+    +IsDiluteAcidSusceptible(): bool
+    +GetSynthesisRecipe(): SynthesisRecipe?
+    +GetLinkedQuestionCode(): string?
   }
 
   class ElementCard {
@@ -89,9 +95,13 @@ package "TV1 — Gameplay Domain & Rule Engine (ChemistryCardGame.Core)" #EEF6FF
     +Allows(GameCommandType): bool
     +EnsureAllowed(GameCommandType): void
   }
+  class DrawPhaseState
+  class DiscardPendingState
   class ActionPhaseState
   class ChallengePendingState
   class BattlePhaseState
+  class EndPhaseState
+  class FinishedPhaseState
 
   class TurnManager {
     +TurnNumber: int

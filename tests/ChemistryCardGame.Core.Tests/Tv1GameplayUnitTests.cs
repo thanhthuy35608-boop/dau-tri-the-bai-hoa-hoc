@@ -1153,4 +1153,339 @@ public sealed class Tv1GameplayUnitTests
         Assert.Equal(5, session.Player1.Hand.Count);
         Assert.True(session.Player1.MainDeck.Count > 0);
     }
+
+    private sealed class CustomPolymorphicElementCard : CardDefinition
+    {
+        public override CardCategory Category => CardCategory.Element;
+
+        public CustomPolymorphicElementCard(string code, int sourceId, string name, string symbol, int atk, int def)
+            : base(code, sourceId, DeckSection.MainDeck, "Nguyên tố mở rộng", name, symbol, atk, def, 1, false,
+                CardGraphicTier.Bronze, "Hiệu ứng", "Kiến thức", "Kim loại", "", "")
+        { }
+
+        public override bool CanOccupyMonsterSlot() => true;
+        public override bool CanNormalPlayFromHand() => true;
+        public override bool CanParticipateInCombat() => true;
+        public override bool CanBeSynthesisMaterial() => true;
+        public override string? GetElementSymbol() => Formula;
+        public override bool IsDiluteAcidSusceptible() => true;
+        public override CardZone GetDefaultPlayedZone() => CardZone.FieldMonster;
+    }
+
+    private sealed class CustomPolymorphicCompoundCard : CardDefinition
+    {
+        private readonly SynthesisRecipe _recipe;
+        public override CardCategory Category => CardCategory.Compound;
+
+        public CustomPolymorphicCompoundCard(string code, int sourceId, string name, string formula, int atk, int def, SynthesisRecipe recipe)
+            : base(code, sourceId, DeckSection.ExtraDeck, "Hợp chất mở rộng", name, formula, atk, def, 1, false,
+                CardGraphicTier.Silver, "Hiệu ứng", "Kiến thức", "Oxit bazơ", "", "", "Oxit bazơ", 1)
+        {
+            _recipe = recipe;
+        }
+
+        public override bool CanOccupyMonsterSlot() => true;
+        public override bool CanParticipateInCombat() => true;
+        public override SynthesisRecipe? GetSynthesisRecipe() => _recipe;
+        public override CardZone GetDefaultPlayedZone() => CardZone.FieldMonster;
+    }
+
+    [Fact]
+    public void UT_TV1_30_PolymorphicCardContracts_ReturnExpectedCapabilitiesAcrossAllSixCategories()
+    {
+        // Arrange
+        CardDefinition mg = _deck.GetCardByCode("HC22-006");
+        CardDefinition cu = _deck.GetCardByCode("HC22-010");
+        CardDefinition h2o = _deck.GetCardByCode("HC22-026");
+        CardDefinition heat = _deck.GetCardByCode("HC22-017");
+        CardDefinition trap = _deck.GetCardByCode("HC22-022");
+        CardDefinition balance = _deck.GetCardByCode("HC22-036");
+        CardDefinition challenge = _deck.GetCardByCode("HC22-037");
+
+        // Act & Assert: Element (Mg vs Cu)
+        Assert.True(mg.CanOccupyMonsterSlot());
+        Assert.True(mg.CanNormalPlayFromHand());
+        Assert.True(mg.CanParticipateInCombat());
+        Assert.True(mg.CanBeSynthesisMaterial());
+        Assert.Equal("Mg", mg.GetElementSymbol());
+        Assert.True(mg.IsDiluteAcidSusceptible());
+        Assert.False(cu.IsDiluteAcidSusceptible());
+        Assert.Null(mg.GetSynthesisRecipe());
+        Assert.False(mg.CanActivateAsSpell());
+        Assert.False(mg.CanSetAsTrap());
+        Assert.Equal(CardZone.FieldMonster, mg.GetDefaultPlayedZone());
+
+        // Compound
+        Assert.True(h2o.CanOccupyMonsterSlot());
+        Assert.False(h2o.CanNormalPlayFromHand());
+        Assert.True(h2o.CanParticipateInCombat());
+        Assert.False(h2o.CanBeSynthesisMaterial());
+        Assert.Null(h2o.GetElementSymbol());
+        Assert.NotNull(h2o.GetSynthesisRecipe());
+        Assert.Equal("H₂O", h2o.GetSynthesisRecipe()!.Formula);
+        Assert.Equal(CardZone.FieldMonster, h2o.GetDefaultPlayedZone());
+
+        // Spell, Trap, Balance, Challenge
+        Assert.True(heat.CanOccupySpellTrapSlot());
+        Assert.True(heat.CanActivateAsSpell());
+        Assert.False(heat.CanSetAsTrap());
+        Assert.Equal(CardZone.Graveyard, heat.GetDefaultPlayedZone());
+
+        Assert.True(trap.CanOccupySpellTrapSlot());
+        Assert.True(trap.CanSetAsTrap());
+        Assert.False(trap.CanActivateAsSpell());
+        Assert.Equal(CardZone.FieldSpellTrap, trap.GetDefaultPlayedZone());
+
+        Assert.True(balance.IsBalanceWildcard());
+        Assert.False(balance.CanOccupyMonsterSlot());
+        Assert.False(balance.CanBeSynthesisMaterial());
+        Assert.Equal(CardZone.Graveyard, balance.GetDefaultPlayedZone());
+
+        Assert.True(challenge.OpensChallengeModal());
+        Assert.Null(challenge.GetLinkedQuestionCode());
+        Assert.Equal(CardZone.ChallengePending, challenge.GetDefaultPlayedZone());
+    }
+
+    [Fact]
+    public void UT_TV1_31_CustomPolymorphicCardSubclasses_WorkThroughResolversWithoutConcreteDowncast()
+    {
+        // Arrange: các lớp con tùy biến kế thừa trực tiếp CardDefinition (KHÔNG kế thừa ElementCard hay CompoundCard)
+        var (engine, session, _, p1, p2) = CreateTestMatch();
+        AdvanceTurnClean(engine, session, p1);
+        TrimHandTo(session, p2, 0);
+
+        var customMetal = new CustomPolymorphicElementCard("CUST-001", 901, "Kim loại thử nghiệm", "Xm", 600, 500);
+        var customRecipe = new SynthesisRecipe("XmO", new Dictionary<string, int> { ["Xm"] = 1, ["O"] = 1 }, requiresHeating: false);
+        var customCompound = new CustomPolymorphicCompoundCard("CUST-002", 902, "Oxit thử nghiệm", "XmO", 1100, 900, customRecipe);
+
+        var metalInst = new CardInstance(Guid.NewGuid(), p2, customMetal, CardZone.Hand);
+        session.Player2.AddCardToHand(metalInst);
+        var oHand = GiveHandCard(session, p2, "HC22-002");
+        session.Player2.ReturnCompoundToExtraDeck(new CardInstance(Guid.NewGuid(), p2, customCompound, CardZone.ExtraDeck));
+
+        // Act 1: EvaluateMaterials + ValidateAndPlan + ExecuteAtomic dùng đa hình thuần túy
+        var eval = engine.SynthesisResolver.EvaluateMaterials(session.Player2, [metalInst.InstanceId, oHand.InstanceId], null, _rules);
+        Assert.True(eval.CanSynthesize);
+        Assert.Contains(eval.ValidMatches, m => m.RecipeCardCode == "CUST-002");
+
+        var plan = engine.SynthesisResolver.ValidateAndPlan(session.Player2, "CUST-002", [metalInst.InstanceId, oHand.InstanceId], null, null, _rules);
+        var summoned = engine.SynthesisResolver.ExecuteAtomic(session.Player2, plan, BattlePosition.Attack);
+
+        // Assert 1 & Act 2: CombatResolver nhận diện IsDiluteAcidSusceptible() đa hình của CustomPolymorphicElementCard
+        Assert.Equal("CUST-002", summoned.Definition.CardCode);
+        Assert.Contains(metalInst, session.Player2.Graveyard);
+
+        var metalOnP1 = new CardInstance(Guid.NewGuid(), p1, customMetal, CardZone.FieldMonster);
+        session.Player1.Board.PlaceMonster(metalOnP1, BattlePosition.Attack);
+        var p2Hcl = PutOnField(session, p2, "HC22-031", BattlePosition.Attack); // ATK 1200 + 200 bonus nếu mục tiêu IsDiluteAcidSusceptible()
+        var p1LpBefore = session.Player1.LifePoints.CurrentLp;
+
+        engine.ExecuteCommand(session, new AttackCommand(Guid.NewGuid(), p2, p2Hcl.InstanceId, metalOnP1.InstanceId), _clock.UtcNow);
+
+        // 1200 + 200 (bonus axit loãng) - 600 = 800 LP sát thương
+        Assert.Equal(p1LpBefore - 800, session.Player1.LifePoints.CurrentLp);
+        Assert.Contains(metalOnP1, session.Player1.Graveyard);
+    }
+
+    [Fact]
+    public void UT_TV1_32_SynthesisResolver_RejectsInvalidFormulas_WrongMaterialTypes_DuplicateSymbols_AndFullBoardWithoutSacrifice()
+    {
+        // Arrange
+        Assert.Throws<InvalidCardDataException>(() => SynthesisResolver.ParseChemicalFormula(""));
+        Assert.Throws<InvalidCardDataException>(() => SynthesisResolver.ParseChemicalFormula("()"));
+        Assert.Throws<InvalidCardDataException>(() => SynthesisResolver.ParseChemicalFormula("H0O"));
+        Assert.Throws<InvalidCardDataException>(() => SynthesisResolver.ParseChemicalFormula("2H2O"));
+        Assert.Throws<InvalidCardDataException>(() => SynthesisResolver.ParseChemicalFormula("H2O!"));
+
+        var (engine, session, _, p1, _) = CreateTestMatch();
+        TrimHandTo(session, p1, 0);
+
+        var h1 = GiveHandCard(session, p1, "HC22-001");
+        var h2 = GiveHandCard(session, p1, "HC22-001");
+        var o1 = GiveHandCard(session, p1, "HC22-002");
+        var trap = GiveHandCard(session, p1, "HC22-022");
+        var heat = GiveHandCard(session, p1, "HC22-017");
+
+        // Act & Assert 1: Sai loại nguyên liệu (đưa Bẫy vào làm nguyên liệu) -> chặn, không mất bài
+        var checkWrongType = engine.SynthesisResolver.EvaluateMaterials(session.Player1, [h1.InstanceId, trap.InstanceId], null, _rules);
+        Assert.False(checkWrongType.CanSynthesize);
+        Assert.Contains("không phải là lá Nguyên tố", checkWrongType.ErrorMessage);
+
+        Assert.Throws<InsufficientSynthesisMaterialsException>(() =>
+            engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p1, "HC22-026", [h1.InstanceId, trap.InstanceId], null, BattlePosition.Attack, null), _clock.UtcNow));
+
+        // Act & Assert 2: Chọn trùng cùng nguyên tố (H1 + H2 + O1 cho H2O) -> chặn, không mất bài
+        Assert.Throws<InsufficientSynthesisMaterialsException>(() =>
+            engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p1, "HC22-026", [h1.InstanceId, h2.InstanceId, o1.InstanceId], null, BattlePosition.Attack, null), _clock.UtcNow));
+
+        // Act & Assert 3: Dùng CB-∞ sai loại (đưa lá Phép làm CB-∞) -> chặn
+        Assert.Throws<InsufficientSynthesisMaterialsException>(() =>
+            engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p1, "HC22-043", [h1.InstanceId, o1.InstanceId], heat.InstanceId, BattlePosition.Attack, null), _clock.UtcNow));
+
+        // Act & Assert 4: Sân đầy 5 ô và nguyên liệu chỉ ở trên tay -> chặn, 0 lá nào vào Mộ
+        for (var i = 0; i < 5; i++)
+            PutOnField(session, p1, "HC22-003", BattlePosition.Defense);
+
+        var checkFull = engine.SynthesisResolver.EvaluateMaterials(session.Player1, [h1.InstanceId, o1.InstanceId], null, _rules);
+        Assert.False(checkFull.CanSynthesize);
+        Assert.Contains(checkFull.BlockedMatches, m => m.RecipeCardCode == "HC22-026" && (m.UnavailableReason?.Contains("ô", StringComparison.OrdinalIgnoreCase) ?? false));
+
+        Assert.Throws<MatchRuleViolationException>(() =>
+            engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p1, "HC22-026", [h1.InstanceId, o1.InstanceId], null, BattlePosition.Attack, null), _clock.UtcNow));
+
+        Assert.Contains(h1, session.Player1.Hand);
+        Assert.Contains(o1, session.Player1.Hand);
+        Assert.Contains(trap, session.Player1.Hand);
+        Assert.Empty(session.Player1.Graveyard);
+    }
+
+    [Fact]
+    public void UT_TV1_33_SynthesisExecuteAtomic_PreservesAllCardsAndHeatingFlagWhenPreconditionFails()
+    {
+        // Arrange: chuẩn bị plan hợp lệ trước rồi làm ô sân đích bị chiếm bởi lá không thuộc danh sách hiến tế
+        var (engine, session, _, p1, _) = CreateTestMatch();
+        TrimHandTo(session, p1, 0);
+
+        var mg = GiveHandCard(session, p1, "HC22-006");
+        var o = GiveHandCard(session, p1, "HC22-002");
+        var heat = GiveHandCard(session, p1, "HC22-017");
+
+        engine.ExecuteCommand(session, new ActivateSpellCommand(Guid.NewGuid(), p1, heat.InstanceId, null), _clock.UtcNow);
+        Assert.True(session.Player1.HeatingActiveThisTurn);
+
+        var plan = engine.SynthesisResolver.ValidateAndPlan(session.Player1, "HC22-029", [mg.InstanceId, o.InstanceId], null, preferredSlotIndex: 0, _rules);
+        // Ô số 0 bị chiếm trước khi ExecuteAtomic chạy
+        var blocker = PutOnField(session, p1, "HC22-003", BattlePosition.Attack);
+        Assert.Equal(0, session.Player1.Board.FindMonsterSlotIndex(blocker.InstanceId));
+
+        // Act & Assert: ExecuteAtomic ném ngoại lệ TRƯỚC KHI trừ nguyên liệu hay tắt cờ HeatingActiveThisTurn
+        Assert.Throws<MatchRuleViolationException>(() =>
+            engine.SynthesisResolver.ExecuteAtomic(session.Player1, plan, BattlePosition.Attack));
+
+        Assert.Contains(mg, session.Player1.Hand);
+        Assert.Contains(o, session.Player1.Hand);
+        Assert.DoesNotContain(mg, session.Player1.Graveyard);
+        Assert.DoesNotContain(o, session.Player1.Graveyard);
+        Assert.True(session.Player1.HeatingActiveThisTurn);
+        Assert.Same(blocker, session.Player1.Board.MonsterSlots[0].Occupant);
+    }
+
+    [Fact]
+    public void UT_TV1_34_CombatResolver_AppliesHclAndFluorineContextualBonuses_AndFinishesMatchAtZeroLp()
+    {
+        // Arrange
+        var (engine, session, spy, p1, p2) = CreateTestMatch();
+        AdvanceTurnClean(engine, session, p1); // Lượt 2 (P2)
+
+        // HCl (STT 31, ATK 1200) tấn công Sắt Fe (STT 9, ATK 700) -> +200 ATK bonus => 1400 vs 700 => mất 700 LP
+        var p2Hcl = PutOnField(session, p2, "HC22-031", BattlePosition.Attack);
+        var p1Fe = PutOnField(session, p1, "HC22-009", BattlePosition.Attack);
+        var p1LpStart = session.Player1.LifePoints.CurrentLp;
+
+        engine.ExecuteCommand(session, new AttackCommand(Guid.NewGuid(), p2, p2Hcl.InstanceId, p1Fe.InstanceId), _clock.UtcNow);
+        Assert.Equal(p1LpStart - 700, session.Player1.LifePoints.CurrentLp);
+        Assert.Equal(1400, session.LastCombatClash!.AttackerCard.EffectiveStat);
+
+        // Chuyển sang Lượt 3 (P1): đặt Flo (STT 96, ATK 600) tấn công Cu ở Thế Thủ (DEF 900) -> Flo nhận +100 ATK => 700 vs 900 => phản 200 LP
+        AdvanceTurnClean(engine, session, p2);
+        var fluorineDef = new ElementCard(
+            "HC22-096", 96, DeckSection.MainDeck, "Nguyên tố / đơn chất", "Flo", "F",
+            600, 400, 0, false, CardGraphicTier.Silver, "Tăng ATK khi đánh thế Thủ", "Phi kim mạnh", "Phi kim", "", "");
+        var p1Fluorine = new CardInstance(Guid.NewGuid(), p1, fluorineDef, CardZone.FieldMonster);
+        session.Player1.Board.PlaceMonster(p1Fluorine, BattlePosition.Attack);
+        var p2CuDef = PutOnField(session, p2, "HC22-010", BattlePosition.Defense); // DEF 900
+        var p1LpBeforeFlo = session.Player1.LifePoints.CurrentLp;
+
+        engine.ExecuteCommand(session, new AttackCommand(Guid.NewGuid(), p1, p1Fluorine.InstanceId, p2CuDef.InstanceId), _clock.UtcNow);
+        Assert.Equal(700, session.LastCombatClash!.AttackerCard.EffectiveStat);
+        Assert.Equal(p1LpBeforeFlo - 200, session.Player1.LifePoints.CurrentLp);
+        Assert.Equal(1, p2CuDef.DefenseHitsTaken);
+
+        // Chuyển sang Lượt 4 (P2): hạ LP của P1 về <= 800 rồi dùng HCl đánh trực tiếp kết thúc trận tại 0 LP
+        AdvanceTurnClean(engine, session, p1);
+        session.Player1.LifePoints.ApplyDamage(session.Player1.LifePoints.CurrentLp - 500);
+        Assert.Equal(500, session.Player1.LifePoints.CurrentLp);
+
+        session.Player1.Board.RemoveMonster(p1Fluorine.InstanceId);
+        engine.ExecuteCommand(session, new AttackCommand(Guid.NewGuid(), p2, p2Hcl.InstanceId, null), _clock.UtcNow);
+
+        Assert.Equal(0, session.Player1.LifePoints.CurrentLp);
+        Assert.True(session.Player1.LifePoints.IsDepleted);
+        Assert.Equal(MatchStatus.Finished, session.Status);
+        Assert.Equal(TurnPhase.Finished, session.Turn.CurrentState.Phase);
+        Assert.Equal(MatchEndReason.LifePointsZero, session.EndReason);
+        Assert.Equal(p2, session.WinnerPlayerId);
+        Assert.Contains(spy.Events, e => e is MatchEndedEvent me && me.WinnerPlayerId == p2);
+    }
+
+    [Fact]
+    public void UT_TV1_35_TurnPhaseStateAndRuleEngine_EnforcesAllPhaseGuards_FinishedTerminalLock_AndActionId()
+    {
+        // Arrange: kiểm tra đầy đủ ma trận quyền của mọi ITurnPhaseState
+        Assert.False(TurnPhaseStateFactory.Get(TurnPhase.Draw).Allows(GameCommandType.PlayElement));
+        Assert.True(TurnPhaseStateFactory.Get(TurnPhase.Draw).Allows(GameCommandType.Surrender));
+
+        var discardState = TurnPhaseStateFactory.Get(TurnPhase.DiscardPending);
+        Assert.True(discardState.Allows(GameCommandType.DiscardCard));
+        Assert.True(discardState.Allows(GameCommandType.Surrender));
+        Assert.False(discardState.Allows(GameCommandType.EndTurn));
+        Assert.False(discardState.Allows(GameCommandType.PlayElement));
+
+        var challengeState = TurnPhaseStateFactory.Get(TurnPhase.ChallengePending);
+        Assert.True(challengeState.Allows(GameCommandType.AnswerChallenge));
+        Assert.True(challengeState.Allows(GameCommandType.Surrender));
+        Assert.False(challengeState.Allows(GameCommandType.Attack));
+
+        var battleState = TurnPhaseStateFactory.Get(TurnPhase.Battle);
+        Assert.True(battleState.Allows(GameCommandType.Attack));
+        Assert.True(battleState.Allows(GameCommandType.EndTurn));
+        Assert.False(battleState.Allows(GameCommandType.PlayElement));
+        Assert.False(battleState.Allows(GameCommandType.SynthesizeCompound));
+        Assert.False(battleState.Allows(GameCommandType.ActivateSpell));
+        Assert.False(battleState.Allows(GameCommandType.ChangePosition));
+
+        var endState = TurnPhaseStateFactory.Get(TurnPhase.End);
+        Assert.Equal(TurnPhase.End, endState.Phase);
+        Assert.False(endState.Allows(GameCommandType.PlayElement));
+
+        var finishedState = TurnPhaseStateFactory.Get(TurnPhase.Finished);
+        foreach (GameCommandType cmdType in Enum.GetValues<GameCommandType>())
+            Assert.False(finishedState.Allows(cmdType));
+
+        // Act & Assert 1: Battle Phase chặn toàn bộ lệnh xây dựng/tổng hợp/đổi thế
+        var (engine, session, _, p1, p2) = CreateTestMatch();
+        AdvanceTurnClean(engine, session, p1); // Lượt 2 (P2)
+        TrimHandTo(session, p2, 0);
+        var p2El = GiveHandCard(session, p2, "HC22-001");
+        var p2O = GiveHandCard(session, p2, "HC22-002");
+        var p2Field = PutOnField(session, p2, "HC22-004", BattlePosition.Attack);
+
+        engine.ExecuteCommand(session, new EnterBattlePhaseCommand(Guid.NewGuid(), p2), _clock.UtcNow);
+        Assert.Equal(TurnPhase.Battle, session.Turn.CurrentState.Phase);
+
+        Assert.Throws<MatchRuleViolationException>(() =>
+            engine.ExecuteCommand(session, new PlayElementCommand(Guid.NewGuid(), p2, p2El.InstanceId, BattlePosition.Attack, null), _clock.UtcNow));
+        Assert.Throws<MatchRuleViolationException>(() =>
+            engine.ExecuteCommand(session, new SynthesizeCompoundCommand(Guid.NewGuid(), p2, "HC22-026", [p2El.InstanceId, p2O.InstanceId], null, BattlePosition.Attack, null), _clock.UtcNow));
+        Assert.Throws<MatchRuleViolationException>(() =>
+            engine.ExecuteCommand(session, new ChangePositionCommand(Guid.NewGuid(), p2, p2Field.InstanceId), _clock.UtcNow));
+
+        // Idempotency ActionId cho EndTurn
+        var endActionId = Guid.NewGuid();
+        Assert.True(engine.ExecuteCommand(session, new EndTurnCommand(endActionId, p2), _clock.UtcNow));
+        var turnAfterEnd = session.Turn.TurnNumber;
+        Assert.False(engine.ExecuteCommand(session, new EndTurnCommand(endActionId, p2), _clock.UtcNow));
+        Assert.Equal(turnAfterEnd, session.Turn.TurnNumber);
+
+        // Act & Assert 2: Khi trận đã Finished -> khóa cứng Terminal State ở cả TurnManager và RuleEngine
+        engine.ExecuteCommand(session, new SurrenderCommand(Guid.NewGuid(), p1), _clock.UtcNow);
+        Assert.Equal(TurnPhase.Finished, session.Turn.CurrentState.Phase);
+        Assert.Throws<MatchRuleViolationException>(() => session.Turn.TransitionTo(TurnPhase.Action));
+        Assert.Throws<MatchRuleViolationException>(() => session.Turn.EnterDiscardPending());
+        Assert.Throws<MatchRuleViolationException>(() => session.Turn.AdvanceTurn(p2, _clock.UtcNow));
+        Assert.Throws<MatchRuleViolationException>(() =>
+            engine.ExecuteCommand(session, new EndTurnCommand(Guid.NewGuid(), p2), _clock.UtcNow));
+        Assert.Throws<MatchRuleViolationException>(() =>
+            engine.ExecuteCommand(session, new SurrenderCommand(Guid.NewGuid(), p2), _clock.UtcNow));
+    }
 }
