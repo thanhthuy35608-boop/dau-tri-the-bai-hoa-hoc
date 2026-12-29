@@ -10,6 +10,7 @@ Thumbs.db
 TestResults/
 tests/
 docs/
+thebai/
 
 # Local databases, saves, logs & env files
 *.db
